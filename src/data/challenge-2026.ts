@@ -84,9 +84,6 @@ export const challengeConfig = {
   homeBanner: {
     badge: 'AI 创作挑战赛',
     title,
-    summary: '11/21 10:00 至 11/23 20:00 报名 · 11/24 开赛 · 12/6 Demo Day、答辩和颁奖',
-    ctaLabel: '查看详情与报名',
-    href: '/events/',
   },
   registration: {
     opensAt: '2026-11-21T10:00:00+08:00',
@@ -96,6 +93,9 @@ export const challengeConfig = {
     qrImage: '/images/events/tencent-docs-registration-qr.png',
     contact: '请先填写腾讯文档报名问卷。然后组委审核加入比赛 QQ 群。',
     privacyNotice: '报名信息用于资格核验、赛事通知与组队对接。联系方式与作品公开展示资料分开管理。',
+  },
+  submission: {
+    closesAt: '2026-12-04T18:00:00+08:00',
   },
 };
 
@@ -153,7 +153,7 @@ export const timelinePhases: TimelinePhase[] = [
     day: '11/21',
     dateLabel: '周六',
     time: '10:00',
-    endsAt: '2026-11-21T10:00:00+08:00',
+    endsAt: challengeConfig.registration.opensAt,
     stage: '报名启动',
     summary: '腾讯文档报名表上线；可个人报名，也可按规则提交团队报名。',
   },
@@ -161,7 +161,7 @@ export const timelinePhases: TimelinePhase[] = [
     day: '11/23',
     dateLabel: '周一',
     time: '20:00',
-    endsAt: '2026-11-23T20:00:00+08:00',
+    endsAt: challengeConfig.registration.closesAt,
     stage: '报名截止',
     summary: '腾讯文档报名表关闭，开始统一审核。',
   },
@@ -217,7 +217,7 @@ export const timelinePhases: TimelinePhase[] = [
     day: '12/4',
     dateLabel: '周五',
     time: '18:00',
-    endsAt: '2026-12-04T18:00:00+08:00',
+    endsAt: challengeConfig.submission.closesAt,
     stage: '作品提交截止',
     summary: '提交作品访问方式、2 分钟录屏、1 页作品说明和与 AI 的聊天记录，团队另附分工表。',
   },

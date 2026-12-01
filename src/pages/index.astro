@@ -10,24 +10,24 @@ import { site } from '../data/site';
 import { challengeConfig } from '../data/challenge';
 import '../styles/home-v2.css';
 
-const banner = challengeConfig.homeBanner;
+const { homeBanner: banner, dates } = challengeConfig;
 ---
 
 <BaseLayout>
   <div class="home-v2">
     <section class="home-hero" aria-labelledby="hero-title">
       <div class="container home-event-banner-wrap" data-enter style="--enter-index: 0">
-        <a class="home-event-banner" href={banner.href}>
+        <a class="home-event-banner" href="/events/#schedule" data-challenge-action="/events/">
           <span class="home-event-banner__badge">
             <span class="status-dot" aria-hidden="true"></span>
             {banner.badge}
           </span>
           <span class="home-event-banner__copy">
             <strong>{banner.title}</strong>
-            <span>{banner.summary}</span>
+            <span data-challenge-summary>作品提交截止：{dates.submission}（北京时间）</span>
           </span>
           <span class="home-event-banner__cta">
-            {banner.ctaLabel}
+            <span data-challenge-action-label>查看赛事详情</span>
             <Icon name="arrow-right" size={15} />
           </span>
         </a>
@@ -111,6 +111,7 @@ const banner = challengeConfig.homeBanner;
 
 <script>
   import '../scripts/ascii-ai';
+  import '../scripts/challenge-phase';
   import '../scripts/hero-network';
   import '../scripts/pixel-card';
   import '../scripts/target-reticle';

@@ -119,7 +119,7 @@ export const GET: APIRoute = async () => {
     {
       type: '页面',
       title: `活动 · ${challengeConfig.title}`,
-      description: '新手组与进阶组分别评奖。查看腾讯文档报名入口、赛程、作品要求与奖项设置。',
+      description: '新手组与进阶组分别评奖。查看赛程、报名状态、作品要求与奖项设置。',
       href: '/events/',
       keywords: '活动 第八届网络创新大赛 AI创作挑战赛 计协 新手组 进阶组 反抄袭 线上评审 Demo Day 新人奖 创意奖 报名 腾讯文档',
     },
@@ -146,15 +146,15 @@ export const GET: APIRoute = async () => {
     },
     {
       type: '章节',
-      title: '腾讯文档报名入口',
-      description: `线上报名时间为 ${challengeConfig.dates.registration}。通过腾讯文档填写问卷，审核通过后加入比赛 QQ 群。`,
+      title: '赛事报名状态',
+      description: `查看线上报名状态。报名时间为 ${challengeConfig.dates.registration}。`,
       href: '/events/#register',
       keywords: '报名 腾讯文档 审核 QQ 群 选手群 二维码',
     },
     {
       type: '章节',
       title: '作品提交',
-      description: '作品提交时间与材料清单，提交入口以选手群通知为准。',
+      description: '查看作品提交截止时间与材料清单。',
       href: '/events/#submit',
       keywords: '作品提交 投稿',
     },

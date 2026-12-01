@@ -461,6 +461,10 @@
   gap: 1rem;
 }
 
+.challenge-register-grid:has(.challenge-registration-qr[hidden]) .challenge-register-card {
+  grid-column: 1 / -1;
+}
+
 .challenge-registration-privacy {
   color: var(--muted);
   font-size: 0.8rem;
@@ -494,6 +498,11 @@
   flex-direction: column;
   gap: 1rem;
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.challenge-register-card__body {
+  display: grid;
+  gap: 1rem;
 }
 
 .challenge-register-card__head {

@@ -509,8 +509,7 @@ test('M0 的示例、社区与活动状态都有明确标注', async () => {
 
   const home = await read('index.html');
   assert.match(home, /成都大学第八届网络创新大赛——AI创作挑战赛/, '首页应展示当前 AI 创作挑战赛横幅提示');
-  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/"/, '首页赛事横幅应直达活动页');
-  assert.match(home, /11\/23 20:00 报名/, '首页横幅应显示新版报名截止时间');
+  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/#schedule"/, '静态首页赛事横幅应直达赛程');
 
   const events = await read('events/index.html');
   const eventHeading = events.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
@@ -529,7 +528,7 @@ test('M0 的示例、社区与活动状态都有明确标注', async () => {
   assert.match(events, /个人或 2 人团队/, '进阶组摘要应展示默认组队人数');
   assert.match(events, /2026年11月24日 – 2026年12月4日/, '活动页应展示赛期');
   assert.match(events, /11 月 21 日 10:00 至 11 月 23 日 20:00/, '活动页应展示线上报名时间');
-  assert.match(events, /data-closes-at="2026-11-23T20:00:00\+08:00"/, '报名状态应使用新截止时间');
+  assert.match(events, /data-timeline-step\b[^>]*data-ends-at="2026-11-23T20:00:00\+08:00"/, '赛程应显示报名截止时间');
   assert.match(events, /data-timeline-step\b[^>]*data-ends-at="2026-11-24T18:00:00\+08:00"/, '赛程节点应标注结束时间');
   assert.match(events, /组委审核加入比赛 QQ 群/, '报名流程应说明组委审核后加入比赛 QQ 群');
   assert.doesNotMatch(events, /待开放|短信/, '活动页应移除旧状态标签和短信通知');
