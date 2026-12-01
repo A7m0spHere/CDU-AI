@@ -12,9 +12,7 @@ import {
   awardRows,
   awardNotes,
 } from '../../data/challenge';
-import { getChallengePhase } from '../../lib/challenge-phase';
 
-const phase = getChallengePhase();
 const tocHeadings = ruleSections.flatMap((section) => [
   { depth: 2, slug: section.id, text: section.title },
   ...(section.id === 'judging-and-awards'
@@ -42,8 +40,8 @@ const tocHeadings = ruleSections.flatMap((section) => [
         <Icon name="arrow-left" size={15} />
         返回活动主页
       </a>
-      <a class="btn btn--primary btn--sm" href={`/events/${phase.anchor}`} data-challenge-action="/events/">
-        <span data-challenge-action-label>{phase.label}</span>
+      <a class="btn btn--primary btn--sm" href="/events/#schedule" data-challenge-action="/events/">
+        <span data-challenge-action-label>查看赛程</span>
         <Icon name="arrow-right" size={15} />
       </a>
     </Fragment>
@@ -80,8 +78,8 @@ const tocHeadings = ruleSections.flatMap((section) => [
               <Icon name="arrow-left" size={15} />
               返回活动主页
             </a>
-            <a class="link-arrow" href={`/events/${phase.anchor}`} data-challenge-action="/events/">
-              <span data-challenge-action-label>{phase.label}</span>
+            <a class="link-arrow" href="/events/#schedule" data-challenge-action="/events/">
+              <span data-challenge-action-label>查看赛程</span>
               <Icon name="arrow-right" size={15} />
             </a>
           </nav>

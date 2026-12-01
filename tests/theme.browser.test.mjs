@@ -1875,6 +1875,32 @@ test('报名和作品提交截止时，各页入口随赛事阶段更新', async
   assert.equal(await primaryAction.getAttribute('href'), '#schedule');
 });
 
+test('赛事脚本加载失败时，静态入口仍显示赛程和截止时间', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  await page.clock.setFixedTime(new Date('2026-12-04T18:00:01+08:00'));
+  await page.route('**/_astro/*.js', route => route.abort());
+
+  await page.goto(origin);
+  const banner = page.locator('.home-event-banner');
+  assert.equal(await banner.getAttribute('href'), '/events/#schedule');
+  assert.match(await banner.innerText(), /查看赛事详情/);
+  assert.match(await banner.innerText(), /12 月 4 日 18:00/);
+
+  await page.goto(origin + '/events/');
+  const registration = page.locator('#register');
+  assert.equal(await page.locator('.page-hero [data-challenge-action]').getAttribute('href'), '#schedule');
+  assert.match(await registration.innerText(), /11 月 23 日 20:00/);
+  assert.equal(await registration.locator('[data-registration-status]').isVisible(), false);
+  assert.equal(await registration.getByText('查看腾讯文档报名表').isVisible(), false);
+  assert.equal(await registration.getByRole('img', { name: '腾讯文档报名表二维码' }).count(), 0);
+  assert.match(await page.locator('#submit .section-head__desc').innerText(), /12 月 4 日 18:00.*截止/);
+  assert.equal(await page.locator('[data-challenge-submission-note]').isVisible(), false);
+
+  await page.goto(origin + '/events/rules/');
+  assert.equal(await page.locator('.page-hero [data-challenge-action]').getAttribute('href'), '/events/#schedule');
+});
+
 test('手机左拉赛事速览在松手后打开并可切换到作品要求', async t => {
   const page = await setup(t, {
     viewport: { width: 320, height: 844 },

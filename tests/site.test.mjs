@@ -509,7 +509,7 @@ test('M0 的示例、社区与活动状态都有明确标注', async () => {
 
   const home = await read('index.html');
   assert.match(home, /成都大学第八届网络创新大赛——AI创作挑战赛/, '首页应展示当前 AI 创作挑战赛横幅提示');
-  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/#(?:schedule|register|submit)"/, '首页赛事横幅应直达当前阶段对应的章节');
+  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/#schedule"/, '静态首页赛事横幅应直达赛程');
 
   const events = await read('events/index.html');
   const eventHeading = events.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';

@@ -36,7 +36,7 @@ const afterSubmission = {
   summary: `${dates.onlineReview}线上材料初评 · ${demoDaySummary}`,
 };
 
-export function getChallengePhase(now = Date.now()) {
+export function getChallengePhase(now: number) {
   const phase = phases.find(({ endsAt }) => now < endsAt) ?? afterSubmission;
   return {
     ...phase,

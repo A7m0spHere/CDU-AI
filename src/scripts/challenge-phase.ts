@@ -2,7 +2,7 @@ import { getChallengePhase } from '../lib/challenge-phase';
 
 const actions = document.querySelectorAll<HTMLAnchorElement>('[data-challenge-action]');
 const summary = document.querySelector('[data-challenge-summary]');
-const registrationStatus = document.querySelector('[data-registration-status]');
+const registrationStatus = document.querySelector<HTMLElement>('[data-registration-status]');
 const registrationControls = document.querySelectorAll<HTMLElement>('[data-challenge-registration-open]');
 const submissionNote = document.querySelector<HTMLElement>('[data-challenge-submission-note]');
 
@@ -24,6 +24,7 @@ function updatePhase() {
     registrationStatus.textContent = phase.registrationStatus;
     registrationStatus.classList.toggle('challenge-status-pill--open', phase.registrationOpen);
     registrationStatus.classList.toggle('challenge-status-pill--closed', phase.registrationStatus === '已截止');
+    registrationStatus.hidden = false;
   }
   for (const control of registrationControls) {
     control.hidden = !phase.registrationOpen;
