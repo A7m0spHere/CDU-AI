@@ -14,15 +14,17 @@ import {
   resolveExternalUrl,
 } from '../../data/challenge';
 import { starterTemplates } from '../../data/showcase';
+import { getChallengePhase } from '../../lib/challenge-phase';
 
 const registration = challengeConfig.registration;
 const registrationUrl = resolveExternalUrl(registration.url);
+const phase = getChallengePhase();
 const { dates } = challengeConfig;
 const [seriesTitle, challengeTitle] = challengeConfig.titleLines;
 
 const sections = [
   { label: '赛程与评审', href: '#schedule' },
-  { label: '报名入口', href: '#register' },
+  { label: '报名状态', href: '#register' },
   { label: '组别与形式', href: '#tracks' },
   { label: '作品要求', href: '#works' },
   { label: '作品提交', href: '#submit' },
@@ -32,7 +34,7 @@ const sections = [
 
 <BaseLayout
   title={`${challengeConfig.title} · 活动`}
-  description={`${challengeConfig.title}。含赛程、腾讯文档报名、新手组与进阶组规则、作品提交和奖项设置。`}
+  description={`${challengeConfig.title}。含赛程、报名状态、新手组与进阶组规则、作品提交和奖项设置。`}
 >
   <PageHero
     eyebrow={challengeConfig.eyebrow}
@@ -66,8 +68,8 @@ const sections = [
     </Fragment>
 
     <Fragment slot="actions">
-      <a class="btn btn--primary" href="#register">
-        报名入口
+      <a class="btn btn--primary" href={phase.anchor} data-challenge-action="">
+        <span data-challenge-action-label>{phase.label}</span>
         <Icon name="arrow-right" size={16} />
       </a>
       <button
@@ -83,9 +85,6 @@ const sections = [
       <a class="btn btn--soft" href="/events/rules/">
         完整赛事细则
         <Icon name="arrow-right" size={15} />
-      </a>
-      <a class="btn btn--ghost" href="#submit">
-        作品提交
       </a>
     </Fragment>
 
@@ -121,7 +120,7 @@ const sections = [
     </nav>
 
     <div class="challenge-program__content">
-      <section class="challenge-section" id="schedule" aria-labelledby="schedule-heading">
+      <section class="challenge-section" id="schedule" tabindex="-1" aria-labelledby="schedule-heading">
         <div class="section-head">
           <div class="section-head__copy">
             <h2 id="schedule-heading">赛程与评审</h2>
@@ -156,7 +155,7 @@ const sections = [
       <section class="challenge-section" id="register" tabindex="-1" aria-labelledby="register-heading">
         <div class="section-head">
           <div class="section-head__copy">
-            <h2 id="register-heading">报名入口</h2>
+            <h2 id="register-heading">报名状态</h2>
             <p class="section-head__desc">{dates.registration}</p>
           </div>
         </div>
@@ -164,28 +163,30 @@ const sections = [
         <div class="challenge-register-grid">
           <article class="challenge-register-card card">
             <div class="challenge-register-card__head">
-              <h3>{registration.platform}报名表</h3>
+              <h3>{registration.platform}报名</h3>
               <span
-                class="challenge-status-pill"
+                class:list={['challenge-status-pill', {
+                  'challenge-status-pill--open': phase.registrationOpen,
+                  'challenge-status-pill--closed': phase.registrationStatus === '已截止',
+                }]}
                 data-registration-status
-                data-opens-at={registration.opensAt}
-                data-closes-at={registration.closesAt}
-                hidden
-              ></span>
+              >{phase.registrationStatus}</span>
             </div>
-            <p class="challenge-register-card__lead">{registration.contact}</p>
-            {registrationUrl && (
-              <div class="challenge-register-card__actions">
-                <a class="btn btn--primary" href={registrationUrl} target="_blank" rel="noopener noreferrer">
-                  查看腾讯文档报名表
-                  <Icon name="external-link" size={16} />
-                </a>
-              </div>
-            )}
-            <p class="challenge-registration-privacy">{registration.privacyNotice}</p>
+            <div class="challenge-register-card__body" data-challenge-registration-open hidden={!phase.registrationOpen}>
+              <p class="challenge-register-card__lead">{registration.contact}</p>
+              {registrationUrl && (
+                <div class="challenge-register-card__actions">
+                  <a class="btn btn--primary" href={registrationUrl} target="_blank" rel="noopener noreferrer">
+                    查看腾讯文档报名表
+                    <Icon name="external-link" size={16} />
+                  </a>
+                </div>
+              )}
+              <p class="challenge-registration-privacy">{registration.privacyNotice}</p>
+            </div>
           </article>
 
-          <figure class="challenge-registration-qr card">
+          <figure class="challenge-registration-qr card" data-challenge-registration-open hidden={!phase.registrationOpen}>
             <img src={registration.qrImage} alt="腾讯文档报名表二维码" width="148" height="148" loading="lazy" />
             <figcaption>扫码查看报名表</figcaption>
           </figure>
@@ -250,11 +251,11 @@ const sections = [
         </div>
       </section>
 
-      <section class="challenge-section" id="submit" aria-labelledby="submit-heading">
+      <section class="challenge-section" id="submit" tabindex="-1" aria-labelledby="submit-heading">
         <div class="section-head">
           <div class="section-head__copy">
             <h2 id="submit-heading">作品提交</h2>
-            <p class="section-head__desc">{dates.submission}截止，提交入口以选手群通知为准。</p>
+            <p class="section-head__desc">{dates.submission}截止<span data-challenge-submission-note hidden={phase.submissionClosed}>，提交入口以选手群通知为准</span>。</p>
           </div>
         </div>
         <ul class="challenge-deliverables">
@@ -432,7 +433,9 @@ const sections = [
           阅读完整赛事细则
           <Icon name="arrow-right" size={16} />
         </a>
-        <a class="btn btn--soft" href="#register">前往报名入口</a>
+        <a class="btn btn--soft" href={phase.anchor} data-challenge-action="">
+          <span data-challenge-action-label>{phase.label}</span>
+        </a>
       </footer>
     </div>
   </dialog>
@@ -442,26 +445,7 @@ const sections = [
   import '../../scripts/challenge-ascii-planet';
   import '../../scripts/challenge-drawer';
   import '../../scripts/challenge-jumps';
-
-  const registrationStatus = document.querySelector<HTMLElement>('[data-registration-status]');
-  if (registrationStatus) {
-    const opensAt = Date.parse(registrationStatus.dataset.opensAt ?? '');
-    const closesAt = Date.parse(registrationStatus.dataset.closesAt ?? '');
-    const updateStatus = () => {
-      const now = Date.now();
-      const hasOpened = now >= opensAt;
-      registrationStatus.hidden = !hasOpened;
-      if (hasOpened) {
-        const hasClosed = now >= closesAt;
-        registrationStatus.textContent = hasClosed ? '已截止' : '报名中';
-        registrationStatus.className = `challenge-status-pill challenge-status-pill--${hasClosed ? 'closed' : 'open'}`;
-      }
-      const nextChange = hasOpened ? closesAt : opensAt;
-      if (nextChange > now) window.setTimeout(updateStatus, Math.min(nextChange - now, 2_147_483_647));
-    };
-
-    updateStatus();
-  }
+  import '../../scripts/challenge-phase';
 
   const timelineSteps = Array.from(document.querySelectorAll<HTMLElement>('[data-timeline-step]'));
   if (timelineSteps.length > 0) {

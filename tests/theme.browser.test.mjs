@@ -1817,6 +1817,7 @@ test('桌面主题编辑器拖到底部后仍可点击保存', async t => {
 
 test('从赛事抽屉到报名入口后，键盘焦点继续停在报名区', async t => {
   const page = await setup(t, { reducedMotion: 'reduce' });
+  await page.clock.setFixedTime(new Date('2026-11-23T12:00:00+08:00'));
   await page.goto(origin + '/events/');
   const drawer = page.locator('#challenge-info-drawer');
   const trigger = page.locator('.page-hero [data-dialog-open="challenge-info-drawer"]');
@@ -1835,6 +1836,43 @@ test('从赛事抽屉到报名入口后，键盘焦点继续停在报名区', as
     assert.equal(await registration.getByRole('link', { name: '查看腾讯文档报名表' })
       .evaluate(link => document.activeElement === link), true);
   }
+});
+
+test('报名和作品提交截止时，各页入口随赛事阶段更新', async t => {
+  const page = await setup(t, { reducedMotion: 'reduce' });
+  await page.clock.install({ time: new Date('2026-11-23T19:55:00+08:00') });
+  await page.clock.pauseAt(new Date('2026-11-23T19:59:59+08:00'));
+  await page.goto(origin);
+  const banner = page.locator('.home-event-banner');
+  assert.equal(await banner.getAttribute('href'), '/events/#register');
+
+  await page.clock.runFor(1_000);
+  assert.equal(await banner.getAttribute('href'), '/events/#submit');
+  assert.match(await banner.innerText(), /查看作品提交说明/);
+  assert.match(await banner.innerText(), /12 月 4 日 18:00/);
+
+  await page.goto(origin + '/events/');
+  const registration = page.locator('#register');
+  const primaryAction = page.locator('.page-hero [data-challenge-action]');
+  assert.equal(await registration.locator('[data-registration-status]').innerText(), '已截止');
+  assert.equal(await registration.getByText('查看腾讯文档报名表').isVisible(), false);
+  assert.equal(await registration.getByRole('img', { name: '腾讯文档报名表二维码' }).count(), 0);
+  assert.equal(await primaryAction.getAttribute('href'), '#submit');
+  assert.equal(await page.locator('[data-challenge-submission-note]').isVisible(), true);
+
+  await page.goto(origin + '/events/rules/');
+  assert.equal(await primaryAction.getAttribute('href'), '/events/#submit');
+
+  await page.clock.setFixedTime(new Date('2026-12-04T18:00:00+08:00'));
+  await page.goto(origin + '/events/');
+  assert.equal(await primaryAction.getAttribute('href'), '#schedule');
+  assert.equal(await page.locator('[data-challenge-submission-note]').isVisible(), false);
+
+  await page.clock.setFixedTime(new Date('2026-11-21T09:59:59+08:00'));
+  await page.goto(origin + '/events/');
+  assert.equal(await registration.locator('[data-registration-status]').innerText(), '未开始');
+  assert.equal(await registration.getByText('查看腾讯文档报名表').isVisible(), false);
+  assert.equal(await primaryAction.getAttribute('href'), '#schedule');
 });
 
 test('手机左拉赛事速览在松手后打开并可切换到作品要求', async t => {

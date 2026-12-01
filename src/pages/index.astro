@@ -8,26 +8,28 @@ import HomeExploreMenu from '../components/HomeExploreMenu.astro';
 import CduLibraryLineArt from '../components/CduLibraryLineArt.astro';
 import { site } from '../data/site';
 import { challengeConfig } from '../data/challenge';
+import { getChallengePhase } from '../lib/challenge-phase';
 import '../styles/home-v2.css';
 
 const banner = challengeConfig.homeBanner;
+const phase = getChallengePhase();
 ---
 
 <BaseLayout>
   <div class="home-v2">
     <section class="home-hero" aria-labelledby="hero-title">
       <div class="container home-event-banner-wrap" data-enter style="--enter-index: 0">
-        <a class="home-event-banner" href={banner.href}>
+        <a class="home-event-banner" href={`/events/${phase.anchor}`} data-challenge-action="/events/">
           <span class="home-event-banner__badge">
             <span class="status-dot" aria-hidden="true"></span>
             {banner.badge}
           </span>
           <span class="home-event-banner__copy">
             <strong>{banner.title}</strong>
-            <span>{banner.summary}</span>
+            <span data-challenge-summary>{phase.summary}</span>
           </span>
           <span class="home-event-banner__cta">
-            {banner.ctaLabel}
+            <span data-challenge-action-label>{phase.label}</span>
             <Icon name="arrow-right" size={15} />
           </span>
         </a>
@@ -111,6 +113,7 @@ const banner = challengeConfig.homeBanner;
 
 <script>
   import '../scripts/ascii-ai';
+  import '../scripts/challenge-phase';
   import '../scripts/hero-network';
   import '../scripts/pixel-card';
   import '../scripts/target-reticle';
