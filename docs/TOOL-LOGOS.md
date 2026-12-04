@@ -52,7 +52,7 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | Gemini CLI | `/tool-logos/gemini-cli.webp` | https://geminicli.com/_astro/icon.Bo4M5sF3.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | OpenCode | `/tool-logos/opencode.webp` | https://opencode.ai/apple-touch-icon-v3.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | DeepSeek Harness | `/tool-logos/deepseek-harness.webp` | https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/apps/desktop/resources/icon.svg | 官方仓库应用图标，仅用于识别该产品 | 否 |
-| Cursor | `/tool-logos/cursor.webp` | https://cursor.com/marketing-static/icon-192x192-light.png | 品牌官网图标，仅用于识别该产品 | 否 |
+| Grok Build | `/tool-logos/grok.webp` | https://grok.com/images/apple-touch-icon.png | 复用官方 Grok 品牌图标，仅用于识别该产品 | 否 |
 | Cline | `/tool-logos/cline.webp` | https://cline.bot/assets/branding/favicons/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 是 |
 | Midjourney | `/tool-logos/midjourney.svg` | https://docs.midjourney.com/hc/theming_assets/01K1K3SHJHG4BTD9YK9VH9G86N | 官方文档帆船 SVG，仅用于识别该产品 | 是 |
 | ComfyUI | `/tool-logos/comfyui.webp` | https://www.comfy.org/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |

@@ -1,6 +1,6 @@
 # 工具目录核对与取舍记录
 
-> 本文归档 [`src/data/tools.ts`](../../src/data/tools.ts) 各批次（2026-10-24 至 2026-11-15）的官方入口核对依据、名称/仓库迁移、许可边界与暂缓/不收录取舍；现行分类与字段规则见[内容维护规范](../CONTENT-GUIDE.md#6-工具数据)，视图与分区实现见[工具目录开发说明](../modules/tool-catalog.md)，图标来源见[工具图标记录](../TOOL-LOGOS.md)。
+> 本文归档 [`src/data/tools.ts`](../../src/data/tools.ts) 各批次（2026-10-23 至 2026-12-04）的官方入口核对依据、名称/仓库迁移、许可边界与暂缓/不收录取舍；现行分类与字段规则见[内容维护规范](../CONTENT-GUIDE.md#6-工具数据)，视图与分区实现见[工具目录开发说明](../modules/tool-catalog.md)，图标来源见[工具图标记录](../TOOL-LOGOS.md)。
 >
 > 各批次核对范围为官网、官方文档、仓库 README、许可证与维护状态，未逐个平台注册账号、配置密钥或执行真实模型任务测试；价格仅记录模式或使用条件，不写具体金额。
 
@@ -184,3 +184,23 @@
   - **RWKV、updream、NovelAI、互动文字游戏页、OpenCode Zen**：场景较专门或先由同类代表覆盖，待后续有明确使用场景再补。
   - **Dots API、Home**：仅凭截图无法确认唯一官方网址，不猜测入库。
   - **AutoDL.ART**：不与 AutoDL GPU 实例平台混为同一条目，创作需求先由已有工作流工具覆盖。
+
+## 5. 现有条目复核（2026-12-04）
+
+| 条目 | 本次调整与依据 |
+| --- | --- |
+| Grok Build（原 Cursor） | 按[更名公告](https://grok.com/news/cursor-is-now-grok-build)更新[主入口](https://grok.com/product/build)与产品介绍，沿用 `cursor` ID 并保留旧名用于搜索。 |
+| Gemini CLI | [个人账号迁移说明](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en)明确旧服务范围，引导读者查看已收录的 Google Antigravity 或 [Gemini API Key 接入](https://geminicli.com/docs/get-started/authentication/)。 |
+| OpenAI Dots | 按[当前帮助文档](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)更新 Plus、Pro、Business 和组织工作区的资格说明。 |
+| FunASR | 原官网在 2026-12-04 的 TLS 检查中返回证书过期，主入口改为可访问的[官方文档](https://modelscope.github.io/FunASR/)，保留源码仓库。 |
+| Udio | 按[官方公告](https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership)在摘要提示音频、视频和分轨下载限制。 |
+| Runway | 按[商用说明](https://help.runwayml.com/hc/en-us/articles/21668707517587-Can-I-use-the-content-I-made-in-Runway-for-commercial-purposes)修正商用描述，水印与升频依据[套餐说明](https://help.runwayml.com/hc/en-us/articles/21664961171475-Which-plan-is-right-for-me)。 |
+| Qoder | 按[国际站定价](https://docs.qoder.com/account/pricing)记录基础档与自带密钥选项，[中国站](https://qoder.com.cn/)的账号与订阅按其自身规则。 |
+| Codex | 按[入口与套餐文档](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)补充桌面、IDE 与云端任务，开源范围写为 [CLI](https://github.com/openai/codex)。 |
+| Claude Code | 按[官方概览](https://code.claude.com/docs/en/overview)补充桌面和网页入口，并注明桌面订阅及终端、部分 IDE 的第三方模型接入条件。 |
+| Cline | 按[官方概览](https://docs.cline.bot/cline-overview)补充终端、JetBrains，以及官方、第三方或本地模型接入方式。 |
+| Kimi Code | 按[桌面端文档](https://www.kimi.com/resources/kimi-code-desktop)补充第三方模型和官方模型的会员条件，开源范围写为 [CLI](https://github.com/MoonshotAI/kimi-code)。 |
+| MiniMax Code | 区分[桌面端](https://agent.minimax.cn/download)与 MIT 许可的 [MCode CLI](https://github.com/MiniMax-AI/minimax-code)。 |
+| ElevenLabs | 按[官方计量说明](https://elevenlabs.io/docs/help-center/account/general/have-characters-changed)改用积分（credits）。 |
+| vLLM | 按[安装文档](https://docs.vllm.ai/en/latest/getting_started/installation/)补充 AMD ROCm 和 CPU 等硬件路径。 |
+| 百度千帆 | 主入口改为[跳转后的官方产品页](https://cloud.baidu.com/product/qianfan.html)。 |
