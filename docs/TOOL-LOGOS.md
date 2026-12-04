@@ -15,7 +15,7 @@
 
 ### 2026-10-28 API 平台增补
 
-OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从官方站点取得并原样自托管，保留颜色与底板。
+OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从官方站点取得并按统一规格（96×96 WebP）自托管，保留颜色与底板。
 
 | 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
 | --- | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 - 产品类工具优先取官网 180×180 以上的 apple-touch-icon / PWA 图标，其次 favicon；开源项目取官方 GitHub 组织头像。
 - 位图统一压到 96×96 WebP（保留原图透明通道），矢量图保留原始 SVG；单个文件均在 12KB 以内。
 - 图标区不带底色和描边：图标自己有底板就显示底板，本身透明的就浮在卡片上，不额外加白框。
-- 只有黑白灰的近黑标志（如 Cline、Midjourney）才标 `mono: true`，深色主题用 `filter: invert(1)` 提高可见性；Qwen、Udio、Elicit、Coze 等彩色图标不反色，保留品牌原色。
+- 只有黑白灰的近黑标志（如 Cline、Midjourney、DeepSeek 开放平台）才标 `mono: true`，深色主题用 `filter: invert(1)` 提高可见性；Qwen、Udio、Elicit、Coze 等彩色图标不反色，保留品牌原色。
 - 没有配置 `logo` 时显示首字母；已配置图标时默认隐藏字母，`onerror` 移除失败图片后显示首字母。
 - Pi 与 Obsidian 的官方 SVG 原带系统主题媒体查询；保留图形路径并固定为官方浅色样式（Pi 再由本站主题控制反色），避免系统主题与站点主题不一致。
 
@@ -149,6 +149,11 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | OpenAI Dots | `/tool-logos/openai-dots.svg` | https://images.ctfassets.net/8su2tbn87fck/PulStHeDuz5begF06sEwk/c2080ae53243122046ba61074a5f0bd2/dots-o-updated.svg | 品牌官网图标，仅用于识别该产品 | 否 |
 | Claude Duet | `/tool-logos/claude-duet.svg` | https://assets.claude.com/9273e22b909074c1c2d42ca3514a239623f8af40.svg | 官方产品介绍页应用图标，仅用于识别该产品 | 否 |
 | Profer | `/tool-logos/profer.svg` | https://profer.cn/icon.svg?icon.44fsrd6lpuin9.svg | 品牌官网图标，仅用于识别该项目 | 否 |
+
+### 2026-12-04 图标审核、Agent 与聚合平台增补
+
+| 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
+| --- | --- | --- | --- | --- |
 | DSH Go | `/tool-logos/dsh-go.svg` | https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/assets/brand/tile.svg | 官方仓库应用图标，仅用于识别该项目；品牌图形版权归作者所有 | 否 |
 | Mistral Vibe | `/tool-logos/mistral-vibe.webp` | https://docs.mistral.ai/apple-icon.png?apple-icon.3znwxtk9j_80z.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | Kiro | `/tool-logos/kiro.svg` | https://kiro.dev/icon.svg?fe599162bb293ea0 | 品牌官网图标，仅用于识别该产品 | 否 |

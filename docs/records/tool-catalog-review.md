@@ -166,6 +166,7 @@
   - **Qoder**：CN 系列原名「通义灵码」（2026-05-20 更名），保留旧名别名。
   - **MiniMax Code**：口语称呼「Mini Code」无同名官方产品，以官方名称入库并保留 `Mini Code`（及 CLI 名 `MCode`）作为别名。
   - **其他别名与域名跳转**：`TokenHub` 保留旧混元名称为别名；`Mistral Studio` 保留 `La Plateforme` 为别名；`platform.moonshot.cn` 跳转至 `platform.kimi.com`，`platform.minimaxi.com` 跳转至 `platform.minimax.cn` 文档入口，均采用当前域名；同一平台的登录页、密钥页与文档页不重复入库。
+  - **同类延伸产品拆分**：`OpenCode Go`（模型聚合订阅）与 `OpenCode`（开源编程 Agent）、`CodeBuddy`（编程助手 IDE/CLI）与 `WorkBuddy`（办公工作台）按使用场景分别收录，不合并混写。
 - **开源与本地部署标签边界**：
   - 源码可获取但含附加限制条款的项目省略 `open-source` 能力标签，在 `caution` 说明边界：例如 [MinerU LICENSE.md](https://github.com/opendatalab/MinerU/blob/master/LICENSE.md)（含商业门槛与在线服务标识义务）、[n8n LICENSE.md](https://github.com/n8n-io/n8n/blob/master/LICENSE.md)、[Dify LICENSE](https://github.com/langgenius/dify/blob/main/LICENSE)。
   - 在线对话产品（如 Qwen Chat）不借用关联模型开放权重的标签；客户端在本地运行但需连接云端模型时（如 RikkaHub）不标为 `local`；软件开源或本地运行不代表云端模型调用免费或完全离线。
