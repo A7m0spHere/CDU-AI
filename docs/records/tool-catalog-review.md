@@ -204,3 +204,19 @@
 | ElevenLabs | 按[官方计量说明](https://elevenlabs.io/docs/help-center/account/general/have-characters-changed)改用积分（credits）。 |
 | vLLM | 按[安装文档](https://docs.vllm.ai/en/latest/getting_started/installation/)补充 AMD ROCm 和 CPU 等硬件路径。 |
 | 百度千帆 | 主入口改为[跳转后的官方产品页](https://cloud.baidu.com/product/qianfan.html)。 |
+
+## 6. Agent 与 Harness 增补记录（2026-12-04）
+
+| 条目 | 官方入口 | 代码仓库 / 性质 | 核对要点 |
+| --- | --- | --- | --- |
+| Mistral Vibe (`mistral-vibe`) | [官方文档](https://docs.mistral.ai/vibe/code) | [mistralai/mistral-vibe](https://github.com/mistralai/mistral-vibe)（Apache-2.0） | Mistral 官方开源终端编程 Agent，归入海外工具并标注 `open-source`。 |
+| Kiro (`kiro`) | [官网](https://kiro.dev/) | 闭源产品，不附实现仓库 | AWS 的 Spec 驱动 AI IDE 与 CLI；依据[定价页](https://kiro.dev/pricing/)注明月度积分制度与额度共用范围。 |
+| CodeBuddy (`codebuddy`) | [官网](https://www.codebuddy.cn/) | 闭源产品，不附实现仓库 | 腾讯云编程助手（覆盖插件、IDE 与 CLI），与办公工作台 WorkBuddy 分开维护。 |
+| Step Code (`step-code`) | [官方概述](https://platform.stepfun.com/docs/zh/step-code/overview) | [stepfun-ai/Step-Code](https://github.com/stepfun-ai/Step-Code)（MIT，CLI） | 阶跃星辰桌面与终端编程 Agent，支持 `/goal` 长任务托管与 StepPage 发布；桌面端闭源故不标整项 `open-source`，以标签标注 `开源 CLI`。 |
+
+## 7. API 与开发平台分组整理及聚合平台增补（2026-12-04）
+
+- **聚合平台归组整理**：将同时提供第三方或跨厂商多模型聚合接入的云开发平台——`火山方舟`（`volcengine-ark`）、`腾讯云 TokenHub`（`tencent-tokenhub`）、`百度千帆`（`baidu-qianfan`）从 `domestic-vendors` 移入 `domestic-aggregators`（与 `阿里云百炼`、`硅基流动 SiliconFlow` 同组）；`domestic-vendors` 与 `overseas-vendors` 聚焦各模型厂商自家官方 API 入口。
+- **新增海外聚合平台**：
+  - `OpenCode Go`（`opencode-go`）：依据 [OpenCode Go 入口](https://opencode.ai/console/go) 与 [Go 文档](https://opencode.ai/docs/console/go/) 归入 `overseas-aggregators`，说明按动态时间窗口计量的多模型聚合订阅服务。
+  - `CommandCode Goat`（`commandcode-goat`）：依据 [Command Code GOAT 入口](https://commandcode.ai/goat)、[GOAT 文档](https://commandcode.ai/docs/plans/goat) 与 [Provider API 文档](https://commandcode.ai/docs/provider) 归入 `overseas-aggregators`，说明涵盖开放权重与商业模型的多模型聚合订阅及兼容网关。

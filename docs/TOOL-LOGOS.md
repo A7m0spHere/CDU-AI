@@ -150,3 +150,9 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | Claude Duet | `/tool-logos/claude-duet.svg` | https://assets.claude.com/9273e22b909074c1c2d42ca3514a239623f8af40.svg | 官方产品介绍页应用图标，仅用于识别该产品 | 否 |
 | Profer | `/tool-logos/profer.svg` | https://profer.cn/icon.svg?icon.44fsrd6lpuin9.svg | 品牌官网图标，仅用于识别该项目 | 否 |
 | DSH Go | `/tool-logos/dsh-go.svg` | https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/assets/brand/tile.svg | 官方仓库应用图标，仅用于识别该项目；品牌图形版权归作者所有 | 否 |
+| Mistral Vibe | `/tool-logos/mistral-vibe.webp` | https://docs.mistral.ai/apple-icon.png?apple-icon.3znwxtk9j_80z.png | 品牌官网图标，仅用于识别该产品 | 否 |
+| Kiro | `/tool-logos/kiro.svg` | https://kiro.dev/icon.svg?fe599162bb293ea0 | 品牌官网图标，仅用于识别该产品 | 否 |
+| CodeBuddy | `/tool-logos/codebuddy.svg` | https://download.codebuddy.cn/web/website/946a8a71f9985f34f0bfdc87ce1af2c8d9635b9a/assets/logo.svg | 品牌官网图标，仅用于识别该产品 | 否 |
+| Step Code | `/tool-logos/step-code.webp` | https://platform.stepfun.com/docs/mintlify-assets/_mintlify/favicons/stepfun/UaFoV5WshQmKd4Yh/_generated/favicon/apple-touch-icon.png | 官方文档站点图标，仅用于识别该产品 | 否 |
+| OpenCode Go | `/tool-logos/opencode.webp` | https://opencode.ai/apple-touch-icon-v3.png | 复用官方 OpenCode 品牌图标，仅用于识别该平台 | 否 |
+| CommandCode Goat | `/tool-logos/commandcode-goat.webp` | https://commandcode.ai/favicon/2024/android-chrome-192x192.png | 品牌官网图标，仅用于识别该平台 | 否 |

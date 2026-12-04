@@ -31,13 +31,16 @@ test('API 平台按配置优先展示主流模型，顺序不受原始数据排�
       assert.deepEqual(domestic.slice(0, 5), ['deepseek-api', 'qwen-api', 'kimi-api', 'zhipu-api', 'minimax-api']);
       assert.deepEqual(overseas.slice(0, 3), ['openai-api', 'claude-api', 'google-ai-studio']);
       assert.ok(domestic.includes('xiaomi-mimo'));
-      assert.ok(!domestic.includes('aliyun-bailian'));
-      assert.deepEqual(group(view, 'api-domestic-aggregators').toolIds, ['aliyun-bailian', 'siliconflow']);
+      for (const id of ['aliyun-bailian', 'volcengine-ark', 'tencent-tokenhub', 'baidu-qianfan']) {
+        assert.ok(!domestic.includes(id));
+      }
+      assert.deepEqual(group(view, 'api-domestic-aggregators').toolIds, ['aliyun-bailian', 'volcengine-ark', 'tencent-tokenhub', 'baidu-qianfan', 'siliconflow']);
+      assert.deepEqual(group(view, 'api-overseas-aggregators').toolIds, ['openrouter', 'opencode-go', 'commandcode-goat']);
     }
   }
   const api = flatten(createCatalogView('api', tools, categories));
-  assert.equal(api.length, 25);
-  assert.equal(new Set(api).size, 25);
+  assert.equal(api.length, 27);
+  assert.equal(new Set(api).size, 27);
 });
 
 test('Agent 个人助理单独展示，其余工具按国内、海外、开源归组', () => {
