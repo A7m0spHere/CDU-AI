@@ -19,23 +19,23 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 
 | 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
 | --- | --- | --- | --- | --- |
-| 小米 MiMo 开放平台 | `/tool-logos/xiaomi-mimo.png` | https://platform.xiaomimimo.com/favicon.png | 官方 MiMo 开放平台图标，仅用于识别该平台 | 否 |
-| Qwen API 官方入口 | `/tool-logos/qwen-api.png` | https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png | Qwen 官方站点图标，仅用于识别该 API 入口 | 否 |
-| 腾讯云 TokenHub | `/tool-logos/tencent-tokenhub.ico` | https://cloudcache.tencent-cloud.com/qcloud/favicon.ico | 腾讯云官网图标，仅用于识别该平台 | 否 |
-| 百度千帆 | `/tool-logos/baidu-qianfan.ico` | https://bce.bdstatic.com/img/newfavicon.ico | 百度智能云官方文档图标，仅用于识别该平台 | 否 |
-| 阶跃星辰开放平台 | `/tool-logos/stepfun-api.png` | https://platform.stepfun.com/images/title-logo.png | 官方开放平台图标，仅用于识别该平台 | 否 |
-| 讯飞星火开放平台 | `/tool-logos/spark-api.ico` | https://xinghuo.xfyun.cn/spark-icon.ico | 官方星火站点图标，仅用于识别该平台 | 否 |
+| 小米 MiMo 开放平台 | `/tool-logos/xiaomi-mimo.webp` | https://platform.xiaomimimo.com/favicon.png | 官方 MiMo 开放平台图标，仅用于识别该平台 | 否 |
+| Qwen API 官方入口 | `/tool-logos/qwen-api.webp` | https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png | Qwen 官方站点图标，仅用于识别该 API 入口 | 否 |
+| 腾讯云 TokenHub | `/tool-logos/tencent-tokenhub.webp` | https://cloudcache.tencent-cloud.com/qcloud/favicon.ico | 腾讯云官网图标，仅用于识别该平台 | 否 |
+| 百度千帆 | `/tool-logos/baidu-qianfan.webp` | https://bce.bdstatic.com/img/newfavicon.ico | 百度智能云官方文档图标，仅用于识别该平台 | 否 |
+| 阶跃星辰开放平台 | `/tool-logos/stepfun-api.webp` | https://platform.stepfun.com/images/title-logo.png | 官方开放平台图标，仅用于识别该平台 | 否 |
+| 讯飞星火开放平台 | `/tool-logos/spark-api.webp` | https://xinghuo.xfyun.cn/spark-icon.ico | 官方星火站点图标，仅用于识别该平台 | 否 |
 | OpenAI API 平台 | `/tool-logos/codex.webp` | https://github.com/openai.png | 官方 OpenAI 组织头像，仅用于识别该平台 | 否 |
 | Claude API 平台 | `/tool-logos/claude.webp` | https://claude.ai/apple-touch-icon.png | 官方 Claude 品牌图标，仅用于识别该平台 | 否 |
 | Grok API 平台 | `/tool-logos/grok.webp` | https://grok.com/images/apple-touch-icon.png | 官方 Grok 品牌图标，仅用于识别该平台 | 否 |
-| Mistral Studio | `/tool-logos/mistral-studio.ico` | https://mistral.ai/favicon.ico | Mistral 官网图标，仅用于识别该平台 | 否 |
-| Cohere 开发平台 | `/tool-logos/cohere-api.png` | https://cohere.com/apple-touch-icon.png | Cohere 官网图标，仅用于识别该平台 | 否 |
+| Mistral Studio | `/tool-logos/mistral-studio.webp` | https://mistral.ai/favicon.ico | Mistral 官网图标，仅用于识别该平台 | 否 |
+| Cohere 开发平台 | `/tool-logos/cohere-api.webp` | https://cohere.com/apple-touch-icon.png | Cohere 官网图标，仅用于识别该平台 | 否 |
 
 ### 已有工具
 
 | 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
 | --- | --- | --- | --- | --- |
-| WPS AI | `/tool-logos/wps-ai.ico` | https://x.wps.cn/favicon.ico | 品牌官网图标，仅用于识别该产品 | 否 |
+| WPS AI | `/tool-logos/wps-ai.webp` | https://x.wps.cn/favicon.ico | 品牌官网图标，仅用于识别该产品 | 否 |
 | Notion AI | `/tool-logos/notion-ai.webp` | https://www.notion.com/front-static/logo-ios.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | Zotero | `/tool-logos/zotero.webp` | https://www.zotero.org/support/_media/logo/zotero_256x256x32.png | 官方品牌素材，仅用于识别该软件；商标归品牌方 | 否 |
 | Obsidian | `/tool-logos/obsidian.svg` | https://obsidian.md/favicon.svg | 品牌官网图标，仅用于识别该产品 | 否 |
@@ -100,7 +100,7 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | AutoDL 算力云 | `/tool-logos/autodl.webp` | https://www.autodl.com/favicon.png | 品牌官网图标，仅用于识别该平台 | 否 |
 | Google AI Studio | `/tool-logos/google-ai-studio.webp` | https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png | 品牌官网图标，仅用于识别该平台 | 否 |
 | 阿里云百炼 | `/tool-logos/aliyun-bailian.webp` | https://img.alicdn.com/imgextra/i1/O1CN01Es0c28049TL083Vo_!!6000000002263-2-tps-64-64.png | 官方控制台图标，仅用于识别该平台 | 否 |
-| DeepSeek 开放平台 | `/tool-logos/deepseek-api.webp` | https://fe-static.deepseek.com/platform/favicon.svg | 官方平台图标，仅用于识别该平台 | 否 |
+| DeepSeek 开放平台 | `/tool-logos/deepseek-api.svg` | https://fe-static.deepseek.com/platform/favicon.svg | 官方平台图标，仅用于识别该平台 | 是 |
 | 智谱 BigModel 开放平台 | `/tool-logos/zhipu-api.webp` | https://bigmodel.cn/static/images/favicon.png | 官方平台图标，仅用于识别该平台 | 否 |
 | Kimi API 开放平台 | `/tool-logos/kimi-api.webp` | https://platform.kimi.com/favicon-light.ico?v=3 | 官方平台图标，仅用于识别该平台 | 否 |
 | MiniMax 开放平台 | `/tool-logos/minimax-api.webp` | https://platform.minimax.cn/docs/_mintlify/favicons/minimax-zh/DMz0Zpj7JInghPSs/_generated/favicon/apple-touch-icon.png | 官方平台图标，仅用于识别该平台 | 否 |
@@ -119,7 +119,7 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 - 图标区不带底色和描边：图标自己有底板就显示底板，本身透明的就浮在卡片上，不额外加白框。
 - 只有黑白灰的近黑标志（如 Cline、Midjourney）才标 `mono: true`，深色主题用 `filter: invert(1)` 提高可见性；Qwen、Udio、Elicit、Coze 等彩色图标不反色，保留品牌原色。
 - 没有配置 `logo` 时显示首字母；已配置图标时默认隐藏字母，`onerror` 移除失败图片后显示首字母。
-- Pi 的官方 SVG 带系统主题媒体查询；保留图形路径，固定为官方浅色单色样式，再由本站主题控制反色，避免系统主题与站点主题不一致。
+- Pi 与 Obsidian 的官方 SVG 原带系统主题媒体查询；保留图形路径并固定为官方浅色样式（Pi 再由本站主题控制反色），避免系统主题与站点主题不一致。
 
 ## 后续增补图标（2026-10-24 起）
 
@@ -149,3 +149,4 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | OpenAI Dots | `/tool-logos/openai-dots.svg` | https://images.ctfassets.net/8su2tbn87fck/PulStHeDuz5begF06sEwk/c2080ae53243122046ba61074a5f0bd2/dots-o-updated.svg | 品牌官网图标，仅用于识别该产品 | 否 |
 | Claude Duet | `/tool-logos/claude-duet.svg` | https://assets.claude.com/9273e22b909074c1c2d42ca3514a239623f8af40.svg | 官方产品介绍页应用图标，仅用于识别该产品 | 否 |
 | Profer | `/tool-logos/profer.svg` | https://profer.cn/icon.svg?icon.44fsrd6lpuin9.svg | 品牌官网图标，仅用于识别该项目 | 否 |
+| DSH Go | `/tool-logos/dsh-go.svg` | https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/assets/brand/tile.svg | 官方仓库应用图标，仅用于识别该项目；品牌图形版权归作者所有 | 否 |

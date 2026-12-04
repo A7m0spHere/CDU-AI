@@ -1816,7 +1816,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'docs',
     logo: {
-      src: '/tool-logos/xiaomi-mimo.png',
+      src: '/tool-logos/xiaomi-mimo.webp',
       source: 'https://platform.xiaomimimo.com/favicon.png',
       license: '官方 MiMo 开放平台图标，仅用于识别该平台',
     },
@@ -1841,7 +1841,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'official',
     logo: {
-      src: '/tool-logos/qwen-api.png',
+      src: '/tool-logos/qwen-api.webp',
       source: 'https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png',
       license: 'Qwen 官方站点图标，仅用于识别该 API 入口',
     },
@@ -1866,7 +1866,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'official',
     logo: {
-      src: '/tool-logos/tencent-tokenhub.ico',
+      src: '/tool-logos/tencent-tokenhub.webp',
       source: 'https://cloudcache.tencent-cloud.com/qcloud/favicon.ico',
       license: '腾讯云官网图标，仅用于识别该平台',
     },
@@ -1891,7 +1891,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-12-04',
     basis: 'official',
     logo: {
-      src: '/tool-logos/baidu-qianfan.ico',
+      src: '/tool-logos/baidu-qianfan.webp',
       source: 'https://bce.bdstatic.com/img/newfavicon.ico',
       license: '百度智能云官方文档图标，仅用于识别该平台',
     },
@@ -1916,7 +1916,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'official',
     logo: {
-      src: '/tool-logos/stepfun-api.png',
+      src: '/tool-logos/stepfun-api.webp',
       source: 'https://platform.stepfun.com/images/title-logo.png',
       license: '官方开放平台图标，仅用于识别该平台',
     },
@@ -1941,7 +1941,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'docs',
     logo: {
-      src: '/tool-logos/spark-api.ico',
+      src: '/tool-logos/spark-api.webp',
       source: 'https://xinghuo.xfyun.cn/spark-icon.ico',
       license: '官方星火站点图标，仅用于识别该平台',
     },
@@ -2041,7 +2041,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'docs',
     logo: {
-      src: '/tool-logos/mistral-studio.ico',
+      src: '/tool-logos/mistral-studio.webp',
       source: 'https://mistral.ai/favicon.ico',
       license: 'Mistral 官网图标，仅用于识别该平台',
     },
@@ -2066,7 +2066,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-28',
     basis: 'docs',
     logo: {
-      src: '/tool-logos/cohere-api.png',
+      src: '/tool-logos/cohere-api.webp',
       source: 'https://cohere.com/apple-touch-icon.png',
       license: 'Cohere 官网图标，仅用于识别该平台',
     },
@@ -2141,9 +2141,10 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-24',
     basis: 'official',
     logo: {
-      src: '/tool-logos/deepseek-api.webp',
+      src: '/tool-logos/deepseek-api.svg',
       source: 'https://fe-static.deepseek.com/platform/favicon.svg',
       license: '官方平台图标，仅用于识别该平台',
+      mono: true,
     },
     tags: ['国内平台', 'API', 'DeepSeek', '推理', '模型接入', '开发平台'],
     caution: '聊天网页与 API 是不同使用入口，接入前确认所选模型、调用额度、计费与速率限制。',
@@ -2414,7 +2415,7 @@ export const tools: Tool[] = [
     verifiedOn: '2026-10-25',
     basis: 'official',
     logo: {
-      src: '/tool-logos/wps-ai.ico',
+      src: '/tool-logos/wps-ai.webp',
       source: 'https://x.wps.cn/favicon.ico',
       license: '品牌官网图标，仅用于识别该产品',
     },
@@ -2858,6 +2859,11 @@ export const tools: Tool[] = [
     tier: '社区热门',
     verifiedOn: '2026-12-04',
     basis: 'docs',
+    logo: {
+      src: '/tool-logos/dsh-go.svg',
+      source: 'https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/assets/brand/tile.svg',
+      license: '官方仓库应用图标，仅用于识别该项目；品牌图形版权归作者所有',
+    },
     tags: ['对话', 'Android', '手机', 'DeepSeek Harness', '远程连接'],
     caution: 'Android 8 及以上可安装，iOS 版仍在开发。模型请求由配置的提供方处理，费用取决于所用服务。',
   },
