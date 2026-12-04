@@ -13,7 +13,7 @@ export const toolSections = {
     { id: 'personal', name: 'Personal Agent · 个人助理', description: '围绕个人目标持续处理任务，连接应用、保留上下文或执行定时流程，包含云端产品与自托管项目。', toolIds: personalAgentIds },
     { id: 'domestic', name: '国内工具', description: '国内厂商推出的 Agent 与 Harness，包含厂商官方开源工具。', field: 'catalogGroup', value: 'domestic', excludeIds: personalAgentIds },
     { id: 'overseas', name: '海外工具', description: '海外厂商推出的 Agent 产品与开发工具。', field: 'catalogGroup', value: 'overseas', excludeIds: personalAgentIds },
-    { id: 'open-source', name: '开源工具', description: '社区维护的开源 Agent、Harness、客户端与知识库工具；个人助理集中在 Personal Agent 分区。', field: 'catalogGroup', value: 'open-source', excludeIds: personalAgentIds, collapse: { label: '更多开源 Agent 与 Harness', featuredIds: ['opencode', 'pi', 'cherry-studio', 'ragflow'] } },
+    { id: 'open-source', name: '开源工具', description: '社区维护的开源 Agent、Harness、客户端与知识库工具；个人助理集中在 Personal Agent 分区。', field: 'catalogGroup', value: 'open-source', excludeIds: personalAgentIds, collapse: { label: '更多开源 Agent 与 Harness', featuredIds: ['opencode', 'pi', 'cherry-studio', 'ragflow', 'profer'] } },
   ],
   aigc: [
     { id: 'image', name: '图片创作', description: '主要用于图片生成、编辑与视觉设计，兼有能力见工具介绍。', field: 'aigcSection', value: 'image' },
