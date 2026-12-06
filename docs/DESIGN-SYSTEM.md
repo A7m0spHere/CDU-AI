@@ -143,6 +143,8 @@
 - 首屏前内联脚本读取本地偏好或系统偏好，避免闪烁。
 - 顶栏主题按钮提供内置浅色 / 深色、预设与自定义主题。
 - 预设按浅色、深色和特色分组；特色主题可使用随站点提供的像素贴图、字体或角色图片。素材来源与署名见 [主题素材记录](THEME-ASSETS.md)，第三方图片不改按代码的 MIT 许可发布。
+- 「小计姬」主题内置主题表情：句号 / 问号由运行时的 `techne-punct.ts` 换成角色表情，正文短码（如 `:比耶:`）在构建期换成内联小图；其他主题、代码块、表单控件与搜索弹层保持正常标点。写法与映射见[内容维护规范](CONTENT-GUIDE.md#正文表情)。
+- 彩蛋主题 `preset-egg-mascot` 标记为 `hidden`，不出现在主题面板列表：在首页连点品牌徽标 3 次（900ms 内）解锁，换上沉浸浮层与吉祥物水印，并弹出「彩蛋解锁：成大吉祥物」提示；选回其他主题即恢复正常外观。
 - 自定义编辑器支持实时预览、渐变、背景图片及 JSON 导入 / 导出；关闭或取消时停止预览并恢复原主题。自动文字配色按实际对比度选择深浅色，主按钮默认与 hover 均保持可读。
 - 语言高亮代码块的文字和注释跟随自定义主题，切回内置主题时恢复 Shiki 原有语法高亮。指南中的 `text` 纯文本代码块跟随主题次级表面色与正文文字色。
 - 自定义主题列表保存、导入与删除失败时，保留原存档并显示可见错误，不把失败操作显示为已完成。
@@ -207,12 +209,14 @@ src/styles/
 ├── pages.css         跨页面区块与响应式骨架
 ├── vibe.css          全站导航、紧凑排版与搜索
 ├── pages-v2.css      共享 PageHeader、元信息、空状态与过渡
-├── routes/           工具、作品、活动、关于、社区与错误页的专属规则
+├── routes/           工具、作品详情、作品广场、活动、关于、社区与错误页的专属规则
 ├── reading.css       共享阅读布局、指南导航、桌面页内目录与手机小节抽屉
 ├── theme-picker.css  色板菜单与可选光效开关
 ├── theme-editor.css  首次编辑或导入主题时加载的对话框与表单
 ├── image-mode.css    背景图片主题与磨砂适配
 ├── techne.css        特色场景浮层样式
+├── sticker.css       小计姬主题的正文标点表情样式
+├── egg-mascot.css    吉祥物彩蛋主题的沉浸浮层与解锁提示
 ├── fonts.css         站内内置像素字体声明
 ├── cursor-glow.css   全站指针光晕样式（默认关闭）
 ├── cursor-trail.css  全站指针流星拖尾画布样式（默认关闭）
@@ -225,7 +229,7 @@ src/styles/
 
 约定：
 
-- 通用组件先复用 `components.css`。工具、作品、活动、关于、社区与错误页的专属规则在 `routes/` 对应文件中维护。`global.css` 保留令牌、基础、共享组件、导航、搜索、目录和阅读布局。`reading.css` 位于 vibe 与 pages-v2 之间，维持阅读页现有覆盖顺序。首页、指南、术语页分别使用 `home-v2.css`、`notion.css` 与 `glossary.css` 的局部样式。编辑器样式以 URL 资产在首次打开时加载，避免 Astro 把动态模块的普通 CSS 导入提升到全站。
+- 通用组件先复用 `components.css`。工具、作品详情与作品广场、活动、关于、社区与错误页的专属规则在 `routes/` 对应文件中维护。`global.css` 保留令牌、基础、共享组件、导航、搜索、目录和阅读布局。`reading.css` 位于 vibe 与 pages-v2 之间，维持阅读页现有覆盖顺序。首页、指南、术语页分别使用 `home-v2.css`、`notion.css` 与 `glossary.css` 的局部样式。编辑器样式以 URL 资产在首次打开时加载，避免 Astro 把动态模块的普通 CSS 导入提升到全站。
 - 不引入 CSS 框架；类名采用 BEM 风格的短横线命名。
 - 深色主题只通过语义令牌切换。
 - 改动视觉后检查 1440 / 1024 / 390 / 320 四个宽度，并重跑 `npm run verify` 与 axe。
@@ -236,10 +240,12 @@ src/styles/
 | --- | --- |
 | `AsciiAI` | 首页 Canvas 字符画与局部指针驱散；无 JS 时回退文字 |
 | `HeroNetwork` | 人物插画、六个入口与 SVG 连线；交互由 `hero-network.ts` / `target-reticle.ts` 增强 |
-| `HomeScenarios` / `ScenarioArt` / `ScenarioWorkspaceArt` | 三组非链接的应用场景叠卡及 HTML/CSS 概念示意；数据见 `home-scenarios.ts`，交互由 `scripts/home-scenarios.ts` 增强 |
-| `HomeExploreMenu` / `ExploreMenuArt` | 指南、工具、术语的三个原生链接及流动横幅示意图，交互由 `scripts/home-explore-menu.ts` 增强 |
-| `CduLibraryLineArt` | 成都大学主图书馆的纯线条 SVG，三维坐标见 `lib/library-model.ts`，`scripts/library-viewer.ts` 增强拖动环绕、俯角调整与键盘操作。鼠标拖动与方向键按屏幕方向旋转，向上降低俯角、向下提高俯角，触摸横向拖动旋转。右侧入口悬停或聚焦时转向门厅并打开对应玻璃门，三组门是导航交互示意。鼠标离开图形或菜单、焦点离开交互区时自动复位，拖出图形的手势在松手后复位。Home 键和双击也可恢复默认视角。线条跟随主题，减少动效时直接更新姿态，无 JS 时保留静态线稿和原生链接 |
+| `HomeScenarios` / `ScenarioArt` / `ScenarioWorkspaceArt` | 三组非链接的应用场景叠卡及 HTML/CSS 概念示意；数据见 `src/data/home-scenarios.ts`，交互由 `src/scripts/home-scenarios.ts` 增强 |
+| `HomeExploreMenu` / `ExploreMenuArt` | 指南、工具、术语的三个原生链接及流动横幅示意图，交互由 `src/scripts/home-explore-menu.ts` 增强 |
+| `CduLibraryLineArt` | 成都大学主图书馆的纯线条 SVG，三维坐标见 `lib/library-model.ts`，`src/scripts/library-viewer.ts` 增强拖动环绕、俯角调整与键盘操作。鼠标拖动与方向键按屏幕方向旋转，向上降低俯角、向下提高俯角，触摸横向拖动旋转。右侧入口悬停或聚焦时转向门厅并打开对应玻璃门，三组门是导航交互示意。鼠标离开图形或菜单、焦点离开交互区时自动复位，拖出图形的手势在松手后复位。Home 键和双击也可恢复默认视角。线条跟随主题，减少动效时直接更新姿态，无 JS 时保留静态线稿和原生链接 |
 | `PageHeader` | 内容列表页的编号、状态 chips 与可选说明区 |
+| `ShowcaseCard` | 作品广场的模板 / 参赛作品卡片：封面、状态徽标、元信息、标签与入口都由数据生成 |
+| `PageSources` | 正文「参考来源」列表，超过 2 条时折叠为下拉（`collapseAfter` 可调） |
 | `EmptyContent` | 空集合的内容准备状态与参与入口 |
 | `GuideNav` | 桌面和移动端共用指南导航，处理分组、当前页、「待补充」和「可选读」 |
 | `ArticleToc` | 指南、术语和作品详情的页内目录，根据正文标题生成锚点链接（桌面端右侧目录 + 手机端「本页小节」抽屉） |

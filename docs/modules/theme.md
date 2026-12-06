@@ -19,6 +19,8 @@
 | [`theme-editor.ts`](../../src/scripts/theme-editor.ts) | `ThemeEditorHost` 接口、草稿、预览、文件读取、导入导出 |
 | [`tokens.css`](../../src/styles/tokens.css)、[`theme-picker.css`](../../src/styles/theme-picker.css)、[`theme-editor.css`](../../src/styles/theme-editor.css) | 默认令牌、菜单及按需加载的编辑器样式 |
 | [`image-mode.css`](../../src/styles/image-mode.css)、[`techne.css`](../../src/styles/techne.css)、[`fonts.css`](../../src/styles/fonts.css) | 图片背景、特色场景和站内字体 |
+| [`egg-mascot.css`](../../src/styles/egg-mascot.css) | 彩蛋主题 `preset-egg-mascot`（`hidden`，首页连点徽标 3 次解锁）的沉浸浮层与解锁提示 |
+| [`sticker.css`](../../src/styles/sticker.css)、[`techne-stickers.mjs`](../../src/data/techne-stickers.mjs)、[`remark-techne-stickers.mjs`](../../src/lib/remark-techne-stickers.mjs)、[`techne-punct.ts`](../../src/scripts/techne-punct.ts) | 小计姬主题的正文标点表情：运行时替换标点、构建期替换短码；写法见[内容维护规范](../CONTENT-GUIDE.md#正文表情) |
 | [`theme-code-tokens.mjs`](../../src/lib/theme-code-tokens.mjs) | 连接 Markdown 高亮产物与代码文字、注释的主题变量 |
 | [`notion.css`](../../src/styles/notion.css) | 指南正文样式，包含纯文本代码块的表面与文字配色 |
 
@@ -111,7 +113,7 @@
 
 三个旋钮都在同一条规则里：`--art-outline-ink` 换描边颜色（想要彩色描边可改成 `var(--accent)`，但正文会带色边）、`--art-outline-w` / `--art-outline-w2` 调两层厚度、`--art-outline-glow` 调柔光浓淡。实测把描边换成 `--ink` 或纯黑会让小号灰字糊成一团，正文场景不建议。
 
-自带实底或使用 `background-clip: text` 的元素可设 `text-shadow: none`。常见组件由 `image-mode.css` 集中处理，赛事名称在 `events.css` 的渐变文字规则中关闭描边。
+自带实底或使用 `background-clip: text` 的元素可设 `text-shadow: none`。常见组件由 `image-mode.css` 集中处理，赛事名称在 `src/styles/routes/events.css` 的渐变文字规则中关闭描边。
 
 ## 验证与排障
 

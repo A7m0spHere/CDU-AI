@@ -36,14 +36,18 @@ const {
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonicalUrl = !noIndex && Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 
-/* 预设主题在构建期解析为变量表，供首屏防闪烁脚本直接应用 */
-const bootPresets = presetThemes.map((preset) => ({
-  id: preset.id,
-  base: preset.params.base,
-  vars: resolveThemeVars(preset.params),
+/* 预设主题在构建期解析为变量表，供首屏防闪烁脚本直接应用。
+   变量名在每个预设间大量重复，所以内联进 HTML 时按「共享键名 + 值数组」压缩，
+   首屏脚本再把它还原成 { base, vars, scene }；减少每页重复的脚本体积。 */
+const bootPresetVars = presetThemes.map((preset) => resolveThemeVars(preset.params));
+const bootVarKeys = Array.from(new Set(bootPresetVars.flatMap((vars) => Object.keys(vars))));
+const bootPresets = presetThemes.map((preset, index) => [
+  preset.id,
+  preset.params.base === 'dark' ? 1 : 0,
+  bootVarKeys.map((key) => bootPresetVars[index][key] ?? ''),
   /* 彩蛋场景：由 egg-mascot.css 接管沉浸浮层（普通主题为空） */
-  scene: preset.id === EGG_THEME_ID ? EGG_SCENE : '',
-}));
+  preset.id === EGG_THEME_ID ? EGG_SCENE : '',
+]);
 const bootStorageKeys = {
   theme: THEME_STORAGE_KEY,
   customThemes: CUSTOM_THEMES_STORAGE_KEY,
@@ -87,7 +91,7 @@ const bootStorageKeys = {
       </style>
     </noscript>
 
-    <script is:inline define:vars={{ bootPresets, bootStorageKeys }}>
+    <script is:inline define:vars={{ bootPresets, bootVarKeys, bootStorageKeys }}>
       (() => {
         const root = document.documentElement;
         // 鼠标光效 / 光效拖尾默认关闭，仅在用户显式开启（存储值为 'on'）时首屏启用，避免刷新闪烁
@@ -105,7 +109,13 @@ const bootStorageKeys = {
           let theme = null;
           if (saved && saved !== 'light' && saved !== 'dark') {
             if (saved.indexOf('preset-') === 0) {
-              theme = bootPresets.find((item) => item.id === saved) || null;
+              /* 行格式：[id, base(1=dark), 变量值数组, 场景] */
+              const row = bootPresets.find((item) => item[0] === saved);
+              if (row) {
+                const vars = {};
+                for (let i = 0; i < bootVarKeys.length; i += 1) vars[bootVarKeys[i]] = row[2][i];
+                theme = { base: row[1] ? 'dark' : 'light', vars: vars, scene: row[3] };
+              }
             } else {
               const list = JSON.parse(localStorage.getItem(bootStorageKeys.customThemes) || '[]');
               theme = Array.isArray(list)

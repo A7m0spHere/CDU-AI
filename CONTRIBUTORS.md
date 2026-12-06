@@ -31,6 +31,12 @@
 
 以下按时间段记录 **[@A7m0spHere](https://github.com/A7m0spHere)** 的阶段维护成果；外部贡献者的初稿、代码与主题设计按各自条目独立署名。
 
+#### 2026-11-22—2026-11-25
+
+- **作品广场与赛事规则归档上线（2026-11-22）**：上线 `/works/` 作品广场、8 个新手模板的在线演示与详情页、模板启动包下载，并以 [`template-start-prompt.ts`](src/lib/template-start-prompt.ts) 从模板数据生成「启动提示词」；新增按届次冻结的 `/events/archive/` 规则归档，把当前赛事规则与历史版本分开；同步 README、架构说明、贡献说明与站内链接检查。见 [PR #52](https://github.com/A7m0spHere/CDU-AI/pull/52)。
+- **指南图注与参考来源折叠（2026-11-23）**：优化《第一次使用 Agent》的图注与留白，超过两条的参考来源改为折叠展示。见 [`e072bc1`](https://github.com/A7m0spHere/CDU-AI/commit/e072bc1)。
+- **外部贡献审核与收口（2026-11-25）**：审核并合入 `@litangking114` 的 [PR #53](https://github.com/A7m0spHere/CDU-AI/pull/53)（赛程时间线已过节点自动置灰）与 `@QiLiMiao` 的 [PR #54](https://github.com/A7m0spHere/CDU-AI/pull/54)（小计姬主题重构、吉祥物彩蛋主题与主题内表情）；合并前修复主题与彩蛋交互回归（[`ebc68d4`](https://github.com/A7m0spHere/CDU-AI/commit/ebc68d4)）。原创实现见「内容与结构贡献」「代码与交互」中的独立署名。
+
 #### 2026-11-01—2026-11-21
 
 - **全站指针光效 PR 审核与收口（2026-11-21）**：审核并合入 `@FJHin` 贡献的 [PR #48](https://github.com/A7m0spHere/CDU-AI/pull/48)（原创实现见「代码与交互」独立署名），合并前将「鼠标光效 / 光效拖尾」双开关调整为默认关闭、引入 `--brand-rgb` 使全链路光效跟随主题强调色、优化拖尾 2D 分段渲染性能、适配术语词典行与正文大图容器并清理过程验证截图。
@@ -56,7 +62,7 @@
 
 ## 内容与结构贡献
 
-**[@litangking114](https://github.com/litangking114)** — **[PR #43](https://github.com/A7m0spHere/CDU-AI/pull/43)**（2026-11-21）：整理第八届网络创新大赛 AI 创作挑战赛的赛程、分组、评审与奖项，提供腾讯文档报名入口和二维码，[PR #44](https://github.com/A7m0spHere/CDU-AI/pull/44) 吸收了这些赛事内容；并在 **[PR #46](https://github.com/A7m0spHere/CDU-AI/pull/46)**（2026-11-21）将报名审核通知统一修正为“组委审核后加入比赛 QQ 群”，同步搜索索引、测试与架构文档。
+**[@litangking114](https://github.com/litangking114)** — **[PR #43](https://github.com/A7m0spHere/CDU-AI/pull/43)**（2026-11-21）：整理第八届网络创新大赛 AI 创作挑战赛的赛程、分组、评审与奖项，提供腾讯文档报名入口和二维码，[PR #44](https://github.com/A7m0spHere/CDU-AI/pull/44) 吸收了这些赛事内容；并在 **[PR #46](https://github.com/A7m0spHere/CDU-AI/pull/46)**（2026-11-21）将报名审核通知统一修正为“组委审核后加入比赛 QQ 群”，同步搜索索引、测试与架构文档；随后在 **[PR #53](https://github.com/A7m0spHere/CDU-AI/pull/53)**（2026-11-25）为赛程节点补充 `endsAt` 时间并由页面按到期状态自动置灰。
 
 **[@FJHin](https://github.com/FJHin)**（git 署名 `Scenic`）— **[PR #1](https://github.com/A7m0spHere/CDU-AI/pull/1)**（2026-10-18）：把术语表从 `src/data/glossary.ts` 的数组迁移为 Markdown 内容集合，新增 `/glossary/[id]/` 详情页（一句话说清 / 打个比方 / 它是怎么运作的 / 你会碰到它的场景 / 常见误解），改造搜索索引与分类筛选，并补上内容层测试（49 个文件，+2255 / −411）。这批词条正文在 2026-10-20 的内容重建（#13）中清空重写，但内容集合、详情页与字段校验的结构沿用至今。
 
@@ -71,6 +77,8 @@
 **[@QiLiMiao](https://github.com/QiLiMiao)** — **[PR #31](https://github.com/A7m0spHere/CDU-AI/pull/31)**（2026-10-24）：贡献可视化主题系统，包括主题选择面板、预设主题、自定义编辑器、背景图片和 JSON 导入导出，并将全站样式接入主题令牌。
 
 在 **[PR #32](https://github.com/A7m0spHere/CDU-AI/pull/32)**（2026-10-27）中继续扩展主题系统：新增 7 个预设主题，按浅色、深色与特色分组，加入像素贴图、角色背景，以及字体风格选择与字体文件导入支持。
+
+在 **[PR #54](https://github.com/A7m0spHere/CDU-AI/pull/54)**（2026-11-25）中重构小计姬主题：新增正文标点表情与短码、可隐藏的吉祥物彩蛋主题（首页连点徽标 3 次解锁）及配套沉浸浮层；合并前由维护者修复主题与彩蛋交互回归。
 
 ## 参考项目与资料
 

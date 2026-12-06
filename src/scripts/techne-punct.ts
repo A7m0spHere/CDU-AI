@@ -120,10 +120,22 @@ function scan(root: Element | DocumentFragment): void {
   for (const node of targets) wrapPunct(node);
 }
 
-function start(): void {
+/* 只有「小计姬」主题（html[data-bg-scene='techne']）才渲染表情，
+   其余主题里替换标点不会有任何可见结果，只会白付 DOM 与布局成本。
+   所以扫描与 observer 都按当前主题懒启动，切走时断开。 */
+let scanning = false;
+let observer: MutationObserver | null = null;
+
+function isTechneScene(): boolean {
+  return document.documentElement.dataset.bgScene === 'techne';
+}
+
+function startScanning(): void {
+  if (scanning) return;
+  scanning = true;
   scan(document.body);
 
-  const observer = new MutationObserver((records) => {
+  observer = new MutationObserver((records) => {
     const roots = new Set<Element>();
     for (const record of records) {
       for (const node of record.addedNodes) {
@@ -140,8 +152,30 @@ function start(): void {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
+function stopScanning(): void {
+  scanning = false;
+  observer?.disconnect();
+  observer = null;
+}
+
+/** 主题切换会改写 <html data-bg-scene>，这里跟随启用/停用 */
+function sync(): void {
+  if (isTechneScene()) startScanning();
+  else stopScanning();
+}
+
+function boot(): void {
+  sync();
+  /* 已替换的 .punct 在其他主题下按普通标点显示（样式只在 techne 下生效），
+     不必回滚；重新进入小计姬主题时补扫新增节点即可（.punct 本身被跳过）。 */
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-bg-scene'],
+  });
+}
+
 if (document.body) {
-  start();
+  boot();
 } else {
-  document.addEventListener('DOMContentLoaded', start, { once: true });
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
 }
