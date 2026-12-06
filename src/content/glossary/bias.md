@@ -7,19 +7,21 @@ aliases:
   - "算法偏见"
   - "模型偏见"
 definition: "AI 模型在输出结果中对特定人群、性别、文化或观点表现出的系统性倾斜与刻板模式。"
-example: "在未指定性别的职业描述或翻译任务中，模型反复将医生默认关联为男性而将护士默认关联为女性，即属典型的算法偏见。"
+example: "例如，给系统两组几乎相同的句子，只调换职业人物对应的性别代词。如果它总在反刻板印象的一组更容易认错代词指向，就有了需要调查的偏见线索。"
 order: 5
 related:
   - "training-data"
   - "fine-tuning"
   - "hallucination"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "What is AI bias? · IBM"
-    url: "https://www.ibm.com/think/topics/ai-bias"
+  - title: "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence · NIST"
+    url: "https://doi.org/10.6028/NIST.SP.1270"
+  - title: "Gender Bias in Coreference Resolution: Evaluation and Debiasing Methods · WinoBias 原始研究"
+    url: "https://aclanthology.org/N18-2003/"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审对照 NIST 偏见报告与 WinoBias 职业代词对照研究，移除有关低温采样必然强化刻板印象的推断，待负责人复审。"
 ---
 
 由于[大语言模型](/glossary/llm/)及各类机器学习系统从统计分布中学习语言规律与世界知识，其输出并不具备天然的客观中立性。当模型在群体描述、价值判断或决策辅助中表现出稳定、可复现的倾向性而非偶然误差时，便形成了算法偏见。
@@ -28,9 +30,9 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 模型输出中的系统性倾斜通常来源于数据采集与训练流程的多个环节：
 
-- **语料分布不均**：互联网规模的[训练数据](/glossary/training-data/)往往映射了现实社会中的历史不平等、媒体报道偏好与刻板印象，高频共现关联会被模型参数内化。
+- **语料分布不均**：互联网规模的[训练数据](/glossary/training-data/)往往映射了现实社会中的历史不平等、媒体报道偏好与刻板印象，模型可能学到这些关联，并在输出中重现。
 - **标注与对齐偏好**：在人工标注及后续[微调](/glossary/fine-tuning/)阶段，标注人员的社会文化背景、评价准则与安全策略设定，会进一步塑造模型的价值取向。
-- **采样机制放大**：在较低的[温度](/glossary/temperature/)设定或特定引导语境下，模型倾向于选择概率分布中最常见、最刻板的默认关联。
+- **使用场景影响**：把在一种人群或环境中开发的系统用于另一种环境，可能使部分群体得不到同等准确的结果；评估时要检查实际使用的人群和任务。
 
 ## 常见表现形式
 
@@ -44,4 +46,4 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 - **单次输出难以定性**：识别偏见通常需要控制变量的多组对照测试，单次问答出现的倾向可能受随机采样波动影响，无法直接等同于系统性偏差。
 - **与 AI 幻觉的区别**：[AI 幻觉](/glossary/hallucination/)指模型生成与客观事实不符的虚构内容，而偏见反映的是模型在价值分布与群体倾向上的失衡，两者成因不同但可能同时发生。
-- **提示词修正的局限**：通过[提示词](/glossary/prompt/)明确要求保持中立仅能缓解表层输出措辞，无法消除模型底层权重中固化的统计偏好；在涉及人员筛选、资格评估等高影响决策时，仍需保留独立的人工复核流程。
+- **提示词修正的局限**：在[提示词](/glossary/prompt/)里要求保持中立后，仍需用对照样例检查输出是否存在差异；在涉及人员筛选、资格评估等高影响决策时，仍需保留独立的人工复核流程。

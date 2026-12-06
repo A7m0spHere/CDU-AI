@@ -14,16 +14,18 @@ related:
   - "training-data"
   - "knowledge-cutoff"
   - "ai-search"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "为什么语言模型会产生幻觉 · OpenAI"
     url: "https://openai.com/index/why-language-models-hallucinate/"
+  - title: "Generative Artificial Intelligence Profile（第 2.2 节）· NIST"
+    url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已对照 OpenAI 研究与 NIST 风险说明，将来源不实、偏离材料与单纯算错区分，待负责人复审。"
 ---
 
-[大语言模型](/glossary/llm/)基于概率分布逐个预测 [Token](/glossary/token/)，其底层优化目标是语言连贯性与模式匹配，而非内置的事实核验机制。当输入缺乏足够依据或问题超出模型掌握范围时，模型仍倾向于补全结构完整的回答，从而产生幻觉。
+[大语言模型](/glossary/llm/)基于概率分布逐个预测 [Token](/glossary/token/)，预训练时学习预测接下来的文本。若训练或评测奖励猜对答案，却不给承认不确定的回答计分，模型在缺少依据时也可能给出一个具体但错误的答案。
 
 ## 常见表现类型
 
@@ -31,13 +33,13 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | --- | --- | --- |
 | **事实捏造** | 虚构不存在的日期、数据、人名、条文或文献引用 | 问题涉及冷门事实或超出[知识截止](/glossary/knowledge-cutoff/)范围 |
 | **上下文偏离** | 忽略或篡改用户提供的原文，输出与给定材料矛盾的结论 | 输入过长、[上下文窗口](/glossary/context-window/)信息稀释或指令冲突 |
-| **逻辑自洽错觉** | 推理过程看似严谨，但关键前提已被悄然替换或偷换概念 | 多步复杂推理中前序偏差在后续生成中被不断放大 |
+| **编造论据** | 在解释结论时引入原材料从未提到的实验结果 | 问题预设了某个结论，却没有提供支持它的材料 |
 
 ## 产生机制与诱因
 
-- **概率补全机制**：模型从[训练数据](/glossary/training-data/)中习得语言统计规律，即使对答案不确定，也会按高频模式填补空白，并往往保持自信、流畅的语气。
+- **概率补全机制**：模型从[训练数据](/glossary/training-data/)中习得语言统计规律，在证据不足时也可能给出与常见措辞相似、语气肯定的回答。
 - **数据覆盖与时效局限**：训练语料未涵盖的私有信息、最新事件或低频知识，使模型难以可靠区分「已知」与「未知」。
-- **采样与提示影响**：较高的[温度](/glossary/temperature/)设置会提高低概率词元被选中的几率；诱导性或信息残缺的[提示词](/glossary/prompt/)也容易促使模型顺从预设进行编造。
+- **提问中的假设**：如果[提示词](/glossary/prompt/)要求解释一项并不存在的研究，模型可能沿用题目中的错误前提，编造作者和论文标题。
 
 ## 缓解手段与验证边界
 

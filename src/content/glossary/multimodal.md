@@ -6,30 +6,36 @@ aliases:
   - "Multimodal"
   - "多模态模型"
 definition: "能够同时理解、关联或生成文本、图像、音频及视频等多种信息形态的人工智能模型能力或架构。"
-example: "向模型发送一张包含表格的设备铭牌照片或界面截图，让其直接识别关键参数并给出代码修改建议，即属于多模态理解应用。"
+example: "把设备铭牌的照片和「请列出额定电压与功率」一起发给支持图像输入的模型，就是图文问答。读出的数值可以逐项对照照片。"
 order: 8
 related:
   - "llm"
   - "token"
   - "copyright"
   - "deepfake"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Vision · Anthropic"
+  - title: "Images and vision · Anthropic"
     url: "https://platform.claude.com/docs/en/build-with-claude/vision"
+  - title: "Visual Instruction Tuning（LLaVA）"
+    url: "https://arxiv.org/abs/2304.08485"
+  - title: "Gemini 1.5（音视频等多模态输入）"
+    url: "https://arxiv.org/abs/2403.05530"
+  - title: "Generative Artificial Intelligence Profile（媒介形态和风险）· NIST"
+    url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已对照 LLaVA 论文与 Claude 图像输入说明，将跨模态编码机制限定为一种实现，待负责人复审。"
 ---
 
-「模态」指信息呈现与感知的不同形态，如文本、图像、音频、视频或传感器数据。传统[大语言模型](/glossary/llm/)仅能处理单一的文本符号，而多模态模型能够将多种形态的信息映射至统一的语义空间，实现跨模态的联合理解、推理与生成。
+「模态」指信息呈现与感知的不同形态，如文本、图像、音频、视频或传感器数据。在文本之外，多模态模型还可处理其他形态的数据。例如，支持图像输入的[大语言模型](/glossary/llm/)可根据照片和提问生成文字回答。
 
 ## 模态编码与融合机制
 
-由于模型主干只能处理连续向量或离散序列，非文本输入需要经过特定转换才能进入计算流程：
+以图文助手 LLaVA 为例，图像和问题经过以下处理：
 
-- **跨模态编码**：图像、音频等原始信号先通过视觉编码器或声学编码器提取特征，并投影转换为与文本对齐的向量或[Token](/glossary/token/)序列。
-- **联合注意力计算**：转换后的非文本表示与文本[提示词](/glossary/prompt/)共同进入[上下文窗口](/glossary/context-window/)，参与同一套注意力机制运算，从而支持「看图问答」或「听音转写并总结」等跨模态任务。
+- **跨模态编码**：视觉编码器从图像提取特征，再通过连接层变换成语言模型能够接收的表示。
+- **结合提问作答**：语言模型综合图像表示和文本[提示词](/glossary/prompt/)，生成针对这张图的回答。其他多模态模型可以采用不同结构。
 
 ## 常见能力类型
 
@@ -39,7 +45,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | --- | --- | --- | --- |
 | **多模态理解** | 文本与图像、音视频组合 | 文本 | 识图解析、界面截图排错、文档版面读取 |
 | **跨模态生成** | 文本或参考图像 | 图像、音频或视频 | 文生图、语音合成、短视频生成 |
-| **原生全模态交互** | 实时音视频流与文本 | 实时语音、图像或文本 | 低延迟语音对话、连续视觉辅助 |
+| **音视频理解** | 带声音的视频与问题 | 文本 | 根据视频内容概括场景或定位某一段对话 |
 
 ## 概念边界
 

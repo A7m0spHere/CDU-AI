@@ -6,7 +6,7 @@ aliases:
   - "Multi-Agent"
   - "多 Agent"
   - "多代理"
-definition: "由多个具备不同分工与上下文的智能体协同完成复杂任务的系统架构。"
+definition: "多个智能体围绕同一目标分担任务、交换结果的系统。它们可以使用相同模型，也可按角色使用不同工具或上下文。"
 example: "处理长篇调研任务时，系统可拆出协调者与多个并行检索子智能体各自查阅资料，再将汇总后的有效信息交由统一节点整合输出。"
 order: 7
 related:
@@ -14,16 +14,16 @@ related:
   - "task-planning"
   - "workflow"
   - "context-window"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "How we built our multi-agent research system · Anthropic"
     url: "https://www.anthropic.com/engineering/multi-agent-research-system"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对 Anthropic 并行调研案例，区分角色组织、固定或动态路由及并行耗时；效果取决于任务，待负责人复审。"
 ---
 
-在单一[AI Agent](/glossary/ai-agent/)处理步骤繁多或跨度较大的任务时，大量检索结果与中间过程会持续堆积在同一个[上下文窗口](/glossary/context-window/)中，容易导致关键信息被稀释或触发[截断](/glossary/truncation/)。多智能体架构通过将复杂目标拆解给多个各自拥有独立指令、工具权限与局部上下文的智能体，以分工协作提升复杂任务的完成质量。
+在单一[AI Agent](/glossary/ai-agent/)处理步骤繁多或跨度较大的任务时，大量检索结果与中间过程会持续堆积在同一个[上下文窗口](/glossary/context-window/)中，容易导致关键信息被稀释或触发[截断](/glossary/truncation/)。多智能体架构通过将复杂目标拆解给多个各自拥有独立指令、工具权限与局部上下文的智能体，使不同部分可以分别推进。
 
 ## 常见协作模式
 
@@ -42,6 +42,6 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 开销与概念边界
 
-- **计算开销放大**：多节点间的上下文传递与重复背景加载会显著增加 [Token](/glossary/token/) 消耗与端到端响应延迟；对于简单直白的单步任务，多智能体架构反而会带来不必要的协调成本。
+- **计算开销放大**：多节点间传递上下文、重复加载背景会增加 [Token](/glossary/token/) 消耗。独立任务并行执行可以缩短等待时间，协调和汇总则需要额外时间；对于简单直白的单步任务，多智能体架构反而会带来不必要的协调成本。
 - **错误级联风险**：若节点间缺乏明确的验收标准，上游智能体产生的[AI 幻觉](/glossary/hallucination/)或错误前提会被下游节点当作既定事实继续放大，单纯增加智能体数量并不会自动实现互相纠错。
-- **与工作流的区别**：[工作流](/glossary/workflow/)通常由开发者预先固定执行路径与分支条件，而多智能体系统允许节点在运行过程中依据中间结果动态调整分工与路由。
+- **与工作流的关系**：多个智能体既可以按[工作流](/glossary/workflow/)预设的顺序接力，也可以由协调者根据中间结果动态分配任务。

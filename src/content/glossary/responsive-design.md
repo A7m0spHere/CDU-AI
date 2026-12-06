@@ -13,22 +13,24 @@ related:
   - "ui"
   - "component"
   - "prototype"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Responsive design · MDN"
+  - title: "Responsive web design · MDN"
     url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+  - title: "CSS container queries · MDN"
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了MDN 对视口断点和容器尺寸查询的说明，区分内容所需宽度与具体设备型号，待负责人复审。"
 ---
 
-在桌面显示器、平板与手机等设备尺寸差异悬殊的环境下，响应式布局通过弹性网格、流式尺寸与条件样式规则，让同一份[界面（UI）](/glossary/ui/)代码连续适配不同的视口宽度。相比为手机端和电脑端分别维护两套独立网页，响应式方案只需维护单一代码库与统一访问地址。
+响应式布局使用弹性网格、相对尺寸等方法，让同一页面的[界面（UI）](/glossary/ui/)适配可用空间。例如，宽屏上的几张卡片可并排显示，窗口缩窄后则换行。
 
 ## 核心实现机制
 
 - **流式网格与弹性单位**：使用百分比、视口比例或弹性盒模型（Flexbox / Grid）替代固定像素宽度，使[组件](/glossary/component/)随可用空间自然伸缩或换行。
-- **媒体查询与断点**（Breakpoints）：在预设的屏幕宽度阈值（如手机、平板、桌面分界点）处切换布局结构，例如将横向导航收纳进折叠菜单，或将多列排版转为单列。
-- **弹性媒体资源**：限制图片、视频与表格的最大宽度不超过所属容器，防止内容超出屏幕边缘引发横向滚动条。
+- **媒体查询与断点**（Breakpoints）：当可用的视口宽度达到布局所需的阈值时，切换相应样式。例如，只有在能放下两列内容时才从单列改为双列。
+- **弹性媒体资源**：图片与视频可限制为容器宽度以内。列数很多的表格可在局部容器中滚动，避免整页横向溢出。
 
 ## 常见适配策略对比
 
@@ -36,11 +38,11 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | --- | --- | --- |
 | **移动优先**（Mobile-first） | 先编写窄屏单列样式，再逐步叠加宽屏规则 | 移动端访问占比高、需控制首屏复杂度的站点 |
 | **桌面优先**（Desktop-first） | 先完成宽屏多列结构，再针对窄屏做删减或折行 | 信息密度高、以电脑端操作为主的工具型后台 |
-| **容器查询**（Container Query） | 让卡片等局部模块依据自身父容器宽度变形 | 同一组件需嵌入侧边栏或主内容区等不同宽度的区块 |
+| **容器尺寸查询**（Container Size Query） | 为后代元素按查询容器的尺寸设置样式 | 同一卡片用于侧边栏与主内容区时，可按各自空间调整 |
 
 ## 在 AI 辅助开发中的注意事项
 
-借助[AI 编程助手](/glossary/coding-assistant/)生成页面代码时，模型通常能快速给出标准的断点规则与网格样式，但往往只依据静态结构推测效果，容易在极端窄屏、长文本换行或弹窗遮挡处出现溢出。完成生成后，仍需在多种设备宽度下实测排版，并针对触控热区大小、悬停交互失效等移动端差异补充[验收](/glossary/acceptance/)检查。
+借助[AI 编程助手](/glossary/coding-assistant/)生成页面后，可以分别检查窄屏、宽屏、长文本换行和弹窗是否遮挡内容。还应把触控操作和只靠悬停才能打开的菜单列入[验收](/glossary/acceptance/)场景。
 
 ## 概念边界
 

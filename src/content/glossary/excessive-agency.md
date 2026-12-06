@@ -6,25 +6,25 @@ aliases:
   - "Excessive Agency"
   - "权限过度"
   - "过度自主权"
-definition: "赋予 AI 系统过多工具能力、过宽访问权限或缺少人工确认的高自主权，从而放大误操作与注入风险。"
-example: "只需让 Agent 整理本地文档摘要时却同时开放了全部磁盘删除和自动发邮件权限，一旦误解指令就会造成不可逆损失。"
+definition: "AI 应用获得超出任务需要的功能、权限或自主行动空间，以致模型出错或受误导时可能造成更大损害。"
+example: "例如，整理文档摘要只需要读取资料。如果同时开放删除文件和直接发邮件的工具，一次错误的工具调用就可能删掉原稿或把摘要发给无关人员。"
 order: 8
 related:
   - "sandbox"
   - "prompt-injection"
   - "ai-agent"
   - "tool-use"
-updated: "2026-11-21"
+updated: "2026-11-28"
 sources:
   - title: "LLM06:2025 Excessive Agency · OWASP"
     url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
 basis: "desk-research"
 aiUsage: "drafted"
 contributors: ["A7m0spHere"]
-reviewNote: "配合指南《权限与结果检查》补充 OWASP 安全术语，待负责人复审。"
+reviewNote: "AI 初审按 OWASP LLM06:2025 核对功能、权限、自主性三项风险，将摘要示例的后果改为有条件的误删或外发，待负责人复审。"
 ---
 
-过度授权（Excessive Agency）是开放全球应用安全项目（OWASP）在大语言模型应用安全清单中提出的核心风险之一，指当系统将[大语言模型](/glossary/llm/)接入外部插件、[工具调用](/glossary/tool-use/)或本地命令后，由于开放的功能过多、权限范围过宽或缺乏人工把关，导致模型在产生[AI 幻觉](/glossary/hallucination/)、误解意图或遭遇[提示词注入](/glossary/prompt-injection/)时，执行了破坏性或越权的操作。
+过度授权（Excessive Agency）是开放全球应用安全项目（OWASP）在大语言模型应用安全清单中提出的核心风险之一，指当系统将[大语言模型](/glossary/llm/)接入外部插件、[工具调用](/glossary/tool-use/)或本地命令后，由于开放的功能过多、权限范围过宽或缺乏人工把关，使模型在产生[AI 幻觉](/glossary/hallucination/)、误解意图或遭遇[提示词注入](/glossary/prompt-injection/)时，可能执行破坏性操作，或做出超出用户意图的更改。
 
 ## 常见的三种诱因
 
@@ -32,7 +32,7 @@ reviewNote: "配合指南《权限与结果检查》补充 OWASP 安全术语，
 
 - **功能超出必需**：任务只需要读取和检索资料，却同时接入了写入、删除、改库或外发消息等高危工具。
 - **权限范围过宽**：未遵循最小权限原则，例如直接赋予工具管理员账号凭证、全盘读写权限或跨项目的修改能力。
-- **缺少人工确认环节**：对于删除文件、转账、对外发送邮件等高影响或不可逆动作，未设置执行前的弹窗审批，允许模型连续自动放行。
+- **缺少人工确认环节**：对于删除文件、转账、对外发送邮件等高影响或不可逆动作，允许系统自行执行，用户或其他授权人没有机会事先复核。
 
 ## 与提示词注入的联动风险
 

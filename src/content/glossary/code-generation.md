@@ -7,23 +7,25 @@ aliases:
   - "AI 写代码"
   - "生成代码"
 definition: "由 AI 模型根据自然语言描述或代码上下文自动生成、补全或改写程序源码的技术过程。"
-example: "开发者在编辑器中写下函数注释后，模型自动补全读取 CSV 文件并绘制柱状图表的完整函数实现。"
+example: "开发者写下注释「读取 CSV 并按月份画柱状图」，助手补全一个候选函数，开发者用一份小表核对图中的月份和数值。"
 order: 3
 related:
   - "coding-assistant"
   - "natural-language-programming"
   - "debugging"
   - "bug"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Evaluating Large Language Models Trained on Code (arXiv:2107.03374)"
+  - title: "Evaluating Large Language Models Trained on Code"
     url: "https://arxiv.org/abs/2107.03374"
+  - title: "About GitHub Copilot · GitHub Docs"
+    url: "https://docs.github.com/en/copilot/get-started/about-github-copilot"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已按 Codex 原始论文和 Copilot 文档核对从注释生成代码的示例及正确性边界，待负责人复审。"
 ---
 
-代码生成依托经过大量开源代码与技术文档训练的[大语言模型](/glossary/llm/)，将开发者的文本指令、注释或既有文件上下文转化为符合目标语言语法的源码输出。在现代软件工程中，它既是[AI 编程助手](/glossary/coding-assistant/)的核心能力，也是推动[自然语言编程](/glossary/natural-language-programming/)落地的基础环节。
+在 AI 编程工具中，[大语言模型](/glossary/llm/)可以根据开发者的描述、注释或已有代码生成候选源码。Codex 研究用函数说明生成 Python 实现，再用测试检查其功能是否正确。这也是[AI 编程助手](/glossary/coding-assistant/)支持[自然语言编程](/glossary/natural-language-programming/)的一种方式。
 
 ## 常见应用形态
 

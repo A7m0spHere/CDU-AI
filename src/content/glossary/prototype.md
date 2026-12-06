@@ -6,7 +6,7 @@ aliases:
   - "Prototype"
   - "样品"
   - "低保真原型"
-definition: "为验证产品方向、交互逻辑或技术可行性而低成本构建的早期样品，侧重快速试错而非完整交付。"
+definition: "为探索或验证某个产品想法而制作的样品，可以是一张纸面草图，也可以是可操作的模型。"
 example: "用几句话让 AI 生成一个可点击的网页草图，先拿给潜在用户试用流程是否顺畅，这一版本即属于原型。"
 order: 2
 related:
@@ -14,22 +14,20 @@ related:
   - "acceptance"
   - "ui"
   - "vibe-coding"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Prototyping · Interaction Design Foundation"
-    url: "https://www.interaction-design.org/literature/topics/prototyping"
   - title: "Making prototypes · GOV.UK Service Manual"
     url: "https://www.gov.uk/service-manual/design/making-prototypes"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了GOV.UK 原型指南中的纸面与代码原型、迭代时机和生产使用边界，待负责人复审。"
 ---
 
-原型是在投入正式开发资源之前建立的初步可感知模型。它通过模拟核心流程与[界面](/glossary/ui/)结构，帮助团队在早期发现设计盲区，将沟通焦点从抽象文字转向具体体验，从而降低后续返工成本。
+原型让团队在投入完整实现前，把准备检验的想法做成可以观察或试用的形式。例如，几张[界面](/glossary/ui/)草图就能帮助讨论页面顺序。
 
 ## 主要类型与保真度
 
-根据验证目标与制作成本的不同，原型通常可分为三种形态：
+保真度描述原型与目标成品的接近程度；能否运行是另一项特征。以下几种形态可以重叠。
 
 | 类型 | 常见形式 | 核心用途 |
 | --- | --- | --- |
@@ -39,11 +37,11 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 在开发协作中的作用
 
-原型位于[需求](/glossary/requirements/)梳理之后、正式研发之前。文字描述容易让不同角色产生各自想象，而可直观操作或点击的原型能够迅速暴露遗漏的边界条件与不合理流程。当原型经过多轮反馈并定稿后，其中的核心交互规则可转化为后续开发规范与[验收](/glossary/acceptance/)参考。
+梳理[需求](/glossary/requirements/)时，可以借助原型探索方向。在已有产品上尝试新功能时，也可使用原型。记录用户实际遇到的困难，再决定是否把某项设计写入后续开发与[验收](/glossary/acceptance/)标准。
 
 ## AI 时代的原型构建
 
-借助[代码生成](/glossary/code-generation/)、[无代码/低代码](/glossary/no-code-low-code/)平台或 [Vibe Coding](/glossary/vibe-coding/) 方式，开发者只需描述想法即可在短时间内产出可运行的交互网页，大幅压缩了传统原型制作周期。这种高效率也带来了认知混淆风险：看似完整的前端画面背后，往往缺少真实的数据校验、权限控制与异常处理机制。
+借助[代码生成](/glossary/code-generation/)、[无代码/低代码](/glossary/no-code-low-code/)平台或 [Vibe Coding](/glossary/vibe-coding/)，可以为交互流程制作示例网页。试用时应明确哪些数据、权限和异常响应只是模拟的。
 
 ## 概念边界
 

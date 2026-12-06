@@ -5,7 +5,7 @@ category: "git"
 aliases:
   - "Branch"
   - "代码分支"
-definition: "在版本控制系统中从现有提交历史分叉出的独立开发线，用于在不影响主线的前提下隔离修改。"
+definition: "在版本控制中单独推进的一条开发线。在 Git 中，分支名指向这条线上当前的提交。"
 example: "开发新功能或修复缺陷时先创建独立分支，待修改验证通过后再合并回主分支，避免未完成的代码影响主线版本。"
 order: 4
 related:
@@ -13,16 +13,20 @@ related:
   - "commit"
   - "merge"
   - "pull-request"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "About branches · GitHub Docs"
-    url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches"
+  - title: "Branches in a Nutshell · Pro Git"
+    url: "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+  - title: "git switch · Git"
+    url: "https://git-scm.com/docs/git-switch"
+  - title: "Branches · GitHub Docs"
+    url: "https://docs.github.com/en/pull-requests/reference/branches"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了Git 分支指针、切换时的未提交改动，以及 GitHub 分支保护的适用范围，待负责人复审。"
 ---
 
-在[版本控制](/glossary/version-control/)系统中，分支本质上是指向特定[提交](/glossary/commit/)记录的可移动指针，而非整份项目文件的物理拷贝。每次产生新的提交，当前所在分支的指针便向前推进，从而使同一[仓库](/glossary/repository/)内的多条开发线能够并行演进、互不干扰。
+在 Git 这类[版本控制](/glossary/version-control/)工具中，创建分支时只需为已有[提交](/glossary/commit/)增加一个指针。在该分支上提交修改时，Git 会把指针移到新的提交。同一[仓库](/glossary/repository/)里的其他分支仍指向原来的位置。
 
 ## 运行机制与常见类型
 
@@ -46,5 +50,5 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 概念边界
 
-- **不等于仓库副本**：分支存在于同一仓库内部，共享权限与底层存储对象；若需跨账号复制整座仓库，则对应 [Fork](/glossary/fork/) 机制。
+- **分支与仓库权限**：同一仓库中的分支共用底层对象。托管平台可以限制谁能向特定分支写入。若希望在自己的账号下建立关联仓库，可使用 [Fork](/glossary/fork/)。
 - **不隔离外部运行环境**：分支只隔离源码与文档历史，若多个分支共用同一本地端口、配置文件或[数据库](/glossary/database/)，切换分支不会自动还原外部环境中的数据状态。

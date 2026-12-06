@@ -6,7 +6,7 @@ aliases:
   - "Debugging"
   - "排错"
   - "找 bug"
-definition: "在软件中定位缺陷根源、分析异常状态并实施修复与验证的工程过程。"
+definition: "利用日志、断点等线索查明软件异常的原因，并修复引发异常的缺陷的过程。"
 example: "页面按钮点击无响应时，通过查看控制台报错、设置断点观察变量状态并逐层排查调用栈来定位问题。"
 order: 3
 related:
@@ -14,25 +14,27 @@ related:
   - "test-case"
   - "code-generation"
   - "coding-assistant"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Debugging · Visual Studio Code 官方文档"
-    url: "https://code.visualstudio.com/docs/editor/debugging"
+  - title: "Debug code with Visual Studio Code · VS Code"
+    url: "https://code.visualstudio.com/docs/debugtest/debugging"
+  - title: "测试与调试（§1.1.2）· ISTQB Foundation Level Syllabus v4.0.1"
+    url: "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了VS Code 的断点、变量与调用栈示例，并按 ISTQB 区分调试、确认测试与回归测试，待负责人复审。"
 ---
 
-调试指在软件运行偏离预期时，系统性地排查异常现象、定位引发[Bug（缺陷）](/glossary/bug/)的具体代码或配置根源，并验证修复方案有效的工程过程。相比凭经验猜测并反复改写代码，规范的调试依赖可观测的运行时证据，使问题定位具有可复现性与确定性。
+调试通常从一个可观察的异常开始。开发者收集线索，定位引发[缺陷](/glossary/bug/)的代码或配置，再检查修改是否解决了原问题。
 
 ## 基本流程
 
 工程实践中，一次完整的调试通常包含四个阶段：
 
-- **稳定复现**：确认触发异常的具体输入、操作路径与运行环境，确保问题能够被稳定重现。
+- **收集复现条件**：记录触发异常的输入、操作路径与运行环境。对偶发问题，可以先保存日志和发生时的状态。
 - **缩小范围**：借助报错堆栈、运行日志、断点单步执行或二分排查法，将怀疑范围从整个系统收窄至具体模块与代码行。
 - **分析根因与修复**：识别状态异常、逻辑分支遗漏或外部[API](/glossary/api/)返回格式不符等根本原因，而非仅掩盖表面报错。
-- **回归验证**：修复后重新执行原复现步骤与关联[测试用例](/glossary/test-case/)，确认问题消除且未引发新异常。
+- **验证修复**：再次执行原步骤，检查所报问题是否消失；按影响范围运行相关[测试用例](/glossary/test-case/)，检查是否出现回归。
 
 ## 常用观测手段
 
@@ -44,7 +46,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 与 AI 辅助开发的关系
 
-在[代码生成](/glossary/code-generation/)或使用[AI 编程助手](/glossary/coding-assistant/)时，开发者常将报错信息、相关代码片段与复现条件交由模型分析，以快速获取排错线索。由于模型仅能依据当前[上下文窗口](/glossary/context-window/)内的局部文本推理，无法直接感知完整运行时环境，其给出的修复建议仍需在本地复现验证，并核对[提交](/glossary/commit/)差异，防止模型采用跳过校验或删减功能的方式消除报错。
+在[代码生成](/glossary/code-generation/)或使用[AI 编程助手](/glossary/coding-assistant/)时，可以提供报错信息、相关代码与复现条件，请它提出排查线索。助手能获得哪些运行时信息取决于接入的工具。采纳修改前，需核对[提交](/glossary/commit/)差异并验证原场景，防止通过跳过校验掩盖问题。
 
 ## 概念边界
 

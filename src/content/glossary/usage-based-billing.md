@@ -7,23 +7,27 @@ aliases:
   - "按量付费"
   - "按 token 计费"
 definition: "按实际消耗的 token、调用次数或资源量动态结算费用的计费方式。"
-example: "调用同一接口时，处理万字长文摘要与回答十余字提问所消耗的 token 数量悬殊，最终账单金额也会相应拉开差距。"
+example: "假设输入单价不变且没有缓存折扣，两个请求输出同样长，输入长文的请求会比输入一句话的请求多付输入费用。"
 order: 1
 related:
   - "token"
   - "subscription"
   - "rate-limit"
   - "context-window"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Pricing · Anthropic"
+  - title: "Pricing · Claude Platform Docs"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Gemini API pricing · Google"
+    url: "https://aistudio.google.com/docs/pricing"
+  - title: "Rate limits and spend limits · Claude Platform Docs"
+    url: "https://platform.claude.com/docs/en/api/rate-limits"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已核对输入、输出、缓存和工具计价，区分实际计费的重试、速率上限和总预算，待负责人复审。"
 ---
 
-在面向开发者的 [API](/glossary/api/) 接口与云端算力平台中，按量计费是最主要的资源结算方式。与预付固定周期费用的[订阅制](/glossary/subscription/)不同，该模式将模型的实际计算开销直接映射为可度量的账单金额。
+开发者调用模型 [API](/glossary/api/) 时，平台可以根据记录到的用量和适用单价计费。账单取决于计价单位、阶梯、折扣和已含额度；同一服务也可以将[订阅费](/glossary/subscription/)与额外用量费结合。
 
 ## 计量维度与单价构成
 
@@ -40,12 +44,12 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 单次接口调用的费用并非仅取决于用户最终看到的那几句回复，而是受完整请求生命周期影响：
 
 - **上下文累计**：在多轮交互中，随请求再次送入的历史对话、系统规则与检索资料均会再次计入输入用量，长对话会使输入开销随轮次叠加。
-- **推理与重试**：开启长思维过程会产生额外的内部推理 token 消耗；请求失败后的程序重试以及人工反复修改提问，同样计入累计支出。
+- **推理与重试**：部分模型会计入思考所消耗的 token。发生重试时，查看各次请求实际记录的用量与服务端计费规则，再合计成本。
 - **模型规格差异**：不同参数规模、推理能力或响应速度的模型单价差异显著，定价也会随产品迭代调整。
 
 ## 成本控制与适用场景
 
-按量计费适合用量波动较大、需要自动化批量处理或按项目独立核算成本的场景。工程实践中常通过精简[上下文窗口](/glossary/context-window/)占用、启用上下文缓存以及按任务复杂度路由至不同规格模型来控制支出，并配合[速率限制](/glossary/rate-limit/)防止异常脚本导致账单失控。
+按量计费可用于程序化调用或按项目核算费用。要控制总支出，先查看用量、账单和平台提供的消费上限。[速率限制](/glossary/rate-limit/)只能约束发送速度，持续调用仍会产生费用。
 
 ## 概念边界
 

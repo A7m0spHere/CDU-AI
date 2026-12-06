@@ -7,36 +7,36 @@ aliases:
   - "Sandboxing"
   - "沙箱"
   - "隔离环境"
-definition: "将程序或 AI Agent 的运行过程限制在受控边界内的隔离机制，防止文件修改和网络访问越界。"
-example: "让编程 Agent 在沙盒里测试一段清理脚本时，即使命令参数写错，也只能影响当前临时目录而不会波及系统盘。"
+definition: "由操作系统或运行时限制程序可访问资源的隔离机制。对 AI Agent，它可以限制特定工具能读写哪些文件、能连接哪些网络地址。"
+example: "例如，把清理脚本放在只允许写入临时目录的沙盒里运行。若脚本尝试删除目录外的原稿，生效的文件写入规则会拒绝该操作。"
 order: 7
 related:
   - "excessive-agency"
   - "privacy"
   - "prompt-injection"
   - "ai-agent"
-updated: "2026-11-21"
+updated: "2026-11-28"
 sources:
   - title: "Sandboxing · Claude Code 文档"
     url: "https://code.claude.com/docs/en/sandboxing"
 basis: "desk-research"
 aiUsage: "drafted"
 contributors: ["A7m0spHere"]
-reviewNote: "配合指南《权限与结果检查》补充基础安全术语，待负责人复审。"
+reviewNote: "AI 初审按 Claude Code 文档核对文件和网络隔离、终端的覆盖范围；示例明确只读与可写配置，未实测具体沙盒，待负责人复审。"
 ---
 
 沙盒（Sandbox / Sandboxing）是一种由操作系统或运行时提供的隔离机制，用于把程序、脚本或 [AI Agent](/glossary/ai-agent/) 的活动范围约束在预先划定的安全边界内。即使其中执行的代码出错、误判或受到恶意文本诱导，影响也会尽量被挡在隔离环境之中，难以波及宿主设备上的其他资料。
 
 ## 核心隔离维度
 
-在本地开发与 Agent 运行工具中，沙盒通常会同时从两个层面建立限制：
+在本地开发与 Agent 运行工具中，常见的限制包括：
 
 | 隔离层面 | 常见限制对象 | 典型防护作用 |
 | --- | --- | --- |
-| **文件系统隔离** | 读写目录、临时目录、用户凭证路径 | 将写入操作限定在当前工作区，阻止误删上级目录或读取敏感密钥 |
+| **文件系统隔离** | 读写目录、临时目录、用户凭证路径 | 限定可写目录；另设读取规则，限制访问敏感文件 |
 | **网络访问隔离** | 出站域名、外部接口与本地网络请求 | 仅放行白名单域名，降低敏感内容随外部请求外泄的风险 |
 
-在不同操作系统上，沙盒的底层实现机制也有所差异，例如 macOS 常依托系统自带的 Seatbelt 机制，Linux 与 WSL2 则多借助容器或命名空间隔离工具来强制拦截越界系统调用。
+以 Claude Code 的终端沙盒为例，它在 macOS 上使用 Seatbelt，在 Linux 和 WSL2 上使用 bubblewrap。具体限制要结合工具和本机配置判断。
 
 ## 与权限规则及提示词约束的关系
 

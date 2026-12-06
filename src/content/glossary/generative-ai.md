@@ -15,19 +15,19 @@ related:
   - "multimodal"
   - "training-data"
   - "hallucination"
-updated: "2026-11-21"
+updated: "2026-11-28"
 sources:
   - title: "NIST AI 600-1: Generative Artificial Intelligence Profile"
     url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - title: "Generative AI Use Cases · Google Cloud"
-    url: "https://cloud.google.com/use-cases/generative-ai"
+  - title: "Generative AI on Google Cloud · Google Cloud"
+    url: "https://cloud.google.com/ai/generative-ai"
 basis: "desk-research"
 aiUsage: "drafted"
 contributors: ["A7m0spHere"]
-reviewNote: "配合指南首页与工具目录概念补充生成式 AI 词条，待负责人复审。"
+reviewNote: "AI 初审已核对 NIST 对生成内容及虚构风险的界定，修正输出必然全新和聊天产品的表述，待负责人复审。"
 ---
 
-生成式 AI（Generative AI，中文常与 AIGC「人工智能生成内容」并提）是人工智能的一个重要分支。与传统机器学习侧重对已有信息做分类、识别或数值预测不同，生成式 AI 能够依据从海量[训练数据](/glossary/training-data/)中学到的统计规律，响应用户的[提示词](/glossary/prompt/)或输入素材，创作出全新的文本、代码、图像、音频或视频内容。
+生成式 AI（Generative AI，中文常与 AIGC「人工智能生成内容」并提）是人工智能的一个重要分支。与传统机器学习侧重对已有信息做分类、识别或数值预测不同，生成式 AI 能够依据从海量[训练数据](/glossary/training-data/)中学到的统计规律，响应用户的[提示词](/glossary/prompt/)或输入素材，生成文本、代码、图像、音频或视频。生成结果有可能与已有作品重合。
 
 ## 常见内容形态与代表分支
 
@@ -41,10 +41,10 @@ reviewNote: "配合指南首页与工具目录概念补充生成式 AI 词条，
 
 生成式 AI 降低了内容创作和软件原型的起步门槛，但也带来与传统判别式模型不同的局限：
 
-- **真实性无保障**：模型按概率拼接最合理的输出，并不对事实真伪负责，容易出现[AI 幻觉](/glossary/hallucination/)或以假乱真的[深度伪造](/glossary/deepfake/)风险。
+- **真实性无保障**：模型可以生成缺乏事实依据的内容，可能出现[AI 幻觉](/glossary/hallucination/)或以假乱真的[深度伪造](/glossary/deepfake/)风险。
 - **版权与隐私争议**：生成内容可能受训练数据来源、风格模仿与平台服务条款影响，涉及公开传播或商用前需留意[版权](/glossary/copyright/)与[隐私](/glossary/privacy/)合规要求。
 
 ## 概念边界
 
-- **生成式 AI 不等于全部人工智能**：手机人脸解锁、推荐算法、垃圾邮件过滤等传统识别或决策系统通常不属于生成式 AI；而[对话助手](/glossary/chatbot/)只是生成式 AI 的一种常见产品形态。
+- **生成式 AI 不等于全部人工智能**：手机人脸解锁、推荐算法、垃圾邮件过滤等传统识别或决策系统通常不属于生成式 AI；使用生成模型来组织回答的[对话助手](/glossary/chatbot/)则属于生成式 AI 应用。
 - **输出流畅不代表经过验证**：无论是文章段落还是运行脚本，生成产物都应经过人工核实或实测，不能直接当作权威事实或最终交付品。

@@ -6,28 +6,30 @@ aliases:
   - "Requirements"
   - "需求分析"
   - "用户需求"
-definition: "对软件或产品预期目标与约束条件的明确描述，用于界定服务对象、核心问题与完成边界。"
-example: "「做一个活动报名系统」只是模糊想法；明确「支持 200 人在线填写专业与联系方式，并在截止后导出表格」才构成可执行的需求。"
+definition: "用户或其他相关方的需要，以及系统为了满足这些需要应具备的能力、属性或应遵守的约束。"
+example: "活动组织者希望控制报名人数。可以将需求细化为「最多接受 200 份报名，满额后显示提示，组织者可导出已接受的记录」。"
 order: 1
 related:
   - "prototype"
   - "acceptance"
   - "test-case"
   - "prompt"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Requirements · Atlassian"
+  - title: "How to create a product requirements document · Atlassian"
     url: "https://www.atlassian.com/agile/product-management/requirements"
+  - title: "CPRE Glossary · IREB"
+    url: "https://cpre.ireb.org/en/downloads-and-resources/glossary"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了需求文档中的目标、约束和范围，并将报名教学示例改为可核验的业务规则，待负责人复审。"
 ---
 
 在软件工程与产品开发中，需求将模糊的想法转化为团队成员与开发工具均可执行的客观依据。它不仅说明系统应当实现哪些能力，也明确哪些场景暂不覆盖，从而避免开发过程中的反复返工与目标偏移。
 
 ## 核心构成要素
 
-一份完整的需求通常包含功能目标、使用约束与边界条件四个层面：
+梳理需求时，可以从四个角度检查还有哪些信息需要确认：
 
 - **目标用户与场景**：界定功能服务于谁，以及在何种环境与设备上使用。
 - **功能与业务规则**：说明系统必须完成的动作、输入输出形式及异常情况下的处理方式。
@@ -40,7 +42,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## AI 辅助开发中的需求表达
 
-在使用 AI 进行[代码生成](/glossary/code-generation/)或页面搭建时，需求描述往往需要被拆解为结构清晰的[提示词](/glossary/prompt/)。需求写得越具体，模型自行补全假设的空间越小，从而减少因理解偏差引发的 [AI 幻觉](/glossary/hallucination/)或功能偏离。但 AI 无法替人判断需求本身是否合理，也难以自动发现未写明的隐含前提，取舍与优先级仍需开发者确认。
+在使用 AI 进行[代码生成](/glossary/code-generation/)时，可以把目标、业务规则和例子写进[提示词](/glossary/prompt/)。例如要说明「满额」指报名记录达到上限，还是同时在线的人数达到上限。对尚未决定的规则，可让助手列出疑问，再由提出需求的人确认。
 
 ## 概念边界
 

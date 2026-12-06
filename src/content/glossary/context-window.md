@@ -7,20 +7,22 @@ aliases:
   - "上下文长度"
   - "窗口"
 definition: "模型在单次推理请求中能够同时读取和生成的信息容量上限，通常以 token 数量作为计量单位。"
-example: "将一份百页文档完整送入对话后追问末尾章节的细节，若总长度超出上下文窗口，早期内容或部分片段将被截去而无法被模型感知。"
+example: "把讲义全文和多轮问答一起提交时，若接口提示超过窗口上限，可以单独提供要讨论的章节，并为回答留出空间。"
 order: 9
 related:
   - "token"
   - "truncation"
   - "prompt"
   - "agent-memory"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "Context windows · Anthropic"
     url: "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  - title: "Lost in the Middle: How Language Models Use Long Contexts"
+    url: "https://arxiv.org/abs/2307.03172"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已对照 Claude 文档和长上下文实验，区分超限处理与窗口内的信息遗漏，待负责人复审。"
 ---
 
 上下文窗口划定了模型单次推理的「工作记忆」范围，以[Token](/glossary/token/)为基本计量单位。模型在单次请求中只能基于当前窗口内的全部信息进行注意力计算与文本生成，窗口之外的内容无法被直接感知。
@@ -42,9 +44,9 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | --- | --- | --- |
 | **滑动窗口丢弃** | 自动移除最早的对话轮次 | 模型容易遗忘会话初期设定的长期规则 |
 | **摘要压缩** | 将早期历史总结为简短文本后保留 | 可延续主线语境，但会损失原始细节 |
-| **请求报错或裁剪** | 接口返回超限错误或截去文本末尾 | 导致长文档后半段未被读取或触发输出[截断](/glossary/truncation/) |
+| **拒绝超限请求** | 接口在生成前提示输入超限 | 需要缩短输入才能重试；只有实际删去输入或中止输出时才涉及[截断](/glossary/truncation/) |
 
 ## 概念边界
 
-- **窗口大小不等于理解深度**：能够将整份长文档放入窗口，不代表模型对所有段落具有同等关注度；位于长文本中段的关键信息更容易被忽略，且更长的上下文会显著增加延迟与[按量计费](/glossary/usage-based-billing/)开销。
+- **窗口大小不等于理解深度**：能够将整份长文档放入窗口，不代表模型对所有段落具有同等关注度；在长文档问答与键值检索实验中，部分模型在答案位于文本中段时表现较差。若服务[按量计费](/glossary/usage-based-billing/)，还需考虑实际送入的 token 数。
 - **非跨会话永久记忆**：上下文窗口仅针对单次无状态请求生效；新开对话能否读取历史记录，取决于应用是否额外构建了[Agent 记忆](/glossary/agent-memory/)或外接检索系统。

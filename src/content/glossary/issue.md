@@ -14,16 +14,18 @@ related:
   - "bug"
   - "requirements"
   - "repository"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "About issues · GitHub Docs"
     url: "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues"
+  - title: "Linking a pull request to an issue · GitHub Docs"
+    url: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了GitHub Issue 的可见范围、任务跟踪用途，以及关联 PR 自动关闭议题的条件，待负责人复审。"
 ---
 
-Issue 是代码托管平台中用于公开记录、讨论与追踪项目事项的结构化条目。每个[仓库](/glossary/repository/)中的每条 Issue 都拥有唯一编号、开启或关闭状态以及完整的讨论时间线，使维护者与参与者能够在动手修改代码之前对齐问题背景、明确目标并沉淀协作记录。
+Issue 用于记录、讨论与追踪项目事项。私有[仓库](/glossary/repository/)里的议题仅对有访问权限的人可见。在 GitHub 上可以用仓库内的编号引用议题，查看讨论并追踪处理状态。
 
 ## 主要用途与结构要素
 
@@ -35,7 +37,7 @@ Issue 是代码托管平台中用于公开记录、讨论与追踪项目事项�
 | **需求与建议** | 新功能设想、文档补充方向或体验改进建议 | 讨论[需求](/glossary/requirements/)优先级后拆解排期 |
 | **任务追踪** | 阶段性待办清单、版本发布检查项与分工记录 | 逐项核对完成状态并留存决策依据 |
 
-此外，平台通常提供**标签**（Label）、**负责人**（Assignee）与**里程碑**（Milestone）等元数据工具，便于按模块或紧急程度筛选事项。Issue 还可以与具体[提交](/glossary/commit/)或 [Pull Request](/glossary/pull-request/) 相互关联，当对应修复方案被[合并](/glossary/merge/)入主线时，系统可自动将关联的 Issue 标记为已关闭。
+GitHub 提供**标签**（Label）、**负责人**（Assignee）与**里程碑**（Milestone），便于筛选与分工。若修复问题的 [Pull Request](/glossary/pull-request/) 已按平台规则与 Issue 建立关闭关联，例如在 PR 描述中写明 `Closes #123`，将 PR [合并](/glossary/merge/)到默认分支时，GitHub 会自动关闭对应议题。
 
 ## AI 辅助整理与信息真实性
 
@@ -45,5 +47,5 @@ Issue 是代码托管平台中用于公开记录、讨论与追踪项目事项�
 
 ## 概念边界
 
-- **本身不包含代码改动**：Issue 属于问题管理与沟通层面的记录工具，开启或关闭一条 Issue 不会改变仓库中的任何文件；实际变更仍需通过[分支](/glossary/branch/)修改与 PR 提交实现。
+- **事项与修改分开记录**：开启或关闭 Issue 可以更新跟踪状态。要修改仓库文件，仍需另行[提交](/glossary/commit/)相应改动。
 - **不是即时聊天窗口**：高质量的 Issue 强调上下文自洽与长期可检索性，适合沉淀明确且可跟进的事项，而不宜充当缺乏背景说明的碎片化闲聊。

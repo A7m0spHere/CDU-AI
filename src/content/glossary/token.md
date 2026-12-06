@@ -4,16 +4,20 @@ en: "Token"
 category: "basics"
 aliases: ["token", "词元"]
 definition: "大语言模型进行文本切分、内部表示和用量计量的基本单位。"
-example: "同一段中文交给不同模型处理，切出的 token 数量并不相同；输入、历史上下文与模型输出都会计入单次消耗。"
+example: "同一段中文用两个模型各自的分词器计数，结果可能不同。估算本轮输入量时，还要算入实际发送的指令和历史消息。"
 order: 3
 related: ["llm", "context-window", "usage-based-billing"]
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "Token counting · Anthropic"
     url: "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+  - title: "Tokenization algorithms · Hugging Face Transformers"
+    url: "https://huggingface.co/docs/transformers/tokenizer_summary"
+  - title: "Models overview（输入与输出的计价示例）· Anthropic"
+    url: "https://platform.claude.com/docs/en/models/overview"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已对照分词器和 token 计数文档，删除固定中文换算、统一价格及网页配额推断，待负责人复审。"
 ---
 
 在文本进入[大语言模型](/glossary/llm/)计算之前，输入内容会先经由**分词器**（Tokenizer）拆分为离散的编号片段，每个片段即为一个 token。模型后续的注意力计算、输出生成以及接口用量统计，均以 token 序列而非原始字符数为基础。
@@ -22,8 +26,8 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 Token 并不固定对应单个汉字或单个英文单词，其实际粒度由模型采用的词表（Vocabulary）与子词切分算法（如 BPE）共同决定：
 
-- **英文与代码**：高频短词或常见关键字通常对应 1 个 token，长词或生僻词会被拆分为词根、词缀或标点片段。
-- **中文文本**：常见字或高频双字词通常占 1 至 2 个 token，生僻字、特殊符号及连续空白符可能被进一步拆分为多个字节级 token。
+- **英文与代码**：高频短词或常见关键字可能对应一个 token，较少见的词则可能被拆成多个片段。
+- **中文文本**：单个字可能被拆开，多个字也可能合成一个 token，具体取决于分词器的词表和算法。
 - **跨模型差异**：不同模型在训练分词器时使用的语料分布与词表规模不同，同一段文本在不同模型下切出的 token 数量往往存在差异。
 
 ## 计量范围与构成
@@ -42,7 +46,7 @@ Token 并不固定对应单个汉字或单个英文单词，其实际粒度由�
 Token 将模型的容量限制与资源消耗统一起来：
 
 - **上下文窗口**：[上下文窗口](/glossary/context-window/)定义单次请求能够容纳的 token 总上限（输入与输出之和）。当累计长度接近或达到上限时，系统会触发截断、压缩或拒绝请求。
-- **按量计费与额度**：在[按量计费](/glossary/usage-based-billing/)的接口中，费用通常按每千或每百万 token 分别核算输入与输出单价；输出 token 单价通常高于输入。网页端对话产品虽常隐藏具体数值，但长对话触发的轮次或用量限制同样受底层 token 消耗制约。
+- **按量计费与额度**：在[按量计费](/glossary/usage-based-billing/)的接口中，输入和输出可以分别计价；估算一次调用的费用时，应结合该模型的计价说明和接口实际返回的用量。
 
 ## 概念边界
 

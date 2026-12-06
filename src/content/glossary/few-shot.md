@@ -13,15 +13,15 @@ related:
   - "prompt"
   - "output-format"
   - "prompt-template"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Use examples (multishot prompting) · Anthropic"
-    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+  - title: "Prompting best practices（Use examples effectively）· Anthropic"
+    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively"
   - title: "Prompt engineering（Few-shot prompting）· Hugging Face"
     url: "https://huggingface.co/docs/transformers/main/tasks/prompting"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已核对上下文内示例与训练的区别，以及示例数量、格式和错误示范的影响，待负责人复审。"
 ---
 
 在向[大语言模型](/glossary/llm/)发出指令时，除直接描述任务规则外，还可在[提示词](/glossary/prompt/)中嵌入若干完整样例，使模型通过上下文学习（In-context Learning）归纳目标风格、字段顺序与判断尺度，无需额外执行[微调](/glossary/fine-tuning/)即可适配具体任务。
@@ -34,7 +34,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | --- | --- | --- |
 | **零样本**（Zero-shot） | 0 个 | 依赖指令文字直接作答，适合常见且规则明确的任务 |
 | **单样本**（One-shot） | 1 个 | 给出单一参考标准，用于快速校准基本格式或语气 |
-| **少样本**（Few-shot） | 2 至数个 | 展示多组边界或变体，适合分类口径、结构化抽取与风格迁移 |
+| **少样本**（Few-shot） | 少量示例，数量随任务而定 | 展示多组边界或变体，适合分类口径、结构化抽取与风格迁移 |
 
 ## 设计原则与效果影响
 
@@ -46,6 +46,6 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 局限与概念边界
 
-- **示例错误会放大偏差**：模型会直接模仿示范中的逻辑或格式漏洞，错误样例会直接污染后续输出。
+- **示例错误会放大偏差**：模型可能沿用样例中错误的分类口径、字段或格式，因此要先检查示例本身。
 - **占用上下文并增加成本**：每增加一组样例都会消耗更多 [Token](/glossary/token/) 并占用[上下文窗口](/glossary/context-window/)，并非越多越好。
 - **不改变模型底层能力**：少样本示例仅在单次请求内引导生成方向，不会修改模型参数，也不等同于长期记忆或事实校验。

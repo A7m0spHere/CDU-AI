@@ -5,24 +5,28 @@ category: "vibecoding"
 aliases:
   - "Natural Language Programming"
   - "用说话编程"
-definition: "以日常语言描述计算意图，由系统将其解析并转化为可执行代码或操作步骤的编程范式。"
-example: "向 AI 助手输入「读取表格数据并按成绩排序后统计及格率」，系统随即生成并运行脚本以输出统计结果。"
+definition: "用日常语言表达程序应完成的任务，由系统把描述转成代码或其他可执行表示的编程方式。"
+example: "向助手描述「统计这份模拟成绩表中不低于 60 分的比例」，得到脚本后，用四行已知结果的数据运行并核对。"
 order: 2
 related:
   - "vibe-coding"
   - "code-generation"
   - "prompt"
   - "llm"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Evaluating Large Language Models Trained on Code (arXiv:2107.03374)"
+  - title: "NoviCode: Generating Programs from Natural Language Utterances by Novices"
+    url: "https://aclanthology.org/2024.tacl-1.73/"
+  - title: "Evaluating Large Language Models Trained on Code"
     url: "https://arxiv.org/abs/2107.03374"
+  - title: "Overview · Claude Code Docs"
+    url: "https://code.claude.com/docs/en/overview"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已对照 NoviCode 与 Codex 论文，区分描述意图、生成程序和运行验证，待负责人复审。"
 ---
 
-在传统软件开发中，开发者需要掌握特定编程语言的词法、语法与库接口；而在自然语言编程中，人类与计算机之间的主要交互媒介转变为中文、英文等日常语言。依托[大语言模型](/glossary/llm/)对语义与上下文的理解能力，系统能够将非形式化的意图描述映射为程序代码、脚本命令或工作流编排，从而降低编码门槛并缩短从想法到运行结果的距离。
+自然语言编程以中文、英文等日常语言表达计算意图。例如，「每组保留日期最晚的一行」说明了要取得的结果，具体的比较和筛选交给系统转换为代码。基于[大语言模型](/glossary/llm/)的工具是其中一种实现。
 
 ## 实现路径与交互形态
 
@@ -30,7 +34,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 - **指令转译**：用户以[提示词](/glossary/prompt/)描述单次任务（如数据清洗、格式转换或正则匹配），由模型生成脚本供本地或沙箱执行。
 - **对话式迭代**：借助[对话助手](/glossary/chatbot/)或[AI 编程助手](/glossary/coding-assistant/)，通过多轮追问不断补充条件与修改结果，逐步逼近目标程序。
-- **自主执行代理**：在具备[工具调用](/glossary/tool-use/)能力的[AI Agent](/glossary/ai-agent/)框架下，系统不仅生成逻辑，还能自行读取文件、运行测试并根据报错修正实现。
+- **工具执行**：具备[工具调用](/glossary/tool-use/)能力且获准执行的 [AI Agent](/glossary/ai-agent/)还可以读取文件、运行程序，并根据报错修改实现。
 
 ## 与代码生成及 Vibe Coding 的关系
 

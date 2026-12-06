@@ -6,16 +6,18 @@ aliases:
   - "Deepfake"
   - "AI 换脸"
   - "伪造音视频"
-definition: "利用人工智能技术合成或篡改具有高度真实感的图像、音频及视频内容的技术与产物。"
-example: "通过少数公开视频或简短录音样本提取声纹与面部特征，即可合成足以以假乱真的通话语音或视频会议画面。"
+definition: "用 AI 生成或修改图像、声音或视频，使其看起来像真实人物、对象或事件的真实记录。"
+example: "例如，有来电者声音酷似亲友，声称遇到急事需要转账。即使听起来很像本人，也可以先挂断，用自己已知的号码回拨核实。"
 order: 6
 related:
   - "multimodal"
   - "privacy"
   - "copyright"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "The Creation and Detection of Deepfakes: A Survey (arXiv:2004.11138)"
+  - title: "AI Act, Article 3(60): deep fake · 欧盟委员会"
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3"
+  - title: "The Creation and Detection of Deepfakes: A Survey · Mirsky 与 Lee"
     url: "https://arxiv.org/abs/2004.11138"
   - title: "Scammers use AI to enhance their family emergency schemes · FTC"
     url: "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
@@ -23,10 +25,10 @@ sources:
     url: "https://www.ftc.gov/system/files/ftc_gov/pdf/FTC-Comment-VoiceCloning.pdf"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对欧盟 AI 法的术语定义、FTC 的声音冒充案例及独立回拨建议，移除对少量素材合成效果的保证，待负责人复审。"
 ---
 
-深度伪造（Deepfake）由「深度学习」（Deep Learning）与「伪造」（Fake）组合而来，指利用深度神经网络学习人物的面部表情、动作姿态或声音特征，进而生成逼真替代媒体内容的技术。相较于传统依赖人工逐帧剪辑的特效合成，现代生成式模型大幅降低了高质量合成的素材需求与制作门槛，能够同时覆盖视觉与听觉等多种[多模态](/glossary/multimodal/)信息形态。
+深度伪造（Deepfake）由「深度学习」（Deep Learning）与「伪造」（Fake）组合而来，指利用深度神经网络学习人物的面部表情、动作姿态或声音特征，进而生成逼真替代媒体内容的技术。合成内容可以只涉及一种媒介，也可以同时修改画面与声音，形成[多模态](/glossary/multimodal/)内容。
 
 ## 主要合成类型
 
@@ -34,7 +36,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | --- | --- | --- |
 | **面部替换与重演** | 提取源人物的面部特征并驱动至目标视频帧 | 替换视频人物面容、伪造口型与微表情 |
 | **语音克隆** | 从短音频样本中学习音色、语调与说话习惯 | 合成特定人物声线的通话语音或留言 |
-| **全合成媒体** | 不依赖原始实拍画面，直接生成人物与场景 | 虚构人物播报、不存在的现场影像 |
+| **全合成媒体** | 不依赖原始实拍画面，直接生成人物与场景 | 将虚构的现场影像伪装成某一真实事件的记录 |
 
 ## 应用场景与安全风险
 
@@ -50,4 +52,4 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 ## 概念边界
 
 - **不等同于传统修图与剪辑**：常规调色、美颜或人工抠像属于显式媒体编辑，而深度伪造强调由神经网络自动学习特征并重建逼真细节。
-- **技术本身具有两面性**：深度伪造指代合成技术及产物本身，是否构成违法或恶意行为取决于授权状态与使用意图。
+- **技术本身具有两面性**：深度伪造指代合成技术及产物本身，具体使用涉及哪些权利，需结合所用素材、授权、传播方式及适用法律判断。

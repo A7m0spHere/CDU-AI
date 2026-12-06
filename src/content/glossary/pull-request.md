@@ -7,23 +7,25 @@ aliases:
   - "拉取请求"
   - "合并请求"
 definition: "在代码托管平台上发起的变更提议，请求审阅并将来源分支的修改合并至目标分支。"
-example: "完成文档修订后提交 Pull Request，平台会自动列出文件差异并运行校验，审阅通过后由维护者合并入主分支。"
+example: "完成文档修订后发起 Pull Request，维护者可以查看逐行差异。在配置了文档检查的仓库里，PR 还会显示检查结果。"
 order: 6
 related:
   - "merge"
   - "branch"
   - "fork"
   - "issue"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "About pull requests · GitHub Docs"
-    url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+  - title: "Pull requests · GitHub Docs"
+    url: "https://docs.github.com/en/pull-requests/reference/pull-requests"
+  - title: "Status checks · GitHub Docs"
+    url: "https://docs.github.com/en/pull-requests/reference/status-checks"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审核对了GitHub 的提议、审阅与合入流程；检查运行和审批要求取决于仓库配置，待负责人复审。"
 ---
 
-Pull Request（简称 PR，部分平台称为 Merge Request）是代码托管平台上用于提议代码或文档变更的协作机制。发起者指定来源[分支](/glossary/branch/)与目标分支，将一组[提交](/glossary/commit/)和修改说明公开呈现给协作者，待审阅讨论与自动化检查通过后，再由维护者执行[合并](/glossary/merge/)。
+Pull Request（简称 PR，部分平台称为 Merge Request）是代码托管平台上用于提议代码或文档变更的协作机制。发起者指定来源[分支](/glossary/branch/)与目标分支，有权限的协作者可查看[提交](/glossary/commit/)、讨论修改，并按项目规则决定是否[合并](/glossary/merge/)。
 
 ## 核心构成与审阅机制
 
@@ -35,7 +37,7 @@ Pull Request（简称 PR，部分平台称为 Merge Request）是代码托管平
 
 ## 适用场景与权限路径
 
-Pull Request 既用于同一仓库内部的团队协作，也是开源社区接纳外部贡献的标准入口。在内部协作中，成员从主分支切出功能分支完成修改后发起 PR，确保每项改动都经过同伴复核；在跨账号协作中，外部贡献者先通过 [Fork](/glossary/fork/) 获取个人副本，再跨仓库向原项目发起 PR，由原仓库维护者统一评估并决定是否合入。
+Pull Request 可用于仓库内部或跨仓库协作。在内部协作中，成员可以从功能分支发起 PR，请同伴审阅。外部贡献者也可通过 [Fork](/glossary/fork/) 获取个人副本，再向原仓库发起 PR。是否需要审批以及哪些检查必须通过，由项目配置和协作规则决定。
 
 ## AI 辅助起草与核查边界
 
@@ -45,5 +47,5 @@ Pull Request 既用于同一仓库内部的团队协作，也是开源社区接�
 
 ## 概念边界
 
-- **发起请求不等于完成合并**：在维护者批准并执行合并之前，目标分支的内容不会发生任何变化，已发起的 PR 也可以随时被关闭或撤回。
+- **请求的状态**：新建 PR 本身不会更新目标分支。提议的改动可被合入，也可在讨论后关闭。
 - **不同于问题单**：Pull Request 承载的是具体的修改方案与代码实现，而故障报告、功能提议与前期讨论通常先通过 [Issue](/glossary/issue/) 进行记录与关联。

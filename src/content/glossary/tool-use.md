@@ -14,20 +14,22 @@ related:
   - "mcp"
   - "api"
   - "output-format"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "Tool use overview · Anthropic"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  - title: "Architecture overview · Model Context Protocol"
+    url: "https://modelcontextprotocol.io/docs/learn/architecture"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审依据 Claude 工具文档核对天气查询与调用回传，补入平台代执行的服务端工具，限定上下文开销的范围，待负责人复审。"
 ---
 
 由于[大语言模型](/glossary/llm/)本身只处理文本与多模态信号、受限于[知识截止](/glossary/knowledge-cutoff/)且无法直接访问外部环境，**工具调用**（Tool Use，又称 Function Calling）为模型与外部系统之间建立了标准化的交互桥梁，也是[AI Agent](/glossary/ai-agent/)实现实际行动的基础原语。
 
 ## 调用机制与执行闭环
 
-工具调用并非由模型直接运行外部代码，而是模型与宿主程序协同完成的一次多步交互：
+以应用自己提供的天气查询工具为例，一次调用包括以下步骤：
 
 1. **工具声明**：开发者通过接口参数或[系统提示词](/glossary/system-prompt/)向模型描述可用工具的名称、用途及参数结构。
 2. **指令生成**：模型判断需要外部能力时，遵循[输出格式](/glossary/output-format/)约束生成包含工具名与参数的调用请求，并暂停最终回答。
@@ -48,6 +50,6 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 概念边界与失效风险
 
-- **模型决策，宿主执行**：模型只负责输出「调用意图与参数」，网络请求、文件写入和凭证管理均由宿主程序在受控权限下完成。
+- **执行位置取决于工具**：应用自定义工具通常由宿主程序处理。平台也可能提供服务端工具，例如由模型服务商执行内置搜索，再把结果交给模型。
 - **调用不保证成功**：模型可能生成缺失字段、类型错误或不存在的接口参数，外部服务也可能超时或拒绝访问，宿主需要校验与容错处理。
-- **工具定义与结果均计入开销**：所有工具描述与返回内容都会占用上下文长度与[Token](/glossary/token/)额度；接入过多工具既会增加开销，也会扩大[提示词注入](/glossary/prompt-injection/)的受攻击面。
+- **工具定义与结果均计入开销**：送入模型的工具描述与返回内容会占用上下文与 [Token](/glossary/token/) 额度；接入过多工具既会增加开销，也会扩大[提示词注入](/glossary/prompt-injection/)的受攻击面。

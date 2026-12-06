@@ -7,27 +7,31 @@ aliases:
   - "聊天机器人"
   - "AI 助手"
 definition: "以自然语言多轮对话为主要交互形态、面向终端用户的人工智能应用产品。"
-example: "通过网页端或桌面客户端输入问题、上传参考文档并连续追问，即可完成文案起草、信息整理或基础代码问答。"
+example: "在支持文件上传的对话助手里，附上一份公开活动通知，先请它列出报名条件，再追问截止时间并核对原文。"
 order: 1
 related:
   - "llm"
   - "api"
   - "system-prompt"
   - "ai-search"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
-  - title: "Claude Help Center · Anthropic"
-    url: "https://support.claude.com/en/"
+  - title: "Get started with Claude · Anthropic"
+    url: "https://support.claude.com/en/articles/8114491-get-started-with-claude"
+  - title: "Upload files to Claude · Anthropic"
+    url: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+  - title: "Cloud FAQ · Ollama"
+    url: "https://docs.ollama.com/cloud/faq"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审已核对对话与上传文件示例，明确历史保存和远程数据处理取决于产品配置，待负责人复审。"
 ---
 
-对话助手是终端用户接触[大语言模型](/glossary/llm/)最常见的产品形态。它将底层模型推理能力封装为直观的聊天界面，并结合上下文管理、安全策略与外部工具能力，使用户无需编写程序即可通过自然语言[提示词](/glossary/prompt/)完成问答、文本起草、翻译与文档整理等任务。
+对话助手通过聊天界面接收问题并作答。本文讨论基于[大语言模型](/glossary/llm/)的助手，用户可以用自然语言[提示词](/glossary/prompt/)请它起草文字、翻译或整理材料。传统聊天机器人也可以使用预设规则。
 
 ## 产品构成与运行机制
 
-用户实际交互的并非裸露的模型权重，而是由产品层协同调度的一整套应用系统：
+一款基于大语言模型的对话产品可以包含下列部分，文件上传、联网和历史保存等功能取决于产品与设置。
 
 | 构成层级 | 核心职责 | 对使用体验的影响 |
 | --- | --- | --- |
@@ -39,7 +43,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 ## 常见部署与计费形态
 
 - **云端网页与客户端**：由服务商托管算力与交互界面，通常采用免费体验与[订阅制](/glossary/subscription/)结合的模式，按周期限制可用模型、扩展功能或消息频次。
-- **本地对话客户端**：结合[本地部署](/glossary/local-deployment/)框架运行开源模型，或通过配置[API](/glossary/api/)密钥接入远程模型，将数据存储与界面控制权保留在用户设备端。
+- **本地对话客户端**：可连接[本地部署](/glossary/local-deployment/)的模型，也可以通过 [API](/glossary/api/) 接入远程服务。选择远程模型时，请求内容会发送到服务端；历史会话保存在哪里取决于客户端设置。
 
 ## 概念边界
 

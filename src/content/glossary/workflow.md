@@ -14,16 +14,16 @@ related:
   - "task-planning"
   - "tool-use"
   - "no-code-low-code"
-updated: "2026-11-18"
+updated: "2026-11-28"
 sources:
   - title: "Building effective agents · Anthropic"
-    url: "https://www.anthropic.com/engineering/building-effective-agents"
+    url: "https://www.anthropic.com/research/building-effective-agents"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "AI 初审按 Anthropic 的工作流模式核对反馈分类示例，区分执行路径可预设与模型输出可变，并补明循环退出条件，待负责人复审。"
 ---
 
-在将[大语言模型](/glossary/llm/)接入实际业务时，直接用单次提问往往难以保证稳定性。**工作流**（Workflow）将复杂任务拆分为预先定义好的节点与流转规则，把模型的概率生成能力封装在可控的确定性流程之中。
+在将[大语言模型](/glossary/llm/)接入实际业务时，直接用单次提问往往难以保证稳定性。**工作流**（Workflow）将复杂任务拆分为预先定义好的节点与流转规则，规定模型何时分类、程序何时写入，以及哪些结果需要人工复核。即使步骤相同，模型的输出仍可能变化。
 
 ## 常见编排模式与节点类型
 
@@ -34,7 +34,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 | **顺序链式** | 前一节点输出经校验后作为下一节点输入 | 多步文本改写、抽取与格式转换 |
 | **条件路由** | 先对输入分类，再分发至不同处理支路 | 客服分流、不同难度请求匹配不同模型 |
 | **并行汇总** | 多个子任务同时执行，最后合并结果 | 多文档并行摘要、多视角交叉核验 |
-| **评估优化** | 生成节点与检查节点构成有限循环直至达标 | 严格遵循[输出格式](/glossary/output-format/)或质量标准的生成 |
+| **评估优化** | 生成与检查交替进行，达到标准或触及次数上限时结束 | 严格遵循[输出格式](/glossary/output-format/)或质量标准的生成 |
 
 模型节点通常会结合[提示词模板](/glossary/prompt-template/)注入变量，以保证批量执行时指令结构一致。
 
