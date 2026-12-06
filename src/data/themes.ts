@@ -185,7 +185,7 @@ export const presetThemes: PresetTheme[] = [
     pageGradient: { enabled: false, angle: 200, stops: ['#1c2f6e', '#0d1530', '#070b1c'] },
     headerGradient: { enabled: true, angle: 120, stops: ['#16245c', '#0d1530'] },
     footerGradient: { enabled: true, angle: 180, stops: ['#0d1530', '#070b1c'] },
-    bgImage: { enabled: true, url: '/images/whale-girl.png', overlay: 42 },
+    bgImage: { enabled: true, url: '/images/whale-girl.webp', overlay: 42 },
     radius: 8,
     code: { bg: '#0a0f24', fg: '#dce7ff', muted: '#7c8fb8' },
   }),

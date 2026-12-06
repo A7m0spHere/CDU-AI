@@ -182,7 +182,7 @@ test('新手模板演示页与详情页随构建发布，卡片先进入详情',
       '活动广场卡片应先进入模板详情：' + slug,
     );
     assert.ok(
-      existsSync(path.join(dist, 'images/templates', slug + '.png')),
+      existsSync(path.join(dist, 'images/templates', slug + '.webp')),
       '活动广场缺少模板封面：' + slug,
     );
     assert.ok(
