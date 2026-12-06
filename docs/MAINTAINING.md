@@ -74,9 +74,27 @@ Astro 5 的内容层缓存位于 `node_modules/.astro`，根目录 `.astro/` 也
 
 ## 仓库管理设置
 
-### 2026-10-20 核对快照
+### 2026-12-06 核对快照
 
-以下来自当日 GitHub API 核对，**不是当前远端状态**。变更设置前，用管理员账号重新核实；更新记录时写明日期与依据。
+以下来自当日 GitHub API 核对（`gh api repos/A7m0spHere/CDU-AI/branches/main/protection` 与 `/rulesets`）。变更设置前，用管理员账号重新核实；更新记录时写明日期与依据。
+
+| 项目 | 当日状态 |
+| --- | --- |
+| `main` 分支保护 | **已开启**（2026-10-20 核对时为未开启，此后已配置） |
+| 必需 PR 评审 | 已开启：`dismiss_stale_reviews: true`，`required_approving_review_count: 0`，`require_code_owner_reviews: false` |
+| 必需状态检查 | 未配置（`verify` 尚未设为必需检查） |
+| 管理员绕过 | 允许（`enforce_admins: false`）；维护者账号直推 `main` 会收到 `Bypassed rule violations` 提示但仍可推送 |
+| 强制推送 / 删除分支 | 均已禁止（`allow_force_pushes: false`、`allow_deletions: false`） |
+| 必需对话解决 | 未开启（`required_conversation_resolution: false`） |
+| 必需签名 | 未开启（`required_signatures: false`） |
+| Rulesets | 无（返回空数组） |
+| CODEOWNERS | 已添加 [`.github/CODEOWNERS`](../.github/CODEOWNERS)，尚未强制要求 Code Owner 审阅 |
+
+与 2026-10-20 快照相比，`main` 已从「未开启分支保护」变为启用 PR 要求并禁止强制推送与删除；必需状态检查、对话解决与 Code Owner 审阅仍未配置。
+
+### 2026-10-20 核对快照（历史记录）
+
+以下保留当日核对结果，**不代表当前远端状态**，仅用于对照设置变化。
 
 | 项目 | 当时状态 |
 | --- | --- |
@@ -89,7 +107,7 @@ Astro 5 的内容层缓存位于 `node_modules/.astro`，根目录 `.astro/` 也
 
 ### 管理员设置建议
 
-1. 为 `main` 配置 branch protection 或 Ruleset：要求 PR、`verify` 检查通过及讨论解决，禁止强制推送和删除。单人维护阶段可保留管理员绕过，或暂不要求 approval。
+1. 在现有 `main` 分支保护上补充：把 `verify` 设为必需状态检查，并开启必需对话解决；保留禁止强制推送和删除。单人维护阶段可继续保留管理员绕过，或暂不要求 approval。
 2. 有第二位维护者后，再开启 Code Owner 审阅要求，避免单人维护时无法处理自己的 PR。
 3. Actions 的 Workflow permissions 使用 **Read repository contents only**；非必要不允许 Actions 创建或批准 PR。
 4. 合并方式建议统一为 Squash merging；由维护者在仓库设置中决定。

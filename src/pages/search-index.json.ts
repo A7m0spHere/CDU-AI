@@ -89,7 +89,7 @@ export const GET: APIRoute = async () => {
     {
       type: '页面',
       title: '作品广场 · 活动广场',
-      description: 'AI 创作挑战赛活动广场：本次活动模板在线体验；参赛作品以 Sites 外链展示。',
+      description: 'AI 创作挑战赛活动广场：本次活动模板在线体验；参赛作品以作者外链展示。',
       href: '/works/',
       keywords: '作品 作品广场 活动广场 模板 新手模板 参赛作品 展示 Sites 番茄钟 MBTI 俄罗斯方块 坦克大战 像素画板 策划示例',
     },
