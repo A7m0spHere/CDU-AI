@@ -3375,6 +3375,8 @@ test('参考资料超过 2 条时默认折叠为下拉框并支持键盘与无 J
   }
 
   // 3. 术语详情页：3 条默认折叠，1 条直接展示
+  // 两个样本都依赖词条的实际来源数量：mcp 需恰好 3 条、temperature 需不超过 2 条。
+  // 内容修订改变来源数量时，同步更换样本词条，不要放宽这里的断言。
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(origin + '/glossary/mcp/');
   await ready(page);
@@ -3385,12 +3387,13 @@ test('参考资料超过 2 条时默认折叠为下拉框并支持键盘与无 J
   assert.equal(await mcpDetails.evaluate(el => el.open), true);
   assert.equal(await mcpDetails.locator('.page-sources__link').nth(2).isVisible(), true);
 
-  await page.goto(origin + '/glossary/token/');
+  await page.goto(origin + '/glossary/temperature/');
   await ready(page);
-  const tokenSources = page.locator('[data-page-sources]');
-  assert.equal(await tokenSources.getAttribute('data-page-sources-collapsible'), 'false');
-  assert.equal(await tokenSources.locator('[data-page-sources-details]').count(), 0);
-  assert.equal(await tokenSources.locator('.page-sources__link').first().isVisible(), true);
+  const singleSourceTerm = page.locator('[data-page-sources]');
+  assert.equal(await singleSourceTerm.getAttribute('data-page-sources-collapsible'), 'false');
+  assert.equal(await singleSourceTerm.locator('[data-page-sources-details]').count(), 0);
+  assert.equal(await singleSourceTerm.locator('.page-sources__link').count(), 1);
+  assert.equal(await singleSourceTerm.locator('.page-sources__link').first().isVisible(), true);
 
   // 4. 无 JS 环境仍可原生展开折叠
   const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
