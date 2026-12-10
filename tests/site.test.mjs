@@ -508,10 +508,12 @@ test('M0 的示例、社区与活动状态都有明确标注', async () => {
   assert.doesNotMatch(community, /参与路径|讨论起点|社区公约|版块/, '社区页不应再包含指引或版块内容');
 
   const home = await read('index.html');
-  assert.match(home, /成都大学第八届网络创新大赛——AI创作挑战赛/, '首页应展示当前 AI 创作挑战赛横幅提示');
-  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/#schedule"/, '静态首页赛事横幅应直达赛程');
+  assert.match(home, /成都大学第八届网络创新大赛——AI创作挑战赛/, '首页应保留第八届 AI 创作挑战赛入口');
+  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/archive\/2026-ai-challenge\/"/, '静态首页赛事横幅应直达归档');
+  assert.match(home, /已归档/, '静态首页应标记赛事已归档');
 
   const events = await read('events/index.html');
+  assert.match(events, /活动 · 已结束/, '活动页应标记赛事已结束');
   const eventHeading = events.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
   assert.match(eventHeading, /class="challenge-title__series">成都大学第八届网络创新大赛<\/span>[\s\S]*class="challenge-title__name">AI创作挑战赛<\/span>/, '活动页应分行展示赛事名称');
   assert.doesNotMatch(eventHeading, /——/, '活动页主标题应去掉破折号');

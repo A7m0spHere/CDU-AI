@@ -9,6 +9,7 @@ import { glossaryCategoryName } from '../data/glossary';
 import { guideHome } from '../data/guide-nav';
 import { challengeConfig, ruleSections } from '../data/challenge';
 import { challengeWorks, safeWorkUrl, starterTemplates } from '../data/showcase';
+import { challengeArchivePath, getChallengePhase } from '../lib/challenge-phase';
 
 interface SearchItem {
   type: '指南' | '章节' | '工具' | '作品' | '术语' | '页面';
@@ -17,6 +18,8 @@ interface SearchItem {
   href: string;
   keywords: string;
 }
+
+const { archived } = getChallengePhase(Date.now());
 
 const normalizeMarkdown = (markdown: string): string =>
   markdown
@@ -119,7 +122,7 @@ export const GET: APIRoute = async () => {
     {
       type: '页面',
       title: `活动 · ${challengeConfig.title}`,
-      description: '新手组与进阶组分别评奖。查看赛程、报名状态、作品要求与奖项设置。',
+      description: archived ? '赛事已结束，可回顾赛程、作品要求与奖项设置。' : '新手组与进阶组分别评奖。查看赛程、报名状态、作品要求与奖项设置。',
       href: '/events/',
       keywords: '活动 第八届网络创新大赛 AI创作挑战赛 计协 新手组 进阶组 反抄袭 线上评审 Demo Day 新人奖 创意奖 报名 腾讯文档',
     },
@@ -127,7 +130,7 @@ export const GET: APIRoute = async () => {
       type: '页面',
       title: `完整赛事细则 · ${challengeConfig.shortTitle}`,
       description: '组队规则、提交材料、反抄袭、两组评分表与奖项设置。',
-      href: '/events/rules/',
+      href: archived ? challengeArchivePath : '/events/rules/',
       keywords: '赛事细则 规则 新手组 进阶组 反作弊 反抄袭 评分表 线上评审 Demo Day 新人奖 创意奖 综测',
     },
     {
@@ -147,7 +150,7 @@ export const GET: APIRoute = async () => {
     {
       type: '章节',
       title: '赛事报名状态',
-      description: `查看线上报名状态。报名时间为 ${challengeConfig.dates.registration}。`,
+      description: archived ? `本届报名已截止。原报名时间为 ${challengeConfig.dates.registration}。` : `查看线上报名状态。报名时间为 ${challengeConfig.dates.registration}。`,
       href: '/events/#register',
       keywords: '报名 腾讯文档 审核 QQ 群 选手群 二维码',
     },

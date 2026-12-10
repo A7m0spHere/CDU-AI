@@ -8,12 +8,12 @@ import { archivedChallenges } from '../../../data/challenge-archive';
 
 <BaseLayout
   title="活动归档"
-  description="赛事要求归档：按版本保留组队、作品提交、评分与奖项规则。当前赛事仍以活动主页为准。"
+  description="按届次保留赛事的组队、作品提交、评分与奖项规则。"
 >
   <PageHero
     eyebrow="活动 · 归档"
     title="活动归档"
-    description="赛事要求按版本长期保留；当前赛事仍以活动主页为准。"
+    description="查阅各届赛事的组队、作品提交、评分与奖项规则。"
     crumbs={[
       { label: '活动', href: '/events/' },
       { label: '活动归档' },
@@ -23,7 +23,7 @@ import { archivedChallenges } from '../../../data/challenge-archive';
     <Fragment slot="actions">
       <a class="btn btn--soft btn--sm" href="/events/">
         <Icon name="arrow-left" size={15} />
-        返回当前活动
+        返回活动主页
       </a>
     </Fragment>
 
@@ -42,7 +42,6 @@ import { archivedChallenges } from '../../../data/challenge-archive';
         <div class="section-head__copy">
           <p class="eyebrow">已登记版本</p>
           <h2>规则版本归档</h2>
-          <p class="section-head__desc">{archivedChallenges.length} 个规则版本；当前赛事进行中时，归档快照与活动主页可能同时存在。</p>
         </div>
         <span class="pill">{archivedChallenges.length} 个版本</span>
       </div>

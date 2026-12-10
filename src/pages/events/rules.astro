@@ -12,6 +12,11 @@ import {
   awardRows,
   awardNotes,
 } from '../../data/challenge';
+import { challengeArchivePath, getChallengePhase } from '../../lib/challenge-phase';
+
+const phase = getChallengePhase(Date.now());
+const actionHref = phase.archived ? phase.target : '/events/#schedule';
+const actionLabel = phase.archived ? phase.label : '查看赛程';
 
 const tocHeadings = ruleSections.flatMap((section) => [
   { depth: 2, slug: section.id, text: section.title },
@@ -40,8 +45,8 @@ const tocHeadings = ruleSections.flatMap((section) => [
         <Icon name="arrow-left" size={15} />
         返回活动主页
       </a>
-      <a class="btn btn--primary btn--sm" href="/events/#schedule" data-challenge-action="/events/">
-        <span data-challenge-action-label>查看赛程</span>
+      <a class="btn btn--primary btn--sm" href={actionHref} data-challenge-action="/events/">
+        <span data-challenge-action-label>{actionLabel}</span>
         <Icon name="arrow-right" size={15} />
       </a>
     </Fragment>
@@ -78,8 +83,8 @@ const tocHeadings = ruleSections.flatMap((section) => [
               <Icon name="arrow-left" size={15} />
               返回活动主页
             </a>
-            <a class="link-arrow" href="/events/#schedule" data-challenge-action="/events/">
-              <span data-challenge-action-label>查看赛程</span>
+            <a class="link-arrow" href={actionHref} data-challenge-action="/events/">
+              <span data-challenge-action-label>{actionLabel}</span>
               <Icon name="arrow-right" size={15} />
             </a>
           </nav>
@@ -96,7 +101,7 @@ const tocHeadings = ruleSections.flatMap((section) => [
               <li><a href="/events/#schedule">赛程与评审安排 →</a></li>
               <li><a href="/events/#register">赛事报名状态 →</a></li>
               <li><a href="/events/#submit">作品提交说明 →</a></li>
-              <li><a href="/events/archive/2026-ai-challenge/">本届规则归档版本 →</a></li>
+              <li><a href={challengeArchivePath}>本届规则归档版本 →</a></li>
             </ul>
           </div>
         </aside>
