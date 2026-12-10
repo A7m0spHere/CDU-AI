@@ -64,7 +64,7 @@ M0 的目标是交付一个**设计完整、结构清晰、可运行、可持续
 顶栏提供学习指南、术语表、工具资源、作品广场、活动及关于与共建入口，首页由品牌标识返回。社区暂不开放，仅保留提示页与页脚入口。学习指南正文采用 Notion 风格排版，不新增独立文档站。
 顶栏提供全局搜索（Ctrl/Cmd + K）与主题切换；手机端提供底部拇指快捷栏（`MobileDock`）、首页显性搜索按钮、文章页「本页小节」抽屉、代码块一键复制与窄屏表格横滑；工具页在桌面端使用左侧筛选栏与卡片网格，移动端使用横向分类条与 App 图标网格、点击图标打开底部详情抽屉。
 
-赛事的赛程、报名时间、首页横幅和规则由当前届数据文件 [`src/data/challenge-2026.ts`](../src/data/challenge-2026.ts) 维护，[`src/data/challenge.ts`](../src/data/challenge.ts) 统一导出；历史规则按届次保存在 [`src/data/challenge-archive.ts`](../src/data/challenge-archive.ts)，归档页与当前主页分开。活动页链接到腾讯文档，资格审核与比赛 QQ 群管理由组委会处理。赛事主页提供章节跳转、速览和手机端抽拉交互，评分表集中在完整细则。滚动跟随与全端 ASCII 星球背景动效由浏览器脚本增强。赛程节点按 [`src/data/challenge-2026.ts`](../src/data/challenge-2026.ts) 的 `timelinePhases[].endsAt`（带时区的时间戳）判断：已过的节点在构建时和运行时（每分钟重算）自动置灰，报名状态同步显示已截止。
+赛事的赛程、报名时间、首页横幅和规则由当前使用的数据文件 [`src/data/challenge-2026.ts`](../src/data/challenge-2026.ts) 维护，[`src/data/challenge.ts`](../src/data/challenge.ts) 统一导出。历史规则按届次登记在 [`src/data/challenge-archive.ts`](../src/data/challenge-archive.ts)。[`src/lib/challenge-phase.ts`](../src/lib/challenge-phase.ts) 按带时区的时间戳判断报名、提交和赛事是否结束。达到赛事 `endsAt` 后，首页横幅和活动页主按钮指向由 `archiveSlug` 确定的归档，旧活动链接仍可回顾赛程。报名开放时活动页显示腾讯文档入口，资格审核与比赛 QQ 群由组委会管理。赛事主页保留章节跳转、速览和手机端抽拉交互，评分表集中在完整细则与归档页。赛程节点按 `timelinePhases[].endsAt` 在构建时和运行时标记已结束。
 
 作品广场的模板与参赛作品由 [`src/data/showcase.ts`](../src/data/showcase.ts) 维护：模板演示在 `public/templates/`，模板包在 `public/downloads/templates/`；参赛作品只记录公开链接、介绍与授权状态，不复制、不托管作品内容。模板详情页 `/works/template/{slug}/` 的「启动提示词」由 [`src/lib/template-start-prompt.ts`](../src/lib/template-start-prompt.ts) 从模板数据与赛事配置生成，复制内容与页面展示同源。
 
@@ -192,7 +192,7 @@ frontmatter 的字段定义、默认值与审校跨字段规则集中在 [`src/l
 
 ## 10. 已知限制
 
-- M0 阶段社区功能暂不开放；作品广场已上线本届活动的 8 个新手模板，参赛作品在提交截止并审核授权后展示。活动页已发布第八届 AI 创作挑战赛赛程，报名通过腾讯文档办理。站内暂未提供报名与评论系统。
+- M0 阶段社区功能暂不开放。第八届 AI 创作挑战赛已结束，活动页保留赛程，作品广场提供 8 个新手模板。经审核和作者授权的参赛作品可在作品广场展示。站内暂未提供报名与评论系统。
 - 全局搜索使用构建时静态索引，不做中文分词、相关度学习或跨站搜索；来源、章节门槛、排序和失败重试见[站内搜索开发说明](modules/search.md)。
 - 静态站点的内容更新需要重新构建；M1 可接入自动部署或轻量 CMS。
 - 外部工具链接可能随工具官网调整而变化，需要定期维护。

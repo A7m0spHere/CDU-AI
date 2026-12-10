@@ -63,6 +63,8 @@ const titleLines = ['成都大学第八届网络创新大赛', 'AI创作挑战�
 const title = titleLines.join('——');
 
 export const challengeConfig = {
+  archiveSlug: '2026-ai-challenge',
+  endsAt: '2026-12-07T00:00:00+08:00',
   title,
   titleLines,
   shortTitle: '第八届网络创新大赛 · AI创作挑战赛',
@@ -233,7 +235,7 @@ export const timelinePhases: TimelinePhase[] = [
     day: '12/6',
     dateLabel: '周日',
     time: '具体时间以群通知为准',
-    endsAt: '2026-12-06T23:59:59+08:00',
+    endsAt: challengeConfig.endsAt,
     stage: 'Demo Day、答辩和颁奖',
     summary: '现场评委进行 Demo 与答辩评审，随后公布成绩并颁奖。具体时间、地点与流程以选手群通知为准。',
   },

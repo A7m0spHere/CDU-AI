@@ -14,11 +14,15 @@ import {
   resolveExternalUrl,
 } from '../../data/challenge';
 import { starterTemplates } from '../../data/showcase';
+import { getChallengePhase } from '../../lib/challenge-phase';
 
 const registration = challengeConfig.registration;
 const registrationUrl = resolveExternalUrl(registration.url);
 const { dates } = challengeConfig;
 const [seriesTitle, challengeTitle] = challengeConfig.titleLines;
+const phase = getChallengePhase(Date.now());
+const actionHref = phase.archived ? phase.target : '#schedule';
+const actionLabel = phase.archived ? phase.label : '查看赛程';
 
 const sections = [
   { label: '赛程与评审', href: '#schedule' },
@@ -32,10 +36,10 @@ const sections = [
 
 <BaseLayout
   title={`${challengeConfig.title} · 活动`}
-  description={`${challengeConfig.title}。含赛程、报名状态、新手组与进阶组规则、作品提交和奖项设置。`}
+  description={`${challengeConfig.title}。${phase.archived ? phase.summary : '含赛程、报名状态、新手组与进阶组规则、作品提交和奖项设置。'}`}
 >
   <PageHero
-    eyebrow={challengeConfig.eyebrow}
+    eyebrow={phase.archived ? '活动 · 已结束' : challengeConfig.eyebrow}
     title={challengeConfig.title}
     description={challengeConfig.subtitle}
     crumbs={[{ label: '活动' }]}
@@ -66,8 +70,8 @@ const sections = [
     </Fragment>
 
     <Fragment slot="actions">
-      <a class="btn btn--primary" href="#schedule" data-challenge-action="">
-        <span data-challenge-action-label>查看赛程</span>
+      <a class="btn btn--primary" href={actionHref} data-challenge-action="">
+        <span data-challenge-action-label>{actionLabel}</span>
         <Icon name="arrow-right" size={16} />
       </a>
       <button
@@ -80,8 +84,8 @@ const sections = [
         <Icon name="layers" size={16} />
         赛道与作品要求
       </button>
-      <a class="btn btn--soft" href="/events/rules/">
-        完整赛事细则
+      <a class="btn btn--soft" href={phase.archived ? '#schedule' : '/events/rules/'}>
+        {phase.archived ? '回顾赛程' : '完整赛事细则'}
         <Icon name="arrow-right" size={15} />
       </a>
     </Fragment>
@@ -162,7 +166,7 @@ const sections = [
           <article class="challenge-register-card card">
             <div class="challenge-register-card__head">
               <h3>{registration.platform}报名</h3>
-              <span class="challenge-status-pill" data-registration-status hidden></span>
+              <span class:list={['challenge-status-pill', { 'challenge-status-pill--closed': phase.archived }]} data-registration-status hidden={!phase.archived}>{phase.archived && phase.registrationStatus}</span>
             </div>
             <div class="challenge-register-card__body" data-challenge-registration-open hidden>
               <p class="challenge-register-card__lead">{registration.contact}</p>
@@ -233,7 +237,7 @@ const sections = [
           <div>
             <p class="eyebrow">模板在线体验</p>
             <h3>{starterTemplates.length} 个新手模板，先跑通再改造</h3>
-            <p>不用先下载：在活动广场直接打开模板体验计时、测试和小游戏；作品提交后也会在这里展示。</p>
+            <p>不用先下载，在作品广场可直接打开模板体验计时、测试和小游戏。</p>
             <p>推荐零基础的新手小白：如果暂时没有想法，可以在模板上二次开发；有自己的想法，当然也可以不使用模板。</p>
           </div>
           <a class="btn btn--primary btn--sm" href="/works/">
@@ -425,8 +429,8 @@ const sections = [
           阅读完整赛事细则
           <Icon name="arrow-right" size={16} />
         </a>
-        <a class="btn btn--soft" href="#schedule" data-challenge-action="">
-          <span data-challenge-action-label>查看赛程</span>
+        <a class="btn btn--soft" href={actionHref} data-challenge-action="">
+          <span data-challenge-action-label>{actionLabel}</span>
         </a>
       </footer>
     </div>

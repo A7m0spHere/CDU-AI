@@ -26,7 +26,7 @@ export interface ArchivedChallenge {
 
 export const archivedChallenges: ArchivedChallenge[] = [
   {
-    slug: '2026-ai-challenge',
+    slug: config2026.archiveSlug,
     title: config2026.title,
     period: config2026.dates.overall,
     updated: config2026.updatedOn,
