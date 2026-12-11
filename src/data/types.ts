@@ -1,4 +1,4 @@
-/** 全站共享的内容类型。页面只依赖这些结构，方便 M1 换成 CMS / JSON / 数据库。 */
+/** 全站共享的内容类型。页面通过这些结构读取内容。 */
 
 export type ToolDifficulty = '稍加摸索' | '需要动手';
 export type ToolPricing = '需要付费';
@@ -86,7 +86,7 @@ export interface Tool {
 export interface RoadmapPhase {
   phase: string;
   title: string;
-  status: '当前阶段' | '接下来' | '后续';
+  status: '已结项' | '当前阶段' | '接下来' | '后续';
   description: string;
   items: string[];
 }

@@ -434,7 +434,7 @@
 .branch-row__count {
   flex: none;
   margin-left: auto;
-  color: var(--faint);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.64rem;
 }
@@ -660,7 +660,6 @@
   .branch-row--head .branch-row__count {
     margin-left: 0;
     color: inherit;
-    opacity: 0.78;
   }
 
   [data-glossary-nav][data-active-branch='main'] .branch-group--main > .branch-row--head .branch-row__label {

@@ -110,7 +110,7 @@ function frontmatterFields(text, file) {
   return fields;
 }
 
-test('生产构建包含 M0 全部页面', async () => {
+test('生产构建包含全部预期页面', async () => {
   for (const route of expectedRoutes) {
     const html = await read(route);
     assert.ok(html.length > 1200, route + ' 内容过短');
@@ -163,6 +163,10 @@ test('新手模板演示页与详情页随构建发布，卡片先进入详情',
     assert.doesNotMatch(demo, /<script[^>]+src="https?:/i, slug + ' 模板不应加载外部脚本');
 
     const detail = await read(`works/template/${slug}/index.html`);
+    if (showcase.includes('查看赛事归档')) {
+      assert.match(detail, /href="\/events\/archive\/[^"]+\/"[^>]*>\s*查看赛事归档/, slug + ' 应和作品广场一样指向本届归档');
+      assert.doesNotMatch(detail, /查看活动与报名/, slug + ' 赛事结束后不应继续引导报名');
+    }
     assert.match(detail, /本次活动模板/, slug + ' 模板详情页缺少本次活动标识');
     assert.match(detail, /先想清楚这次要改什么/, slug + ' 模板详情页缺少问题澄清');
     assert.match(detail, /复制启动提示词/, slug + ' 模板详情页缺少提示词复制入口');
@@ -492,7 +496,7 @@ test('作品详情保留维护入口，指南按需展示参考来源', async ()
   }
 });
 
-test('M0 的示例、社区与活动状态都有明确标注', async () => {
+test('示例、社区与活动状态都有明确标注', async () => {
   const works = await read('works/index.html');
   assert.match(works, /策划示例/);
   assert.match(works, /不是真实学生(作品|投稿)/);
@@ -587,9 +591,16 @@ test('全站透明说明与内容边界存在', async () => {
   for (const route of ['index.html', 'about/index.html', 'works/index.html', 'community/index.html']) {
     const html = await read(route);
     assert.match(html, /不是成都大学官方平台/, route + ' 缺少非官方声明');
+    assert.match(html, /AI 核验不替代负责人复审/, route + ' 应标明 AI 核验与负责人复审的区别');
   }
 
   const home = await read('index.html');
+  const about = await read('about/index.html');
+  const current = [...about.matchAll(/<li[^>]*aria-current="step"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(current.length, 1, '路线图只能有一个当前阶段');
+  const stage = home.match(/\b(M\d+) · /)?.[1];
+  assert.ok(stage && current[0][1].includes(`>${stage}<`), '首页与项目路线的当前阶段应一致');
+
   assert.match(home, /收录不等于推荐/);
   assert.match(home, /不虚构/);
 });

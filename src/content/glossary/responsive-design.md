@@ -13,7 +13,7 @@ related:
   - "ui"
   - "component"
   - "prototype"
-updated: "2026-11-28"
+updated: "2026-12-12"
 sources:
   - title: "Responsive web design · MDN"
     url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
@@ -21,14 +21,14 @@ sources:
     url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "AI 初审核对了MDN 对视口断点和容器尺寸查询的说明，区分内容所需宽度与具体设备型号，待负责人复审。"
+reviewNote: "2026-12-12 AI 核验对照 MDN，区分 Flexbox 与 Grid 两种布局方式，保留视口断点和容器尺寸的适用范围，待负责人复审。"
 ---
 
 响应式布局使用弹性网格、相对尺寸等方法，让同一页面的[界面（UI）](/glossary/ui/)适配可用空间。例如，宽屏上的几张卡片可并排显示，窗口缩窄后则换行。
 
 ## 核心实现机制
 
-- **流式网格与弹性单位**：使用百分比、视口比例或弹性盒模型（Flexbox / Grid）替代固定像素宽度，使[组件](/glossary/component/)随可用空间自然伸缩或换行。
+- **弹性布局与网格布局**：用 Flexbox 安排一行或一列元素，或用 CSS Grid 同时控制行和列。配合百分比等相对单位，让[组件](/glossary/component/)根据可用空间伸缩或换行。
 - **媒体查询与断点**（Breakpoints）：当可用的视口宽度达到布局所需的阈值时，切换相应样式。例如，只有在能放下两列内容时才从单列改为双列。
 - **弹性媒体资源**：图片与视频可限制为容器宽度以内。列数很多的表格可在局部容器中滚动，避免整页横向溢出。
 

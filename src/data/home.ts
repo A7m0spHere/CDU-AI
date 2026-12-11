@@ -10,9 +10,9 @@ export const contributionPaths = [
     tag: '工具',
   },
   {
-    title: '贡献一个策划示例',
-    text: '写清问题、做法、提示词和范围。M1 会开放真实投稿。',
-    tag: '作品',
+    title: '分享一次真实实践',
+    text: '用 GitHub 经验投稿表单写下问题、步骤、结果和没做成的地方。',
+    tag: '经验',
   },
   {
     title: '参与设计或开发',

@@ -22,7 +22,11 @@ export function initTableScroll(): void {
     if (overflowing) {
       inner.tabIndex = 0;
       inner.setAttribute('role', 'region');
-      inner.setAttribute('aria-label', '可横向滑动的表格');
+      if (!inner.hasAttribute('aria-label')) {
+        const caption = inner.querySelector('caption')?.textContent?.trim();
+        const name = caption || `表格 ${containers.indexOf(container) + 1}`;
+        inner.setAttribute('aria-label', `${name}（可横向滑动）`);
+      }
     } else {
       inner.removeAttribute('tabindex');
       inner.removeAttribute('role');

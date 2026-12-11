@@ -14,7 +14,7 @@ related:
   - "subscription"
   - "rate-limit"
   - "context-window"
-updated: "2026-11-28"
+updated: "2026-12-12"
 sources:
   - title: "Pricing · Claude Platform Docs"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -24,7 +24,7 @@ sources:
     url: "https://platform.claude.com/docs/en/api/rate-limits"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "AI 初审已核对输入、输出、缓存和工具计价，区分实际计费的重试、速率上限和总预算，待负责人复审。"
+reviewNote: "2026-12-12 AI 核验对照 Claude API 限额文档，区分每分钟请求数、token 用量和消费上限，待负责人复审。"
 ---
 
 开发者调用模型 [API](/glossary/api/) 时，平台可以根据记录到的用量和适用单价计费。账单取决于计价单位、阶梯、折扣和已含额度；同一服务也可以将[订阅费](/glossary/subscription/)与额外用量费结合。
@@ -49,7 +49,7 @@ reviewNote: "AI 初审已核对输入、输出、缓存和工具计价，区分�
 
 ## 成本控制与适用场景
 
-按量计费可用于程序化调用或按项目核算费用。要控制总支出，先查看用量、账单和平台提供的消费上限。[速率限制](/glossary/rate-limit/)只能约束发送速度，持续调用仍会产生费用。
+按量计费可用于程序化调用或按项目核算费用。[速率限制](/glossary/rate-limit/)可约束单位时间内的请求数或 token 用量。即使每分钟都在限额内，费用仍可能累积。要控制总支出，还要查看账单及平台提供的消费上限。
 
 ## 概念边界
 

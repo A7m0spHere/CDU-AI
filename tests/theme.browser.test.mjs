@@ -2139,9 +2139,11 @@ test('手机端表格横向滚动提示、术语详情热区与指南单列翻�
   const rulesMetrics = await page.evaluate(() => ({
     docOverflow: document.documentElement.scrollWidth <= innerWidth + 1,
     scrollBoxes: Array.from(document.querySelectorAll('[data-table-scroll]')).map(el => el.getAttribute('data-overflowing')),
+    tableNames: Array.from(document.querySelectorAll('.table-scroll__inner[role="region"]'), el => el.getAttribute('aria-label')),
   }));
   assert.equal(rulesMetrics.docOverflow, true, '赛事细则页在 360px 下不应整页横向溢出');
   assert.deepEqual(rulesMetrics.scrollBoxes, ['true', 'true', 'true'], '赛事细则 3 张表格在 360px 下应启用横向滚动');
+  assert.equal(new Set(rulesMetrics.tableNames.filter(Boolean)).size, 3, '读屏用户应能按名称区分三张可滚动的表格');
 
   // 3) 指南详情页超窄屏上下章单列堆叠，文末回到目录按钮可滚回并展开顶部目录
   await page.goto(origin + '/guide/chat-ai-to-agent/');
@@ -2400,9 +2402,11 @@ test('全站指针光晕跟随指针、离开后淡出，减少动效下不出�
   assert.ok(Math.abs(near.centerX - 320) < 3 && Math.abs(near.centerY - 260) < 3, '光晕应落在指针处');
 
   await page.mouse.move(900, 620, { steps: 8 });
-  await page.waitForTimeout(600);
-  const moved = await state();
-  assert.ok(Math.abs(moved.centerX - 900) < 3 && Math.abs(moved.centerY - 620) < 3, '光晕应跟随指针移动');
+  // 光晕按动画帧逐步靠近指针，低帧率下按实际位置判断是否已追上。
+  await page.waitForFunction(() => {
+    const rect = document.querySelector('[data-cursor-glow]').getBoundingClientRect();
+    return Math.abs(rect.x + rect.width / 2 - 900) < 3 && Math.abs(rect.y + rect.height / 2 - 620) < 3;
+  }, undefined, { timeout: 3000 });
 
   // 指针离开文档（relatedTarget 为空）后淡出
   await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerout', { bubbles: true })));
@@ -3004,12 +3008,16 @@ test('减少动效与触屏下不出现光效拖尾且开关隐藏', async t => 
   assert.equal(await page.locator('.theme-panel__switches').evaluate(el => getComputedStyle(el).display), 'none', '减少动效下隐藏面板光效开关');
   await page.keyboard.press('Escape');
 
-  // 模拟粗指针触屏环境：通过 touchscreen.tap 验证触屏指针（pointerType === 'touch'）不触发拖尾
+  // 轻触没有跳转行为的标题，避免首页排版变化让固定坐标落到「开始学习」链接上。
   const touch = await setup(t, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await setGlowStorage(touch, { glow: 'on', trail: 'on' });
-  await touch.touchscreen.tap(195, 420);
+  await touch.locator('#hero-title').tap();
   await touch.waitForTimeout(90);
+  assert.equal(touch.url(), origin + '/', '触屏测试应留在首页采样拖尾');
   assert.equal((await trailState(touch)).lit, 0, '触屏点击不应绘制流星尾迹');
+  await touch.locator('[data-theme-trigger]').tap();
+  await touch.locator('[data-theme-panel]').waitFor({ state: 'visible' });
+  assert.equal(await touch.locator('.theme-panel__switches').isVisible(), false, '触屏下隐藏无法生效的光效开关');
 });
 
 test('上游新增的浮层控件也接上同一束光，正文大图容器不接光', async t => {

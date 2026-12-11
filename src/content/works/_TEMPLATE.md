@@ -1,6 +1,6 @@
 ---
 # 使用方式：把本文件复制为「序号-英文短名.md」（例如 05-my-work.md），再逐项填写。
-# 以 _ 开头的文件不会进入构建；M0 阶段所有作品必须保持 status: "example"（策划示例）。
+# 以 _ 开头的文件不会进入构建；本集合所有作品必须保持 status: "example"（策划示例）。
 title: "作品标题：动词开头，说清做什么、给谁用"
 summary: "一句话说清它回应什么真实需求。"
 category: "校园生活" # 校园生活 / 学习效率 / 创意表达 / 跨专业实验
@@ -12,7 +12,7 @@ effort: "一个下午"
 level: "零基础"
 order: 1
 updated: "2026-10-21"
-status: "example" # M0 只能是 example
+status: "example" # 本集合只收策划示例
 # 内容状态字段（可选）。默认按「初稿 + AI 辅助起草 + 教学示例」展示；
 # 字段定义见 docs/CONTENT-REVIEW.md。
 # reviewed / reviewedBy / needsUpdate / reviewNote / basis / aiUsage / contributors
