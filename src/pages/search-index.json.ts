@@ -6,6 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 import { tools, toolCategories, toolCapabilities } from '../data/tools';
 import { getToolSectionLabels } from '../lib/tool-catalog.mjs';
 import { glossaryCategoryName } from '../data/glossary';
+import { scenarioQueries } from '../data/home-scenarios';
 import { guideHome } from '../data/guide-nav';
 import { challengeConfig, ruleSections } from '../data/challenge';
 import { challengeWorks, safeWorkUrl, starterTemplates } from '../data/showcase';
@@ -19,6 +20,7 @@ interface SearchItem {
   description: string;
   href: string;
   keywords: string;
+  aliases?: string[];
 }
 
 const { archived } = getChallengePhase(Date.now());
@@ -217,6 +219,7 @@ export const GET: APIRoute = async () => {
       type: '指南' as const,
       title: guide.data.title,
       description: guide.data.summary,
+      aliases: scenarioQueries('guide', guide.id.replace(/\.md$/, '')),
       href: `/guide/${guide.id.replace(/\.md$/, '')}/`,
       keywords: [guide.data.stage, guide.data.level, ...guide.data.tags, ...guide.data.tools].join(' '),
     })),
@@ -231,7 +234,8 @@ export const GET: APIRoute = async () => {
       type: '工具' as const,
       title: tool.name,
       description: `${tool.summary} ${tool.bestFor}`,
-      href: `/tools/?q=${encodeURIComponent(tool.name)}`,
+      href: `/tools/?q=${encodeURIComponent(tool.name)}&tool=${encodeURIComponent(tool.id)}`,
+      aliases: [...(tool.aliases ?? []), ...scenarioQueries('tool', tool.id)],
       // 别名、技术类型与能力标签都进关键词：搜「扩散模型」「开源」「千问」都能命中。
       keywords: [
         ...(tool.aliases ?? []),
@@ -249,6 +253,7 @@ export const GET: APIRoute = async () => {
     ...glossary.map((term) => ({
       type: '术语' as const,
       title: term.data.term,
+      aliases: [term.data.en, ...term.data.aliases].filter(Boolean),
       description: `${term.data.definition} ${term.data.example}`,
       href: `/glossary/${term.id}/`,
       keywords: [term.data.en, ...term.data.aliases, glossaryCategoryName(term.data.category)].join(' '),

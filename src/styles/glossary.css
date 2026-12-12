@@ -429,6 +429,8 @@
 
 .branch-row--head .branch-row__name {
   flex: 0 1 auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .branch-row__count {
@@ -495,31 +497,6 @@
   border-color: var(--vibe);
   background: var(--vibe);
   box-shadow: 0 0 0 3px var(--vibe-soft);
-}
-
-/* 分支 ref 标签 */
-.branch-ref {
-  flex: none;
-  padding: 0.02rem 0.26rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--faint);
-  font-size: 0.54rem;
-  letter-spacing: 0;
-  line-height: 1.6;
-}
-
-.branch-ref--ai {
-  border-color: var(--brand-soft);
-  background: var(--brand-tint);
-  color: var(--brand);
-}
-
-.branch-ref--vibe {
-  border-color: var(--vibe-soft);
-  background: var(--vibe-soft);
-  color: var(--vibe);
 }
 
 @media (max-width: 1020px) {
@@ -605,7 +582,6 @@
   .branch-row--fork,
   .branch-row__toggle,
   .branch-dot,
-  .branch-ref,
   .branch-row::before,
   .branch-row::after {
     display: none;

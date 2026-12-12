@@ -36,7 +36,6 @@ const catalogConfig = JSON.stringify({
     index="03"
     eyebrow="工具资源"
     title="AI 工具资源"
-    lede="按使用场景分类，写清技术类型、上手门槛、费用与限制。收录不等于推荐，也不按热度排名。"
     meta={
       hasTools
         ? [
@@ -46,50 +45,46 @@ const catalogConfig = JSON.stringify({
           ]
         : [{ label: '待补充', tone: 'brand' }, { label: '收录 ≠ 推荐' }]
     }
-    crumbs={[{ label: '工具资源' }]}
   >
     <Fragment slot="aside">
-      <div class="aside-card">
-        <div class="aside-card__head"><Icon name="layers" size={17} />当前收录</div>
-        <dl class="aside-stat-row">
-          <div><dt>工具</dt><dd>{String(tools.length).padStart(2, '0')}</dd></div>
-          <div><dt>场景分类</dt><dd>{String(toolCategories.length).padStart(2, '0')}</dd></div>
-        </dl>
-        <p>{hasTools ? '持续补充中，收录不等于推荐。' : '由维护者按需补充，收录不等于推荐。'}</p>
-        <a class="aside-card__link" href={suggestionUrl} target="_blank" rel="noopener noreferrer">
-          建议收录工具
-          <Icon name="arrow-up-right" size={14} />
-        </a>
-      </div>
+      <a class="link-arrow" href={suggestionUrl} target="_blank" rel="noopener noreferrer">
+        建议收录工具 <Icon name="arrow-up-right" size={14} />
+      </a>
     </Fragment>
   </PageHeader>
 
   <section class="section section--flush-top">
     <div class="container">
-      <div class="notice notice--warm" data-reveal>
-        <Icon name="info" size={17} />
-        <p><strong>收录不等于推荐，也不是广告。</strong>工具能力、价格和可用地区会变化，请以官网为准。不要输入个人敏感信息；生成内容发布前先确认版权与授权。</p>
-      </div>
-
       <h2 class="sr-only">工具目录</h2>
       {hasTools && (
       <div class="catalog-layout" data-filter-root data-tool-catalog>
         <aside class="catalog-sidebar" aria-label="工具筛选">
           <label class="sr-only" for="tool-search">搜索工具名、别名、场景或技术类型</label>
-          <div class="search-field">
-            <Icon name="search" size={18} />
-            <input
-              id="tool-search"
-              type="search"
-              placeholder="搜索工具、别名或技术类型…"
-              autocomplete="off"
-              data-filter-search
-            />
+          <div class="catalog-search-row">
+            <div class="search-field">
+              <Icon name="search" size={18} />
+              <input
+                id="tool-search"
+                type="search"
+                placeholder="搜索工具、别名或技术类型…"
+                autocomplete="off"
+                data-filter-search
+              />
+            </div>
+            <button class="catalog-view" type="button" data-switch-list aria-label="切换为列表" hidden>列表</button>
+            <button class="catalog-view" type="button" data-show-categories aria-expanded="false" aria-controls="catalog-categories" hidden>分类</button>
           </div>
-
+          <div class="tool-library" data-library hidden>
+            <button type="button" data-filter-value="favorites" data-filter-label="我的收藏" aria-pressed="false">
+              <Icon name="heart" size={15} />我的收藏 <span data-favorites-count>0</span>
+            </button>
+            <button type="button" data-filter-value="recent" data-filter-label="最近使用" aria-pressed="false">
+              <Icon name="clock" size={15} />最近使用 <span data-recent-count>0</span>
+            </button>
+          </div>
           <p class="catalog-search-scope" data-filter-scope>搜索范围：全部工具</p>
 
-          <nav class="catalog-nav catalog-nav--categories" aria-label="按场景筛选">
+          <nav id="catalog-categories" class="catalog-nav catalog-nav--categories" aria-label="按场景筛选">
             <div class="catalog-nav__head">
               <span>使用场景</span>
               <span class="filter-count">{tools.length} 个条目</span>
@@ -117,7 +112,7 @@ const catalogConfig = JSON.stringify({
 
           <p class="catalog-sidebar__note">
             <Icon name="info" size={14} />
-            搜索限定在当前栏目；选择「全部工具」可扩大搜索范围。更多开源 Agent 与 Harness 默认收起，搜索时自动展开匹配项。
+            费用与可用地区以官网为准。请勿输入敏感信息，发布前请确认版权与授权。
           </p>
         </aside>
 
@@ -127,6 +122,11 @@ const catalogConfig = JSON.stringify({
             <button class="clear-filters" type="button" data-clear-filters hidden>清除筛选</button>
           </div>
 
+          <div class="tool-personal" data-personal hidden>
+            <h2></h2>
+            <p>仅保存在当前浏览器中。打开官网或代码仓库后，工具会加入最近使用。</p>
+            <div data-personal-grid></div>
+          </div>
           <div class="catalog-sections">
             {toolCategories.map((category) => (
               <section class="catalog-category" data-filter-group data-catalog-category={category.id} aria-labelledby={`catalog-category-${category.id}`}>
@@ -200,6 +200,8 @@ const catalogConfig = JSON.stringify({
           </div>
         </div>
 
+        <button class="catalog-top" type="button" data-catalog-top hidden>回顶部 ↑</button>
+        <p class="sr-only" role="status" data-library-message></p>
         <dialog class="tool-sheet" data-tool-sheet aria-labelledby="tool-sheet-title">
           <div class="tool-sheet__inner">
             <div class="tool-sheet__handle" aria-hidden="true"><span></span></div>
@@ -209,6 +211,9 @@ const catalogConfig = JSON.stringify({
                 <h2 id="tool-sheet-title" data-sheet-title></h2>
                 <p data-sheet-sub></p>
               </div>
+              <button type="button" class="tool-save" aria-label="收藏工具" aria-pressed="false" data-sheet-save>
+                <Icon name="heart" size={18} />
+              </button>
               <button class="tool-sheet__close" type="button" data-sheet-close aria-label="关闭工具详情">
                 <Icon name="close" size={18} />
               </button>

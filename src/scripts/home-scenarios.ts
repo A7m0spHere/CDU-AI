@@ -42,6 +42,7 @@ for (const group of document.querySelectorAll<HTMLElement>('[data-scenario-stack
 
   cards.forEach((card) => {
     card.addEventListener('pointerdown', (event) => {
+      if ((event.target as Element).closest('a')) return;
       if (event.pointerType !== 'mouse' || event.button !== 0 || card !== cards[active] || drag) return;
       drag = { card, pointer: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, captured: false };
       card.setPointerCapture(event.pointerId);

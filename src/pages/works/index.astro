@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import { makingNotes } from '../../data/challenge-notes-2026';
+import { starterTemplates } from '../../data/showcase';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
@@ -7,6 +10,7 @@ import { competitions, competition2026 } from '../../data/competitions';
 const collections = competitions.flatMap(({ collection, ...event }) =>
   collection ? [{ ...event, ...collection }] : [],
 );
+const featured = collections.length === 1 && collections[0].href === competition2026.collection.href;
 ---
 
 <BaseLayout title="作品广场" description="按赛事浏览同学们的创作、在线演示和制作手记。">
@@ -14,11 +18,11 @@ const collections = competitions.flatMap(({ collection, ...event }) =>
     index="04"
     eyebrow="赛事作品集"
     title="作品广场"
-    lede="选择一场比赛，看看同学们做出了什么。"
+    lede={featured ? "看看成大同学用 AI 做出了什么。" : "选择一场比赛，看看同学们做出了什么。"}
     crumbs={[{ label: '作品广场' }]}
   />
   <section class="section section--flush-top" aria-label="赛事作品集">
-    <div class="container collection-grid">
+    <div class:list={["container", "collection-grid", { featured }]}>
       {collections.map((item) => (
         <a class="collection" href={item.href}>
           <img src={item.cover} alt="" width="1536" height="1024" />
@@ -26,12 +30,29 @@ const collections = competitions.flatMap(({ collection, ...event }) =>
           <div class="collection-copy">
             <p>{item.series}</p>
             <h2>{item.name}</h2>
-            <span>{item.count} 件作品 · 查看作品集</span>
+            <span>{item.count} 件作品 · {featured && starterTemplates.length + ' 个新手模板 · '}查看作品集</span>
           </div>
           <span class="collection-arrow"><Icon name="arrow-right" size={19} /></span>
         </a>
       ))}
     </div>
+    {featured && (
+      <div class="container work-previews">
+        <h2>同学们的作品</h2>
+        <div class="preview-grid">
+          {makingNotes.map(note => (
+            <a href={competition2026.collection.href + '#making-' + note.id}>
+              <Image src={note.cover} alt={note.alt} width={640} format="webp" />
+              <div class="preview-title">
+                <h3>{note.title}</h3>
+                <Icon name="arrow-right" size={16} />
+              </div>
+              <p>{note.question}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
   <script is:inline define:vars={{ collectionPath: competition2026.collection.href }}>
     if (/^#(?:event-templates|event-works|project-pages|making-[a-z0-9-]+)$/.test(location.hash)) {
@@ -107,5 +128,51 @@ const collections = competitions.flatMap(({ collection, ...event }) =>
   }
   @media (max-width: 660px) {
     .collection-grid { grid-template-columns: minmax(0, 24rem); }
+  }
+  .collection-grid.featured { grid-template-columns: minmax(0, 1fr); }
+  .featured .collection {
+    aspect-ratio: auto;
+    min-height: clamp(15rem, 23vw, 20rem);
+    padding: clamp(1.4rem, 3.4vw, 3rem);
+    background: #191e3d;
+  }
+  .featured .collection img { left: auto; width: 68%; object-position: 60% 43%; }
+  .featured .collection::after {
+    background: linear-gradient(90deg, #191e3d 32%, rgba(25,30,61,.85) 40%, transparent 75%);
+  }
+  .featured .collection-copy h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
+  .work-previews { margin-top: 2rem; }
+  .work-previews h2 { margin: 0 0 1rem; font-size: 1.28rem; }
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .preview-grid a { color: var(--ink); text-decoration: none; }
+  .preview-grid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  .preview-title { display: flex; align-items: center; justify-content: space-between; gap: .3rem; }
+  .preview-title h3 { font-size: 1rem; margin: .7rem 0 .2rem; }
+  .preview-title svg { flex: none; color: var(--brand); }
+  .preview-grid a:is(:hover, :focus-visible) h3 { color: var(--brand); }
+  .preview-grid p { font-size: .82rem; color: var(--muted); line-height: 1.65; margin: 0; }
+  @media (max-width: 960px) {
+    .preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .featured .collection img { width: 100%; object-position: 70% 35%; }
+    .featured .collection::after { background: linear-gradient(0deg, #101535 0%, rgba(16,21,53,.7) 45%, transparent 90%); }
+    .featured .collection-arrow { right: .8rem; bottom: 1.1rem; width: 1.8rem; }
+    .featured .collection-copy { font-size: .78rem; padding-right: 1.3rem; }
+    .preview-grid { gap: 1.2rem .8rem; }
+    .preview-title h3 { font-size: .9rem; }
+    .preview-title svg { display: none; }
   }
 </style>

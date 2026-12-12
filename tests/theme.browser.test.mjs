@@ -464,6 +464,81 @@ test('全站搜索保护中文输入法，章节结果可用键盘打开并落�
   assert.equal(await page.evaluate(() => Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))), true);
 });
 
+test('首页继续学习只指向已有正文，忽略占位章节和失效记录', async t => {
+  const page = await setup(t);
+  const action = page.locator('[data-resume-guide]');
+  assert.equal(await action.getAttribute('href'), '/guide/');
+  await page.goto(origin + '/guide/task-description/');
+  await page.goto(origin + '/guide/coursework-study/');
+  await page.goto(origin);
+  await ready(page);
+  assert.equal(await action.getAttribute('href'), '/guide/task-description/');
+  assert.match(await page.locator('[data-last-chapter]').innerText(), /提示词撰写思路/);
+  await page.evaluate(() => localStorage.setItem('cdu-ai:last-guide', '/guide/removed/'));
+  await page.reload();
+  await ready(page);
+  assert.equal(await action.getAttribute('href'), '/guide/');
+  assert.equal(await page.locator('[data-last-chapter]').isVisible(), false);
+});
+
+test('首页场景均可搜，产品全名优先并直达手机详情', async t => {
+  const page = await setup(t, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
+  await page.locator('.home-mobile-search').click();
+  const input = page.locator('[data-search-input]');
+  await page.locator('.search-result').first().waitFor();
+  const titles = await page.locator('[data-scenario-title]').evaluateAll(cards => cards.map(card => card.dataset.scenarioTitle));
+  for (const title of [...titles, '做PPT', '制作幻灯片']) {
+    await input.fill(title);
+    const links = await page.locator('.search-result').evaluateAll(els => els.map(el => el.pathname));
+    assert.ok(links.some(url => url.startsWith('/guide/') || url === '/tools/'), title);
+  }
+  for (const name of ['Kimi', 'DeepSeek']) {
+    await input.fill(name);
+    assert.equal(await page.locator('.search-result__title').first().textContent(), name);
+  }
+  await input.press('Enter');
+  await page.waitForURL(url => url.searchParams.get('tool') === 'deepseek');
+  await ready(page);
+  assert.equal(await page.locator('[data-tool-sheet][open] [data-sheet-title]').textContent(), 'DeepSeek');
+  await page.locator('[data-sheet-save]').click();
+  await page.keyboard.press('Escape');
+  await page.locator('[data-clear-filters]').click();
+  assert.equal(new URL(page.url()).search, '');
+  await page.reload();
+  await ready(page);
+  await page.locator('[data-filter-value="favorites"]').click();
+  assert.equal(await page.locator('[data-tool-id]:visible').count(), 1);
+  assert.equal(await page.locator('[data-recent-count]').textContent(), '0');
+  await page.locator('[data-switch-list]').click();
+  assert.equal(await page.locator('[data-tool-id="deepseek"] .tool-card__summary').isVisible(), true);
+  await page.locator('[data-tool-id="deepseek"] [data-tool-tile]').click();
+  await page.locator('[data-sheet-save]').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('[data-empty-state]').isVisible(), true);
+});
+
+test('工具目录保留分类与任务搜索交集，最近使用去重并按打开顺序排列', async t => {
+  const page = await setup(t, { reducedMotion: 'reduce' });
+  await page.goto(origin + '/tools/?q=' + encodeURIComponent('做 PPT'));
+  await ready(page);
+  assert.equal(await page.locator('[data-tool-id="gamma"]').isVisible(), true);
+  await page.locator('[data-filter-value="audio"]').click();
+  assert.equal(await page.locator('[data-empty-state]').isVisible(), true);
+  await page.locator('[data-clear-filters]').click();
+  // 拦截默认导航，测试记录操作时不访问外站。
+  await page.evaluate(() => document.addEventListener('click', e => {
+    if (e.target.closest('a')) e.preventDefault();
+  }));
+  for (const id of ['gamma', 'kimi', 'gamma']) {
+    await page.locator('[data-tool-id="' + id + '"] .tool-card__identity a').click();
+  }
+  await page.locator('[data-filter-value="recent"]').click();
+  assert.deepEqual(await page.locator('[data-tool-id]:visible').evaluateAll(els => els.map(el => el.dataset.toolId)), ['gamma', 'kimi']);
+  await page.locator('[data-filter-value="all"]').click();
+  assert.equal(await page.locator('[data-tool-id="gamma"]').evaluate(el => el.closest('[data-tool-group]').dataset.toolGroup), 'aigc-presentation');
+});
+
 test('搜索展示匹配总数与截断提示，手机空结果仍可清楚阅读', async t => {
   const page = await setup(t, { viewport: { width: 390, height: 844 } });
   await page.route('**/search-index.json', route => route.fulfill({ json: Array.from({ length: 12 }, (_,i) => ({ type: '工具', title: `测试工具 ${i}`, description: '测试结果', keywords: '测试', href: '/tools/' })) }));
@@ -869,6 +944,22 @@ test('手机端点击 App 图标打开底部详情抽屉，支持键盘关闭与
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() => document.querySelector('[data-tool-catalog]').dataset.mobileAppGrid === 'true');
   assert.equal(await page.locator('[data-tool-id="deepseek"] [data-tool-tile]').isVisible(), true);
+});
+
+test('手机选择靠后的分类后，收起的横向分类条仍显示当前栏目', async t => {
+  const page = await setup(t, { viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
+  await page.goto(origin + '/tools/');
+  await ready(page);
+  const toggle = page.locator('[data-show-categories]');
+  await toggle.click();
+  const chip = page.locator('[data-filter-value="research"]');
+  await chip.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(await chip.evaluate(el => {
+    const bounds = el.parentElement.getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+  }), true);
 });
 
 test('手机端工具页无独立能力筛选，精简页头与开源折叠搜索兼容', async t => {
@@ -1283,7 +1374,9 @@ test('首页五张场景循环独立换卡，键盘与拖动可用，短拖动�
   const groups = page.locator('[data-scenario-stack][data-ready="true"]');
   const titles = () => page.locator('[data-scenario-card]:not([inert]) h3').allTextContents();
   assert.deepEqual(await titles(), ['查资料', '做 PPT', '写代码']);
-  assert.equal(await page.locator('.home-scenarios a').count(), 0, '应用展台不应提供跳转');
+  assert.equal(await groups.first().getByRole('link').count(), 2);
+  assert.equal(await groups.first().getByRole('link', { name: /学资料检索/ }).getAttribute('href'), '/guide/research-and-sources/');
+  assert.equal(await groups.nth(1).getByRole('link').getAttribute('href'), '/tools/?q=' + encodeURIComponent('做 PPT'));
 
   const first = groups.first();
   const button = first.getByRole('button', { name: '换一张：探索与理解' });

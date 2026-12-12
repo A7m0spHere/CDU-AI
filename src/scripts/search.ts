@@ -2,13 +2,7 @@
    站内搜索
    静态索引由 /search-index.json 在构建时生成，前端按需加载。
    --------------------------------------------------------- */
-interface SearchEntry {
-  type: string;
-  title: string;
-  description: string;
-  href: string;
-  keywords: string;
-}
+import { normalizeQuery, searchScore, type SearchEntry } from '../lib/search';
 
 const searchDialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
 
@@ -22,8 +16,6 @@ if (searchDialog) {
   let composing = false;
   const retryButton = searchDialog.querySelector<HTMLButtonElement>('[data-search-retry]');
   let previousFocus: HTMLElement | null = null;
-
-  const normalize = (value: string) => value.toLocaleLowerCase('zh-CN').replace(/\s+/g, ' ').trim();
 
   const createResult = (entry: SearchEntry): HTMLAnchorElement => {
     const link = document.createElement('a');
@@ -62,26 +54,15 @@ if (searchDialog) {
       return;
     }
 
-    const query = normalize(searchInput?.value ?? '');
+    const query = normalizeQuery(searchInput?.value ?? '');
     let results = searchEntries;
     let total = 0;
     if (query) {
       results = searchEntries
-        .filter((entry) =>
-          normalize(
-            entry.title + ' ' + entry.description + ' ' + entry.keywords + ' ' + entry.type,
-          ).includes(query),
-        )
-        .sort((a, b) => {
-          const score = (entry: SearchEntry) => {
-            let value = 0;
-            if (normalize(entry.title).includes(query)) value += 3;
-            if (normalize(entry.keywords).includes(query)) value += 2;
-            if (normalize(entry.description).includes(query)) value += 1;
-            return value;
-          };
-          return score(b) - score(a);
-        });
+        .map(entry => ({ entry, score: searchScore(entry, query) }))
+        .filter(match => match.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map(match => match.entry);
       total = results.length;
       results = results.slice(0, 10);
     } else {
@@ -104,7 +85,24 @@ if (searchDialog) {
       return;
     }
 
-    results.forEach((entry) => resultsHost.append(createResult(entry)));
+    // 先按相关度截取，再按首次出现的类型分组，Enter 始终打开最高分结果。
+    if (query) {
+      const groups = new Map<string, SearchEntry[]>();
+      for (const entry of results) {
+        if (!groups.has(entry.type)) groups.set(entry.type, []);
+        groups.get(entry.type)!.push(entry);
+      }
+      for (const [type, entries] of groups) {
+        const group = document.createElement('div');
+        group.className = 'search-result-group';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', type);
+        group.append(...entries.map(createResult));
+        resultsHost.append(group);
+      }
+    } else {
+      resultsHost.append(...results.map(createResult));
+    }
   };
 
   const loadSearchIndex = (): Promise<void> => {

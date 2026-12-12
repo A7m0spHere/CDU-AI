@@ -1,3 +1,4 @@
+import { initToolLibrary } from './tool-library';
 import { initFilter } from './filter';
 
 interface CatalogGroupView {
@@ -131,6 +132,9 @@ export function initToolCatalog(): void {
   const openSheet = (card: HTMLElement, trigger: HTMLButtonElement) => {
     if (!sheet || !sheetTitle) return;
     lastTrigger = trigger;
+    sheet.dataset.currentTool = card.dataset.toolId;
+    sheet.querySelector('[data-sheet-save]')?.setAttribute('aria-pressed',
+      card.querySelector('[data-save]')?.getAttribute('aria-pressed') ?? 'false');
 
     if (sheetMark) syncSheetMark(card, sheetMark);
 
@@ -216,8 +220,10 @@ export function initToolCatalog(): void {
     resetSheetMotion();
     sheet.classList.remove('is-closing');
     delete sheet.dataset.closing;
-    if (lastTrigger?.isConnected && !lastTrigger.hidden) {
+    if (lastTrigger?.getClientRects().length) {
       lastTrigger.focus({ preventScroll: true });
+    } else if (root.dataset.library) {
+      root.querySelector<HTMLButtonElement>('[data-library] [aria-pressed="true"]')?.focus();
     }
     lastTrigger = null;
   });
@@ -335,13 +341,70 @@ export function initToolCatalog(): void {
     sheet.addEventListener('touchcancel', endTouch, { passive: true });
   }
 
+  const library = initToolLibrary(root, cards, config.categoryNames);
+  const sidebar = root.querySelector<HTMLElement>('.catalog-sidebar')!;
+  const switchList = root.querySelector<HTMLButtonElement>('[data-switch-list]')!;
+  const categories = root.querySelector<HTMLButtonElement>('[data-show-categories]')!;
+  const topButton = root.querySelector<HTMLButtonElement>('[data-catalog-top]')!;
+  const strip = sidebar.querySelector<HTMLElement>('.filter-chips')!;
+  const revealCategory = () => {
+    if (!mobile.matches || sidebar.classList.contains('is-expanded')) return;
+    const active = strip.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!active) return;
+    const bounds = strip.getBoundingClientRect();
+    const chip = active.getBoundingClientRect();
+    if (chip.left < bounds.left || chip.right > bounds.right) {
+      strip.scrollLeft += chip.left - bounds.left - (bounds.width - chip.width) / 2;
+    }
+  };
+  const setExpanded = (open: boolean) => {
+    categories.setAttribute('aria-expanded', String(open));
+    sidebar.classList.toggle('is-expanded', open);
+    if (!open) revealCategory();
+    else if (sidebar.getBoundingClientRect().bottom > innerHeight - 80) {
+      sidebar.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  };
+  categories.hidden = switchList.hidden = false;
+  categories.addEventListener('click', () => setExpanded(categories.getAttribute('aria-expanded') !== 'true'));
+  sidebar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sidebar.classList.contains('is-expanded')) {
+      setExpanded(false);
+      categories.focus();
+    }
+  });
+  switchList.addEventListener('click', () => {
+    const list = root.classList.toggle('is-list');
+    switchList.textContent = list ? '图标' : '列表';
+    switchList.setAttribute('aria-label', '切换为' + switchList.textContent);
+    sidebar.scrollIntoView({ block: 'nearest' });
+  });
+  let previousY = window.scrollY;
+  const updateBar = () => {
+    const y = window.scrollY;
+    topButton.hidden = !mobile.matches || y < innerHeight * 1.5;
+    if (Math.abs(y - previousY) < 5) return;
+    sidebar.classList.toggle('is-recalled', mobile.matches && y < previousY);
+    previousY = y;
+  };
+  window.addEventListener('scroll', updateBar, { passive: true });
+  topButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    categories.focus({ preventScroll: true });
+  });
   const filter = initFilter({
+    customMatch: (card, category) => library.idsFor(category)?.includes(card.dataset.toolId!),
     searchWithinCategory: true,
     categoryAliases: config.aliases,
     beforeApply: ({ category }) => {
       if (printing) return;
-      if (category === currentView) return;
+      if (category === currentView && !root.dataset.library) return;
       currentView = category;
+      if (library.show(category)) {
+        root.dataset.library = category;
+        return;
+      }
+      delete root.dataset.library;
       const view = config.views[category] ?? config.views.all;
       const assigned = new Set<string>();
       for (const categoryView of view.categories) {
@@ -371,15 +434,34 @@ export function initToolCatalog(): void {
     afterApply: ({ reason, category }) => {
       if (category !== 'all') root.dataset.singleCategory = 'true';
       else delete root.dataset.singleCategory;
+      if (reason !== 'filter') revealCategory();
+      if (reason === 'filter') {
+        root.querySelector('[data-located]')?.removeAttribute('data-located');
+        setExpanded(false);
+        if (mobile.matches && window.scrollY > root.offsetTop) {
+          root.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      }
       if (reason === 'filter' && desktop.matches && !printing) {
         results.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       }
     },
   });
 
+  library.bind(() => filter?.refresh());
   syncCardMode();
+  const requested = new URLSearchParams(location.search).get('tool');
+  const target = requested && cards.get(requested);
+  if (target && !target.hidden && target.getClientRects().length) {
+    target.dataset.located = 'true';
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (isMobileAppMode()) openSheet(target, target.querySelector<HTMLButtonElement>('[data-tool-tile]')!);
+    else target.querySelector<HTMLAnchorElement>('.tool-card__identity a')?.focus({ preventScroll: true });
+  }
   mobile.addEventListener('change', () => {
     syncCardMode();
+    updateBar();
+    setExpanded(false);
     if (!printing) filter?.refresh();
   });
 
