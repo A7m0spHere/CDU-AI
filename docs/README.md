@@ -39,6 +39,7 @@
 | 工具目录 | [`src/data/tools.ts`](../src/data/tools.ts) | 官网和仓库入口分别维护，图标来源同步记录 |
 | 赛事赛程、报名与细则 | [`src/data/challenge.ts`](../src/data/challenge.ts) | 核对组委会通知，同步正文、报名状态、首页横幅和搜索摘要 |
 | 项目路线 | [`src/data/events.ts`](../src/data/events.ts) | 阶段路线与当前赛事安排分开维护 |
+| 赛事结项与手记 | [奖项名单](../src/data/challenge-awards-2026.ts) · [制作手记](../src/data/challenge-notes-2026.ts) | 分别核实名单和展示授权。仅保留脱敏后的介绍，不带参赛者姓名、队名、编号和私人链接 |
 | 搜索索引 | [`src/pages/search-index.json.ts`](../src/pages/search-index.json.ts) | 构建时从内容与数据生成，不直接编辑构建产物 |
 
 以 `_` 开头的 Markdown 文件不作为内容集合条目加载。`_TEMPLATE.md` 是写作模板。[`_HOME.md`](../src/content/guide/_HOME.md) 是「欢迎来到 CDU AI」正文，由页面直接导入并参与构建。欢迎页的审核记录方式见[内容审校规范](CONTENT-REVIEW.md#指南首页与独立页面正文)。

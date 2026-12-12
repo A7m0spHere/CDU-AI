@@ -49,14 +49,14 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 ├── glossary/               术语表（分支树筛选 + 现代词典目录，条目由内容集合生成）
 │   └── [id]/               单个术语的极简维基详解（定义、机制、边界与词条互链）
 ├── tools/                  工具资源（桌面侧栏筛选 + 目录搜索；手机端 App 图标网格与底部详情抽屉）
-├── works/                  作品广场（本次活动模板 + 参赛作品）
+├── works/                  作品广场（制作手记、活动模板与参赛作品外链）
 │   ├── template/[slug]/    模板详情：在线体验、模板包下载与启动提示词
 │   └── project/[slug]/     参赛作品详情：作者外链、介绍与授权说明
 ├── search-index.json       构建时生成的章节级站内搜索索引
 ├── community/              社区（暂不开放，仅保留提示页）
 ├── events/                 AI 创作挑战赛的赛程、报名与作品要求
 │   ├── rules/              完整赛事细则与分组评分表
-│   └── archive/            按届次冻结的赛事要求归档
+│   └── archive/            分届保留赛事要求与独立的结项名单
 ├── about/                  项目定位、透明说明、共建方式
 └── 404                     兜底页
 ```
@@ -67,6 +67,12 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 赛事的赛程、报名时间、首页横幅和规则由当前使用的数据文件 [`src/data/challenge-2026.ts`](../src/data/challenge-2026.ts) 维护，[`src/data/challenge.ts`](../src/data/challenge.ts) 统一导出。历史规则按届次登记在 [`src/data/challenge-archive.ts`](../src/data/challenge-archive.ts)。[`src/lib/challenge-phase.ts`](../src/lib/challenge-phase.ts) 按带时区的时间戳判断报名、提交和赛事是否结束。达到赛事 `endsAt` 后，首页横幅和活动页主按钮指向由 `archiveSlug` 确定的归档，旧活动链接仍可回顾赛程。报名开放时活动页显示腾讯文档入口，资格审核与比赛 QQ 群由组委会管理。赛事主页保留章节跳转、速览和手机端抽拉交互，评分表集中在完整细则与归档页。赛程节点按 `timelinePhases[].endsAt` 在构建时和运行时标记已结束。
 
 作品广场的模板与参赛作品由 [`src/data/showcase.ts`](../src/data/showcase.ts) 维护。模板演示在 `public/templates/`，模板包在 `public/downloads/templates/`。参赛作品只记录公开链接、介绍与授权状态，不复制、不托管作品内容。模板详情页 `/works/template/{slug}/` 的「启动提示词」由 [`src/lib/template-start-prompt.ts`](../src/lib/template-start-prompt.ts) 从模板数据与赛事配置生成，复制内容与页面展示同源。作品广场和模板详情页在构建时判断赛事阶段，赛事结束后将活动入口改为当届归档。
+
+第八届赛事的[制作手记](../src/data/challenge-notes-2026.ts)由[手记组件](../src/components/ChallengeMakingNotes.astro)在作品广场展示。内容由 AI 辅助整理，保留作品名、组别、问题、改动与验证边界。只发布脱敏后的编辑稿，原始记录、报名表、聊天截图和访问凭据不入库。匿名手记的公开体验入口与带作者信息的作品详情分别维护，均需核对展示授权和访问范围。
+
+卡片[截图](../src/assets/works/2026/)取自赛事作品的公开页面，按原作品归属用于成果展示。课表画面使用虚构测试数据，链接指向使用说明。辩论助手展示预置样例。图片通过 Astro 构建为 WebP，标有 `data-zoomable` 的图片与指南共用[图片灯箱](../src/scripts/image-lightbox.ts)。更新时检查截图及落地页的可见信息，避免把私人分享参数写进链接。
+
+赛后名单在 [赛事归档](../src/data/challenge-archive.ts) 按届次挂接，与赛前奖项名额分开维护。第八届的[名单数据](../src/data/challenge-awards-2026.ts)仅包含组别、奖项和作品名。合议稿在开发预览中标为待核对，普通生产构建不展示。名单和搜索入口共用同一份归档数据。
 
 ### 关键用户路径
 

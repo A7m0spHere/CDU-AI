@@ -9,6 +9,8 @@ import { glossaryCategoryName } from '../data/glossary';
 import { guideHome } from '../data/guide-nav';
 import { challengeConfig, ruleSections } from '../data/challenge';
 import { challengeWorks, safeWorkUrl, starterTemplates } from '../data/showcase';
+import { makingNotes } from '../data/challenge-notes-2026';
+import { archivedChallenges } from '../data/challenge-archive';
 import { challengeArchivePath, getChallengePhase } from '../lib/challenge-phase';
 
 interface SearchItem {
@@ -92,10 +94,17 @@ export const GET: APIRoute = async () => {
     {
       type: '页面',
       title: '作品广场 · 活动广场',
-      description: 'AI 创作挑战赛活动广场：本次活动模板在线体验；参赛作品以作者外链展示。',
+      description: '看参赛作品截图、打开公开演示、阅读匿名制作手记，也可体验新手模板。',
       href: '/works/',
       keywords: '作品 作品广场 活动广场 模板 新手模板 参赛作品 展示 Sites 番茄钟 MBTI 俄罗斯方块 坦克大战 像素画板 策划示例',
     },
+    ...makingNotes.map((note) => ({
+      type: '页面' as const,
+      title: `${note.title} · 制作手记`,
+      description: note.question,
+      href: `/works/#making-${note.id}`,
+      keywords: `第八届 参赛作品 制作过程 ${note.group} ${note.summary}`,
+    })),
     ...starterTemplates.map((template) => ({
       type: '页面' as const,
       title: `${template.title} · 本次活动模板`,
@@ -133,6 +142,14 @@ export const GET: APIRoute = async () => {
       href: archived ? challengeArchivePath : '/events/rules/',
       keywords: '赛事细则 规则 新手组 进阶组 反作弊 反抄袭 评分表 线上评审 Demo Day 新人奖 创意奖 综测',
     },
+    ...archivedChallenges.flatMap((entry) => entry.results ? [{
+      type: '页面' as const,
+      title: `获奖作品名单 · ${entry.title}`,
+      description: '赛事结项，按组别和奖项查看获奖作品。',
+      href: `/events/archive/${entry.slug}/#results`,
+      keywords: ['获奖名单', '比赛结果', ...entry.results.flatMap(({ group, prizes }) =>
+        [group, ...prizes.flatMap(({ title, works }) => [title, ...works])])].join(' '),
+    }] : []),
     {
       type: '页面',
       title: '活动归档',

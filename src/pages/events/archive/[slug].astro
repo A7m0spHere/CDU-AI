@@ -5,6 +5,7 @@ import '../../../styles/routes/events.css';
 import PageHero from '../../../components/PageHero.astro';
 import ArticleToc from '../../../components/ArticleToc.astro';
 import ChallengeRuleSections from '../../../components/ChallengeRuleSections.astro';
+import ChallengeResults from '../../../components/ChallengeResults.astro';
 import Icon from '../../../components/Icon.astro';
 import { archivedChallenges, type ArchivedChallenge } from '../../../data/challenge-archive';
 
@@ -23,6 +24,7 @@ const tocHeadings = entry.ruleSections.flatMap((section) => [
     ? entry.scoringGroups.map((group) => ({ depth: 3, slug: `scoring-${group.id}`, text: group.label }))
     : []),
 ]);
+if (entry.results) tocHeadings.unshift({ depth: 2, slug: 'results', text: '获奖作品名单' });
 ---
 
 <BaseLayout
@@ -41,6 +43,7 @@ const tocHeadings = entry.ruleSections.flatMap((section) => [
     tone="warm"
   >
     <Fragment slot="actions">
+      {entry.results && <a class="btn btn--primary btn--sm" href="#results">查看获奖作品</a>}
       <a class="btn btn--soft btn--sm" href="/events/archive/">
         <Icon name="arrow-left" size={15} />
         返回活动归档
@@ -53,8 +56,8 @@ const tocHeadings = entry.ruleSections.flatMap((section) => [
     <Fragment slot="aside">
       <div class="aside-card aside-card--brand">
         <div class="aside-card__head"><Icon name="info" size={17} />已归档版本</div>
-        <h2>这是规则快照。</h2>
-        <p>本页保留 {entry.period} 的赛事规则。</p>
+        <h2>{entry.results ? '赛事结项与规则' : '赛事规则快照'}</h2>
+        <p>{entry.results ? '获奖作品按组别列出。下方保留比赛当时的评分标准与奖项设置。' : `本页保留 ${entry.period} 的赛事规则。`}</p>
         <dl class="meta-rows">
           <div><dt>归档标识</dt><dd>{entry.slug}</dd></div>
           <div><dt>规则更新</dt><dd>{entry.updated}</dd></div>
@@ -67,6 +70,7 @@ const tocHeadings = entry.ruleSections.flatMap((section) => [
     <div class="container">
       <div class="challenge-doc-layout">
         <div class="challenge-doc-main">
+          {entry.results && <ChallengeResults results={entry.results} />}
           <div class="notice notice--warm">
             <Icon name="info" size={17} />
             <p><strong>归档说明</strong>　以下为 {entry.period} 的赛事规则，供回顾查阅。</p>

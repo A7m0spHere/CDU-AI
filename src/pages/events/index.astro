@@ -14,13 +14,15 @@ import {
   resolveExternalUrl,
 } from '../../data/challenge';
 import { starterTemplates } from '../../data/showcase';
-import { getChallengePhase } from '../../lib/challenge-phase';
+import { challengeArchivePath, getChallengePhase } from '../../lib/challenge-phase';
+import { archivedChallenges } from '../../data/challenge-archive';
 
 const registration = challengeConfig.registration;
 const registrationUrl = resolveExternalUrl(registration.url);
 const { dates } = challengeConfig;
 const [seriesTitle, challengeTitle] = challengeConfig.titleLines;
 const phase = getChallengePhase(Date.now());
+const hasResults = archivedChallenges.some((entry) => entry.slug === challengeConfig.archiveSlug && entry.results);
 const actionHref = phase.archived ? phase.target : '#schedule';
 const actionLabel = phase.archived ? phase.label : '查看赛程';
 
@@ -267,7 +269,13 @@ const sections = [
         <div class="section-head">
           <div class="section-head__copy">
             <h2 id="awards-heading">奖项设置</h2>
-            <p class="section-head__desc">拟按组别设奖，名额与奖励以组委会最终公示为准。</p>
+            {phase.archived && hasResults ? (
+              <p class="section-head__desc">
+                下方为赛前公布的奖项设置。<a class="text-link" href={`${challengeArchivePath}#results`}>查看获奖作品名单 →</a>
+              </p>
+            ) : (
+              <p class="section-head__desc">拟按组别设奖，名额与奖励以组委会最终公示为准。</p>
+            )}
           </div>
         </div>
         <div class="challenge-award-groups">

@@ -6,7 +6,7 @@ const TAP_MOVE_LIMIT = 10;
 const DOUBLE_TAP_RADIUS = 24;
 
 export function initImageLightbox(): void {
-  const images = Array.from(document.querySelectorAll<HTMLImageElement>('.notion-prose img')).filter(
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>('.notion-prose img, img[data-zoomable]')).filter(
     (img) => !img.closest('a, [data-no-zoom], [data-image-zoom]'),
   );
   if (images.length === 0) return;

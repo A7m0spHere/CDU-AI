@@ -1,4 +1,5 @@
 import type { AwardRow, RuleSection, ScoringGroup } from './challenge';
+import { awards2026 } from './challenge-awards-2026';
 import {
   challengeConfig as config2026,
   ruleSections as ruleSections2026,
@@ -22,6 +23,10 @@ export interface ArchivedChallenge {
   scoringGroups: ScoringGroup[];
   awardRows: AwardRow[];
   awardNotes: string[];
+  results?: readonly {
+    group: string;
+    prizes: readonly { title: string; works: readonly string[] }[];
+  }[];
 }
 
 export const archivedChallenges: ArchivedChallenge[] = [
@@ -36,5 +41,7 @@ export const archivedChallenges: ArchivedChallenge[] = [
     scoringGroups: scoringGroups2026,
     awardRows: awardRows2026,
     awardNotes: awardNotes2026,
+    // 组委会确认前，仅在本地开发或审阅构建中显示合议稿。
+    results: import.meta.env.DEV || import.meta.env.MODE === 'review' ? awards2026 : undefined,
   },
 ];

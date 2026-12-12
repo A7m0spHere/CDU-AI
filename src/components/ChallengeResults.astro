@@ -1,0 +1,97 @@
+---
+import type { ArchivedChallenge } from '../data/challenge-archive';
+
+interface Props {
+  results: NonNullable<ArchivedChallenge['results']>;
+}
+
+const { results } = Astro.props;
+---
+
+<section class="results" id="results" aria-labelledby="results-title">
+  <p class="eyebrow">赛事结项</p>
+  <h2 id="results-title">获奖作品名单</h2>
+  <p class="results__intro">名单待核对，仅供本地预览。同一奖项内不分先后。</p>
+  <div class="results__groups">
+    {results.map(({ group, prizes }) => (
+      <div class="results__group">
+        <h3>{group}</h3>
+        <dl>
+          {prizes.map(({ title, works }) => (
+            <div class="results__row">
+              <dt>{title}</dt>
+              <dd>
+                <ul>
+                  {works.map((work) => <li>{work}</li>)}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+  <a class="link-arrow" href="/works/#making-notes">阅读参赛作品制作手记 →</a>
+</section>
+
+<style>
+  .results {
+    margin-bottom: 2.25rem;
+    scroll-margin-top: calc(var(--header-h) + 28px);
+  }
+  .results__intro {
+    color: var(--muted);
+    margin: 0.5rem 0 1.25rem;
+    font-size: 0.9rem;
+  }
+  .results__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .results__group {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.75rem;
+  }
+  dl, dd, ul {
+    margin: 0;
+    padding: 0;
+  }
+  ul {
+    list-style: none;
+  }
+  .results__row {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    gap: 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    border-top: 1px solid var(--line);
+    padding: 0.85rem 0;
+    overflow-wrap: anywhere;
+  }
+  .results__row:last-child {
+    padding-bottom: 0;
+  }
+  dt {
+    color: var(--muted);
+  }
+  .results__row:first-child :is(dt, li) {
+    color: var(--brand);
+    font-weight: 650;
+  }
+  @media (max-width: 400px) {
+    .results__row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

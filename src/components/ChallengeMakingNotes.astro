@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import { makingNotes } from '../data/challenge-notes-2026';
+import { safeWorkUrl } from '../data/showcase';
+import Icon from './Icon.astro';
+import '../styles/image-lightbox.css';
+---
+
+<section class="making-notes" id="making-notes" aria-labelledby="making-title">
+  <div class="section-head">
+    <div class="section-head__copy">
+      <h2 id="making-title">参赛作品</h2>
+    </div>
+    <a class="link-arrow" href="#event-templates">浏览新手模板 ↓</a>
+  </div>
+  <div class="showcase-grid">
+    {makingNotes.map((note, index) => {
+      const href = safeWorkUrl(note.link.href);
+      const scene = 'scene' in note ? note.scene : undefined;
+      const sceneUrl = scene && safeWorkUrl(scene.href);
+      return (
+        <article id={`making-${note.id}`} class="card">
+          <div class="preview">
+            <Image src={note.cover} alt={note.alt} data-zoomable
+              loading={index < 2 ? 'eager' : 'lazy'} width={1280} format="webp" quality={88} />
+          </div>
+          <div class="story">
+            <div class="story-title">
+              <h3>{note.title}</h3>
+              <span class="badge badge--sky">{note.group}</span>
+            </div>
+            <p>{note.summary}</p>
+            <div class="story-actions">
+              {href && (
+                <a class="btn btn--primary btn--sm" href={href} target="_blank" rel="noopener noreferrer"
+                  aria-label={`${note.link.label} · ${note.title}（新标签页）`}>
+                  {note.link.label}<Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+              <details>
+                <summary>
+                  制作手记<span class="sr-only"> · {note.title}</span>
+                  <Icon name="chevron-down" size={16} />
+                </summary>
+                <div class="story-content">
+                  <h4>{note.question}</h4>
+                  <dl>
+                    <dt>怎么改</dt><dd>{note.change}</dd>
+                    <dt>怎么查</dt><dd>{note.check}</dd>
+                    <dt>使用边界</dt><dd>{note.limit}</dd>
+                  </dl>
+                  {scene && sceneUrl && (
+                    <figure>
+                      <Image src={scene.cover} alt={scene.alt} data-zoomable width={1200} format="webp" quality={86} />
+                      <figcaption>
+                        <a class="link-arrow" href={sceneUrl} target="_blank" rel="noopener noreferrer">
+                          走进荷塘石桥三维场景 <Icon name="arrow-up-right" size={15} />
+                        </a>
+                      </figcaption>
+                    </figure>
+                  )}
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <p class="showcase-note">截图来自作品公开页面，课表使用虚构数据。手记由 AI 辅助整理，测试结果来自参赛材料。外部演示由作者维护。</p>
+</section>
+
+<style>
+  .making-notes {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .making-notes, article {
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+
+  .showcase-grid {
+    align-items: start;
+  }
+
+  article {
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  article:target {
+    border-color: var(--brand);
+  }
+
+  .preview {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-muted);
+  }
+
+  .preview img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .making-notes img,
+  .making-notes :global([data-image-zoom]) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .making-notes :global([data-image-zoom]) {
+    position: relative;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+    outline-offset: -4px;
+  }
+
+  .story {
+    padding: clamp(1rem, 2vw, 1.4rem);
+  }
+
+  .story-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  h3, h4 {
+    font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .story > p, dd {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    font-size: 0.92rem;
+  }
+
+  .story > p {
+    margin: 0.55rem 0 1rem;
+    min-height: 3.5em;
+  }
+
+  .story-actions {
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+    display: flow-root;
+  }
+
+  .story-actions > a {
+    float: right;
+    min-height: 42px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    min-height: 42px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { color: var(--brand); }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  .story-content { clear: both; padding-top: 1rem; }
+  h4 { font-size: 1.02rem; }
+  dl { margin: 0; }
+  dt { font-weight: 600; margin: 0.75rem 0 0.25rem; }
+  figure { margin: 1rem 0 0; }
+  figure img { border-radius: var(--radius-sm); }
+  figcaption { margin-top: 0.5rem; }
+</style>

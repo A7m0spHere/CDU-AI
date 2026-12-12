@@ -55,7 +55,7 @@ import { archivedChallenges } from '../../../data/challenge-archive';
             <div class="challenge-archive-card__foot">
               <span class="badge badge--sky">规则更新 {entry.updated}</span>
               <a class="link-arrow" href={`/events/archive/${entry.slug}/`}>
-                查看赛事要求
+                {entry.results ? '查看获奖作品与规则' : '查看赛事要求'}
                 <Icon name="arrow-right" size={15} />
               </a>
             </div>
