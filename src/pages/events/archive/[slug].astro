@@ -36,7 +36,7 @@ if (entry.results) tocHeadings.unshift({ depth: 2, slug: 'results', text: '获�
     title="赛事要求归档"
     description={`${entry.title} · ${entry.period}`}
     crumbs={[
-      { label: '活动', href: '/events/' },
+      { label: '赛事总览', href: '/events/' },
       { label: '活动归档', href: '/events/archive/' },
       { label: '赛事要求归档' },
     ]}
@@ -48,8 +48,8 @@ if (entry.results) tocHeadings.unshift({ depth: 2, slug: 'results', text: '获�
         <Icon name="arrow-left" size={15} />
         返回活动归档
       </a>
-      <a class="btn btn--soft btn--sm" href="/events/">
-        活动主页
+      <a class="btn btn--soft btn--sm" href={`/events/${entry.slug}/`}>
+        赛事详情
       </a>
     </Fragment>
 
@@ -88,8 +88,8 @@ if (entry.results) tocHeadings.unshift({ depth: 2, slug: 'results', text: '获�
               <Icon name="arrow-left" size={15} />
               返回活动归档
             </a>
-            <a class="link-arrow" href="/events/">
-              活动主页
+            <a class="link-arrow" href={`/events/${entry.slug}/`}>
+              赛事详情
               <Icon name="arrow-right" size={15} />
             </a>
           </nav>
@@ -103,7 +103,7 @@ if (entry.results) tocHeadings.unshift({ depth: 2, slug: 'results', text: '获�
               相关入口
             </div>
             <ul class="challenge-aside-links">
-              <li><a href="/events/">活动主页 →</a></li>
+              <li><a href={`/events/${entry.slug}/`}>赛事详情 →</a></li>
               <li><a href="/events/archive/">活动归档 →</a></li>
             </ul>
           </div>

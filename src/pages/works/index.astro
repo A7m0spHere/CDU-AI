@@ -1,216 +1,111 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/routes/works.css';
-import '../../styles/routes/showcase.css';
 import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
-import WorkCard from '../../components/WorkCard.astro';
-import ShowcaseCard from '../../components/ShowcaseCard.astro';
-import ChallengeMakingNotes from '../../components/ChallengeMakingNotes.astro';
-import { makingNotes } from '../../data/challenge-notes-2026';
-import EmptyContent from '../../components/EmptyContent.astro';
-import { repository } from '../../data/site';
-import { challengeConfig } from '../../data/challenge';
-import { starterTemplates, challengeWorks, safeWorkUrl, allTemplatesDownloadPath } from '../../data/showcase';
-import { challengeArchivePath, getChallengePhase } from '../../lib/challenge-phase';
+import { competitions, competition2026 } from '../../data/competitions';
 
-const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
-const isEmpty = works.length === 0;
-const categories = ['校园生活', '学习效率', '创意表达', '跨专业实验'].filter((category) =>
-  works.some((work) => work.data.category === category),
+const collections = competitions.flatMap(({ collection, ...event }) =>
+  collection ? [{ ...event, ...collection }] : [],
 );
-const contributeLinks = [
-  { label: '参与共建', href: '/about/#contribute' },
-  { label: '投稿真实经验', href: `${repository.url}/issues/new?template=experience-submission.yml`, external: true },
-];
-
-const publishedWorks = challengeWorks.filter((work) => work.consent && safeWorkUrl(work.siteUrl));
-const templateNames = new Map(starterTemplates.map((template) => [template.slug, template.title]));
-const { archived } = getChallengePhase(Date.now());
 ---
 
-<BaseLayout
-  title="作品广场"
-  description="阅读第八届 AI 创作挑战赛参赛作品的制作手记，了解迭代与验证过程，体验新手模板。"
->
-  <div class="works-header">
+<BaseLayout title="作品广场" description="按赛事浏览同学们的创作、在线演示和制作手记。">
   <PageHeader
     index="04"
-    eyebrow="第八届 AI 创作挑战赛"
+    eyebrow="赛事作品集"
     title="作品广场"
-    lede="点开截图查看细节，去作品原站体验，或展开手记了解同学们怎么做、怎么验证。"
-    meta={[
-      { label: `${makingNotes.length} 篇制作手记`, tone: 'brand' },
-      { label: `${starterTemplates.length} 个新手模板` },
-    ]}
+    lede="选择一场比赛，看看同学们做出了什么。"
     crumbs={[{ label: '作品广场' }]}
-  >
-    <Fragment slot="actions">
-      <a class="text-link" href={archived ? challengeArchivePath : '/events/'}>
-        {archived ? '查看赛事归档' : '查看活动与报名'} →
-      </a>
-    </Fragment>
-  </PageHeader>
-  </div>
-
-  <section class="section section--flush-top">
-    <div class="container">
-      <div id="event-works">
-        <ChallengeMakingNotes />
-      </div>
-
-      <div class="notice notice--warm">
-        <Icon name="info" size={17} />
-        <p>
-          <strong>本届赛事模板</strong>　以下模板由组委会为{challengeConfig.shortTitle}制作，可在线体验、下载和练习改造。在线版不收集数据。
-        </p>
-      </div>
-
-      <div class="showcase-group" id="event-templates">
-        <div class="section-head">
-          <div class="section-head__copy">
-            <p class="eyebrow">本次活动模板</p>
-            <h2>AI 创作挑战赛 · 新手模板</h2>
-            <p class="section-head__desc">{starterTemplates.length} 个单文件网页，可直接在线体验；先跑通，再做至少一项功能或交互改动。</p>
+  />
+  <section class="section section--flush-top" aria-label="赛事作品集">
+    <div class="container collection-grid">
+      {collections.map((item) => (
+        <a class="collection" href={item.href}>
+          <img src={item.cover} alt="" width="1536" height="1024" />
+          <span class="collection-year">{item.opensAt.slice(0, 4)}</span>
+          <div class="collection-copy">
+            <p>{item.series}</p>
+            <h2>{item.name}</h2>
+            <span>{item.count} 件作品 · 查看作品集</span>
           </div>
-        </div>
-
-        <div class="showcase-grid">
-          {starterTemplates.map((template) => (
-            <ShowcaseCard
-              title={template.title}
-              summary={template.summary}
-              cover={template.cover}
-              coverAlt={template.coverAlt}
-              badge="本次活动模板"
-              badgeTone="brand"
-              meta={[template.format, `上手 ${template.onboarding}`, `改造 ${template.ceiling}`]}
-              tags={template.tags}
-              href={`/works/template/${template.slug}/`}
-              ctaLabel="查看模板详情"
-            />
-          ))}
-        </div>
-        <p class="showcase-note">
-          进入模板详情可以看功能清单、下载模板包或在线体验；标签里的「上手」是从打开到能玩的时间，「改造」是继续深改的空间。模板包内含说明、启动提示词、AI 使用记录和过程记录模板。
-          <a href={allTemplatesDownloadPath} download>下载全部模板包（zip）</a>
-        </p>
-      </div>
-
-      {publishedWorks.length > 0 && (
-        <div class="showcase-group" id="project-pages">
-          <div class="section-head">
-            <h2>更多参赛作品</h2>
-            <span class="pill">{publishedWorks.length} 件作品</span>
-          </div>
-          <div class="showcase-grid">
-            {publishedWorks.map((work) => (
-              <ShowcaseCard
-                title={work.title}
-                summary={work.summary}
-                cover={work.cover}
-                coverAlt={work.coverAlt}
-                badge={work.group}
-                badgeTone="sky"
-                meta={[
-                  work.group,
-                  `作者：${work.author}`,
-                  ...(work.templateSlug && templateNames.has(work.templateSlug)
-                    ? [`基于「${templateNames.get(work.templateSlug)}」`]
-                    : []),
-                ]}
-                tags={work.tags}
-                href={`/works/project/${work.slug}/`}
-                ctaLabel="查看作品详情"
-              />
-            ))}
-          </div>
-          <p class="showcase-note">作品链接由作者维护。如果链接失效，或你希望撤回展示，请联系组委会。</p>
-        </div>
-      )}
-
-      <div class="showcase-group" id="examples">
-        <div class="section-head">
-          <div class="section-head__copy">
-            <p class="eyebrow">站内策划示例</p>
-            <h2>策划示例</h2>
-            <p class="section-head__desc">
-              站点自身的作品示例，不是本次活动的参赛作品，也不是真实学生投稿。{!isEmpty && `共 ${works.length} 个策划示例。`}
-            </p>
-          </div>
-        </div>
-
-        {isEmpty ? (
-          <EmptyContent
-            icon="spark"
-            title="作品示例正在准备中"
-            description="这里将展示明确标注为「策划示例」的作品，不是真实学生投稿，也不是本次活动的参赛作品。第一批示例正在整理中，欢迎分享你的真实经验。"
-            links={contributeLinks}
-          />
-        ) : (
-          <>
-            <div class="notice notice--warm">
-              <Icon name="alert-triangle" size={17} />
-              <p><strong>先说明：</strong>本区条目均为策划示例，不是真实学生作品，也不是本次活动的参赛作品。</p>
-            </div>
-
-            <h2 class="sr-only">策划示例列表</h2>
-            <div class="directory directory--works" data-filter-root>
-              <div class="filter-row works-toolbar">
-                <div class="filter-chips" role="group" aria-label="按作品类别筛选">
-                  <button class="filter-chip" type="button" data-filter-value="all" aria-pressed="true">全部</button>
-                  {categories.map((category) => (
-                    <button class="filter-chip" type="button" data-filter-value={category} aria-pressed="false">{category}</button>
-                  ))}
-                </div>
-                <div class="results-bar">
-                  <p aria-live="polite">显示 <strong data-filter-count>{works.length}</strong> 个示例</p>
-                  <button class="clear-filters" type="button" data-clear-filters hidden>清除筛选</button>
-                </div>
-              </div>
-
-              <div class="works-grid">
-                {works.map((work) => (
-                  <div
-                    class="work-cell"
-                    data-filter-card
-                    data-category={work.data.category}
-                    data-search={`${work.data.title} ${work.data.summary} ${work.data.format} ${work.data.tags.join(' ')}`.toLowerCase()}
-                  >
-                    <WorkCard work={work} />
-                  </div>
-                ))}
-              </div>
-
-              <div class="empty-state" data-empty-state hidden>
-                <Icon name="search" size={28} />
-                <h2>这个分类还没有示例</h2>
-                <p>试试其他类别，或点击「清除筛选」查看全部策划示例。</p>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-
-      {!archived && (
-        <div class="showcase-footer">
-          <div>
-            <p class="eyebrow">提交与展示</p>
-            <h2>做完作品，把链接和介绍交上来</h2>
-            <p>本次活动的作品提交截止 {challengeConfig.dates.submission}，经审核和作者授权后可在作品广场展示。</p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="/events/#submit">查看作品提交要求<Icon name="arrow-right" size={16} /></a>
-            <a class="btn btn--soft" href="/events/rules/#rights-and-privacy">展示与授权说明</a>
-          </div>
-        </div>
-      )}
+          <span class="collection-arrow"><Icon name="arrow-right" size={19} /></span>
+        </a>
+      ))}
     </div>
   </section>
+  <script is:inline define:vars={{ collectionPath: competition2026.collection.href }}>
+    if (/^#(?:event-templates|event-works|project-pages|making-[a-z0-9-]+)$/.test(location.hash)) {
+      location.replace(collectionPath + location.hash);
+    }
+  </script>
 </BaseLayout>
 
-<script>
-  import { initFilter } from '../../scripts/filter';
-  initFilter();
-</script>
+<style>
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
+  }
+  .collection {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    aspect-ratio: 1;
+    padding: clamp(1.1rem, 2vw, 1.6rem);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #202445;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) ease;
+  }
+  .collection img, .collection::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 74% center;
+  }
+  .collection::after {
+    content: '';
+    background: linear-gradient(180deg, transparent 31%, rgba(10, 12, 35, .76) 70%, #0b102b 100%);
+  }
+  .collection, .collection p, .collection h2 { color: #fff; }
+  .collection-year {
+    font: 600 0.82rem var(--font-mono);
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 12, 35, .72);
+    border: 1px solid rgba(255, 255, 255, .35);
+  }
+  .collection-copy { font-size: .87rem; }
+  .collection-copy p { margin: 0; font-size: .82rem; }
+  .collection-copy h2 {
+    margin: .3rem 0 .85rem;
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  }
+  .collection-arrow {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    color: #141a38;
+  }
+  .collection:is(:hover, :focus-visible) { box-shadow: var(--shadow-card); text-decoration: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .collection:hover { transform: translateY(-2px); }
+  }
+  @media (max-width: 660px) {
+    .collection-grid { grid-template-columns: minmax(0, 24rem); }
+  }
+</style>

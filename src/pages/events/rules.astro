@@ -15,7 +15,7 @@ import {
 import { challengeArchivePath, getChallengePhase } from '../../lib/challenge-phase';
 
 const phase = getChallengePhase(Date.now());
-const actionHref = phase.archived ? phase.target : '/events/#schedule';
+const actionHref = phase.archived ? phase.target : '/events/2026-ai-challenge/#schedule';
 const actionLabel = phase.archived ? phase.label : '查看赛程';
 
 const tocHeadings = ruleSections.flatMap((section) => [
@@ -41,11 +41,11 @@ const tocHeadings = ruleSections.flatMap((section) => [
     tone="warm"
   >
     <Fragment slot="actions">
-      <a class="btn btn--soft btn--sm" href="/events/">
+      <a class="btn btn--soft btn--sm" href="/events/2026-ai-challenge/">
         <Icon name="arrow-left" size={15} />
-        返回活动主页
+        返回赛事详情
       </a>
-      <a class="btn btn--primary btn--sm" href={actionHref} data-challenge-action="/events/">
+      <a class="btn btn--primary btn--sm" href={actionHref} data-challenge-action="/events/2026-ai-challenge/">
         <span data-challenge-action-label>{actionLabel}</span>
         <Icon name="arrow-right" size={15} />
       </a>
@@ -79,11 +79,11 @@ const tocHeadings = ruleSections.flatMap((section) => [
           />
 
           <nav class="challenge-doc-nav" aria-label="赛事文档导航">
-            <a class="link-arrow" href="/events/">
+            <a class="link-arrow" href="/events/2026-ai-challenge/">
               <Icon name="arrow-left" size={15} />
-              返回活动主页
+              返回赛事详情
             </a>
-            <a class="link-arrow" href={actionHref} data-challenge-action="/events/">
+            <a class="link-arrow" href={actionHref} data-challenge-action="/events/2026-ai-challenge/">
               <span data-challenge-action-label>{actionLabel}</span>
               <Icon name="arrow-right" size={15} />
             </a>
@@ -98,9 +98,9 @@ const tocHeadings = ruleSections.flatMap((section) => [
               快捷入口
             </div>
             <ul class="challenge-aside-links">
-              <li><a href="/events/#schedule">赛程与评审安排 →</a></li>
-              <li><a href="/events/#register">赛事报名状态 →</a></li>
-              <li><a href="/events/#submit">作品提交说明 →</a></li>
+              <li><a href="/events/2026-ai-challenge/#schedule">赛程与评审安排 →</a></li>
+              <li><a href="/events/2026-ai-challenge/#register">赛事报名状态 →</a></li>
+              <li><a href="/events/2026-ai-challenge/#submit">作品提交说明 →</a></li>
               <li><a href={challengeArchivePath}>本届规则归档版本 →</a></li>
             </ul>
           </div>

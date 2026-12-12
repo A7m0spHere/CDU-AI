@@ -37,7 +37,8 @@
 | 作品示例 | [`src/content/works/`](../src/content/works/) | 保留 `status: example`，不虚构真实投稿 |
 | 活动模板与参赛作品 | [`src/data/showcase.ts`](../src/data/showcase.ts)；模板演示在 [`public/templates/`](../public/templates/)，模板包在 [`public/downloads/templates/`](../public/downloads/templates/) | 模板随站托管并可在线体验；参赛作品只收作者外链、介绍与授权状态 |
 | 工具目录 | [`src/data/tools.ts`](../src/data/tools.ts) | 官网和仓库入口分别维护，图标来源同步记录 |
-| 赛事赛程、报名与细则 | [`src/data/challenge.ts`](../src/data/challenge.ts) | 核对组委会通知，同步正文、报名状态、首页横幅和搜索摘要 |
+| 赛事与作品集入口 | [`src/data/competitions.ts`](../src/data/competitions.ts) | 同步比赛时间、封面、详情和归档地址，有作品集时再登记入口 |
+| 赛事赛程、报名与细则 | [`src/data/challenge.ts`](../src/data/challenge.ts) | 核对组委会通知，同步单届详情、报名状态和搜索摘要 |
 | 项目路线 | [`src/data/events.ts`](../src/data/events.ts) | 阶段路线与当前赛事安排分开维护 |
 | 赛事结项与手记 | [奖项名单](../src/data/challenge-awards-2026.ts) · [制作手记](../src/data/challenge-notes-2026.ts) | 分别核实名单和展示授权。仅保留脱敏后的介绍，不带参赛者姓名、队名、编号和私人链接 |
 | 搜索索引 | [`src/pages/search-index.json.ts`](../src/pages/search-index.json.ts) | 构建时从内容与数据生成，不直接编辑构建产物 |

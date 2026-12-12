@@ -138,7 +138,7 @@ test('小计姬主题保留浏览器查找、选取和打印所需的原标点',
 
 test('小计姬主题保留赛事渐变标题，胶片带整轮铺满视口', async t => {
   const page = await setup(t, { reducedMotion: 'no-preference' });
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   await select(page, 'preset-techne');
   const title = page.locator('.challenge-title__name');
   assert.equal(await title.evaluate(el => getComputedStyle(el).backgroundClip), 'text');
@@ -1818,7 +1818,7 @@ test('桌面主题编辑器拖到底部后仍可点击保存', async t => {
 test('从赛事抽屉到报名入口后，键盘焦点继续停在报名区', async t => {
   const page = await setup(t, { reducedMotion: 'reduce' });
   await page.clock.setFixedTime(new Date('2026-11-23T12:00:00+08:00'));
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   const drawer = page.locator('#challenge-info-drawer');
   const trigger = page.locator('.page-hero [data-dialog-open="challenge-info-drawer"]');
   const registration = page.locator('#register');
@@ -1830,7 +1830,7 @@ test('从赛事抽屉到报名入口后，键盘焦点继续停在报名区', as
     await drawer.getByRole('link', { name: '前往报名入口' }).focus();
     await page.keyboard.press('Enter');
     await drawer.waitFor({ state: 'hidden' });
-    await page.waitForURL(origin + '/events/#register');
+    await page.waitForURL(origin + '/events/2026-ai-challenge/#register');
     await page.waitForFunction(() => document.activeElement?.id === 'register');
     await page.keyboard.press('Tab');
     assert.equal(await registration.getByRole('link', { name: '查看腾讯文档报名表' })
@@ -1842,16 +1842,12 @@ test('报名和作品提交截止时，各页入口随赛事阶段更新', async
   const page = await setup(t, { reducedMotion: 'reduce' });
   await page.clock.install({ time: new Date('2026-11-23T19:55:00+08:00') });
   await page.clock.pauseAt(new Date('2026-11-23T19:59:59+08:00'));
-  await page.goto(origin);
-  const banner = page.locator('.home-event-banner');
-  assert.equal(await banner.getAttribute('href'), '/events/#register');
-
+  await page.goto(origin + '/events/2026-ai-challenge/');
+  const action = page.locator('.page-hero [data-challenge-action]');
+  assert.equal(await action.getAttribute('href'), '#register');
   await page.clock.runFor(1_000);
-  assert.equal(await banner.getAttribute('href'), '/events/#submit');
-  assert.match(await banner.innerText(), /查看作品提交说明/);
-  assert.match(await banner.innerText(), /12 月 4 日 18:00/);
-
-  await page.goto(origin + '/events/');
+  assert.equal(await action.getAttribute('href'), '#submit');
+  assert.match(await action.innerText(), /查看作品提交说明/);
   const registration = page.locator('#register');
   const primaryAction = page.locator('.page-hero [data-challenge-action]');
   assert.equal(await registration.locator('[data-registration-status]').innerText(), '已截止');
@@ -1861,52 +1857,57 @@ test('报名和作品提交截止时，各页入口随赛事阶段更新', async
   assert.equal(await page.locator('[data-challenge-submission-note]').isVisible(), true);
 
   await page.goto(origin + '/events/rules/');
-  assert.equal(await primaryAction.getAttribute('href'), '/events/#submit');
+  assert.equal(await primaryAction.getAttribute('href'), '/events/2026-ai-challenge/#submit');
 
   await page.clock.setFixedTime(new Date('2026-12-04T18:00:00+08:00'));
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   assert.equal(await primaryAction.getAttribute('href'), '#schedule');
   assert.equal(await page.locator('[data-challenge-submission-note]').isVisible(), false);
 
   await page.clock.setFixedTime(new Date('2026-11-21T09:59:59+08:00'));
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   assert.equal(await registration.locator('[data-registration-status]').innerText(), '未开始');
   assert.equal(await registration.getByText('查看腾讯文档报名表').isVisible(), false);
   assert.equal(await primaryAction.getAttribute('href'), '#schedule');
 });
 
-test('赛事结束时首页切换到归档入口并支持键盘访问', async t => {
+test('赛事总览按时间更新状态，筛选空态能回到归档', async t => {
   const page = await setup(t, { viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
   await page.clock.install({ time: new Date('2026-12-06T23:59:58+08:00') });
   await page.clock.pauseAt(new Date('2026-12-06T23:59:59+08:00'));
-  await page.goto(origin);
-  const banner = page.locator('.home-event-banner');
-  assert.equal(await banner.getAttribute('href'), '/events/#schedule');
-  await page.clock.runFor(1_000);
-  const archive = '/events/archive/2026-ai-challenge/';
-  assert.equal(await banner.getAttribute('href'), archive);
-  assert.match(await banner.innerText(), /已归档/);
-  assert.equal(await banner.evaluate(el => el.scrollWidth <= el.clientWidth), true);
-  await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
-  await banner.focus();
+  await page.goto(origin + '/events/');
+  const active = page.getByRole('button', { name: '进行中', exact: true });
+  await active.focus();
   await page.keyboard.press('Enter');
-  await page.waitForURL(origin + archive);
+  assert.equal(await page.locator('[data-event-status]').innerText(), '进行中');
+  await page.clock.runFor(1_000);
+  assert.equal(await page.locator('[data-event-empty]').isVisible(), true);
+  await page.locator('[data-event-empty] button').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.getByRole('button', { name: '已归档', exact: true }).getAttribute('aria-pressed'), 'true');
+  assert.equal(new URL(page.url()).searchParams.get('status'), 'archived');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  const link = page.locator('[data-archive-link]');
+  assert.equal(await link.getAttribute('href'), '/events/archive/2026-ai-challenge/');
+  await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(origin + '/events/archive/2026-ai-challenge/');
   assert.equal(await page.getByRole('heading', { name: '赛事要求归档' }).isVisible(), true);
 });
 
-test('赛事结束后脚本加载失败，静态归档入口与历史赛程仍可用', async t => {
-  const page = await browser.newPage();
+test('无 JavaScript 时，静态归档入口与历史赛程仍可用', async t => {
+  // Astro 可以将筛选模块内联，仅拦截外部 .js 无法覆盖无脚本场景。
+  const page = await browser.newPage({ javaScriptEnabled: false });
   t.after(() => page.close());
-  await page.clock.setFixedTime(new Date('2026-12-07T00:00:00+08:00'));
-  await page.route('**/_astro/*.js', route => route.abort());
 
-  await page.goto(origin);
-  const banner = page.locator('.home-event-banner');
   const archive = '/events/archive/2026-ai-challenge/';
-  assert.equal(await banner.getAttribute('href'), archive);
-  assert.match(await banner.innerText(), /查看赛事归档/);
-
   await page.goto(origin + '/events/');
+  assert.equal(await page.locator('[data-archive-link]').getAttribute('href'), archive);
+  assert.equal(await page.locator('[data-archive-link]').isVisible(), true);
+  assert.equal(await page.locator('.event-filters').isVisible(), false);
+
+  await page.goto(origin + '/events/2026-ai-challenge/');
   const registration = page.locator('#register');
   assert.equal(await page.locator('.page-hero [data-challenge-action]').getAttribute('href'), archive);
   assert.match(await registration.innerText(), /11 月 23 日 20:00/);
@@ -1927,7 +1928,7 @@ test('手机左拉赛事速览在松手后打开并可切换到作品要求', as
     hasTouch: true,
     reducedMotion: 'reduce',
   });
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   const trigger = page.getByRole('button', { name: '赛事速览', exact: true });
   const overview = page.locator('#challenge-overview-dialog');
   const drawer = page.locator('#challenge-info-drawer');
@@ -1945,7 +1946,7 @@ test('手机左拉赛事速览在松手后打开并可切换到作品要求', as
   await overview.waitFor({ state: 'visible', timeout: 5000 });
 
   // CDP 模拟触控拖动可能消耗同页下一次轻点，重新加载后独立验证点击打开与抽屉切换。
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   await trigger.tap();
   await overview.waitFor({ state: 'visible', timeout: 5000 });
   await overview.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))));
@@ -2244,7 +2245,7 @@ test('手机端底部拇指栏、首页显性搜索、本页小节抽屉与代�
   assert.ok(copied.length > 0, '点击代码块复制按钮应写入真实代码内容');
 
   // 活动页：手机端也展示 ASCII 星球背景且不发生横向溢出
-  await page.goto(origin + '/events/');
+  await page.goto(origin + '/events/2026-ai-challenge/');
   await ready(page);
   const planetMetrics = await page.evaluate(() => {
     const canvas = document.querySelector('[data-challenge-ascii-planet]');
@@ -2521,7 +2522,11 @@ test('首页引导图节点用与导航同一套光效：指针进到卡片里�
 
   const box = await node.boundingBox();
   await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 4 });
-  await page.waitForTimeout(500);
+  await page.waitForFunction(() => {
+    const glow = document.querySelector('.hero-node--tools [data-glow]');
+    const cursor = document.querySelector('[data-cursor-glow]');
+    return Number(getComputedStyle(glow).opacity) > .9 && Number(getComputedStyle(cursor).opacity) < .05;
+  }, undefined, { timeout: 3000 });
   const on = await state();
   const nodeNow = await node.boundingBox();
   assert.equal(on.active, 'true', '指针进到卡片里后应点亮');
@@ -2535,7 +2540,10 @@ test('首页引导图节点用与导航同一套光效：指针进到卡片里�
 
   // 卡片外的看板娘插画上不该留着光（往卡片左边挪，别落进下面那张「作品广场」）
   await page.mouse.move(nodeNow.x - 160, nodeNow.y + nodeNow.height / 2, { steps: 4 });
-  await page.waitForTimeout(500);
+  await page.waitForFunction(() => {
+    const glow = document.querySelector('.hero-node--tools [data-glow]');
+    return Number(getComputedStyle(glow).opacity) === 0;
+  }, undefined, { timeout: 3000 });
   const away = await state();
   assert.equal(away.opacity, 0, '指针离开卡片后光应熄灭');
   assert.equal(away.heroFlag, 'false', '离开卡片后把光效交还给全站光晕');

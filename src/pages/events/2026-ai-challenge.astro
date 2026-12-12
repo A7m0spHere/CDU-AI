@@ -1,0 +1,473 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/routes/events.css';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  challengeConfig,
+  quickFacts,
+  competitionTracks,
+  workRequirements,
+  timelinePhases,
+  finalDeliverables,
+  awardRows,
+  resolveExternalUrl,
+} from '../../data/challenge';
+import { starterTemplates } from '../../data/showcase';
+import { challengeArchivePath, getChallengePhase } from '../../lib/challenge-phase';
+import { archivedChallenges } from '../../data/challenge-archive';
+
+const registration = challengeConfig.registration;
+const registrationUrl = resolveExternalUrl(registration.url);
+const { dates } = challengeConfig;
+const [seriesTitle, challengeTitle] = challengeConfig.titleLines;
+const phase = getChallengePhase(Date.now());
+const hasResults = archivedChallenges.some((entry) => entry.slug === challengeConfig.archiveSlug && entry.results);
+const actionHref = phase.archived ? phase.target : '#schedule';
+const actionLabel = phase.archived ? phase.label : '查看赛程';
+
+const sections = [
+  { label: '赛程与评审', href: '#schedule' },
+  { label: '报名状态', href: '#register' },
+  { label: '组别与形式', href: '#tracks' },
+  { label: '作品要求', href: '#works' },
+  { label: '作品提交', href: '#submit' },
+  { label: '奖项设置', href: '#awards' },
+];
+---
+
+<BaseLayout
+  title={`${challengeConfig.title} · 活动`}
+  description={`${challengeConfig.title}。${phase.archived ? phase.summary : '含赛程、报名状态、新手组与进阶组规则、作品提交和奖项设置。'}`}
+>
+  <PageHero
+    eyebrow={phase.archived ? '活动 · 已结束' : challengeConfig.eyebrow}
+    title={challengeConfig.title}
+    description={challengeConfig.subtitle}
+    crumbs={[{ label: '赛事总览', href: '/events/' }, { label: '第八届 AI 创作挑战赛' }]}
+    tone="warm"
+  >
+    <canvas slot="copy-art" class="challenge-ascii-planet" data-challenge-ascii-planet aria-hidden="true"></canvas>
+
+    <Fragment slot="title">
+      <span class="challenge-title">
+        <span class="challenge-title__series">{seriesTitle}</span>{' '}
+        <span class="challenge-title__name">{challengeTitle}</span>
+      </span>
+    </Fragment>
+
+    <Fragment slot="title-action">
+      <button
+        type="button"
+        class="btn btn--soft challenge-aside-trigger"
+        data-dialog-open="challenge-overview-dialog"
+        aria-controls="challenge-overview-dialog"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <Icon name="calendar" size={16} />
+        <span class="challenge-aside-trigger__label">赛事速览</span>
+        <Icon name="arrow-up-right" size={14} />
+      </button>
+    </Fragment>
+
+    <Fragment slot="actions">
+      <a class="btn btn--primary" href={actionHref} data-challenge-action="">
+        <span data-challenge-action-label>{actionLabel}</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <button
+        type="button"
+        class="btn btn--soft"
+        data-dialog-open="challenge-info-drawer"
+        aria-controls="challenge-info-drawer"
+        aria-expanded="false"
+      >
+        <Icon name="layers" size={16} />
+        赛道与作品要求
+      </button>
+      <a class="btn btn--soft" href={phase.archived ? '#schedule' : '/events/rules/'}>
+        {phase.archived ? '回顾赛程' : '完整赛事细则'}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </Fragment>
+
+    <Fragment slot="aside">
+      <img
+        class="challenge-hero-art"
+        src="/images/events/mascot-drawing-world.webp"
+        alt="计协看板娘用羽毛笔在空中绘出旋涡星空"
+        width="1536"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+    </Fragment>
+  </PageHero>
+
+  <div class="container challenge-program">
+    <nav class="challenge-jumps" aria-label="赛事页面导航">
+      <p class="challenge-jumps__title" aria-hidden="true">赛事导航</p>
+      <div class="challenge-jumps__items">
+        <span class="challenge-jumps__fill" aria-hidden="true"></span>
+        <ul>
+          {sections.map((section) => (
+            <li>
+              <a href={section.href}>
+                {section.label}
+                <Icon name="arrow-right" size={14} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="challenge-program__content">
+      <section class="challenge-section" id="schedule" tabindex="-1" aria-labelledby="schedule-heading">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <h2 id="schedule-heading">赛程与评审</h2>
+            <p class="section-head__desc">赛期 {dates.overall}。{dates.onlineReview}线上材料初评，{dates.demoDay}举行 Demo Day、答辩和颁奖。</p>
+          </div>
+        </div>
+
+        <ol class="challenge-linear-timeline">
+          {timelinePhases.map((phase) => {
+            const endsAtMs = Date.parse(phase.endsAt);
+            const isPast = !Number.isNaN(endsAtMs) && Date.now() >= endsAtMs;
+            return (
+              <li
+                class:list={['challenge-linear-step', { 'is-past': isPast }]}
+                data-timeline-step
+                data-ends-at={phase.endsAt}
+              >
+                <div class="challenge-linear-step__time">
+                  <span class="challenge-linear-step__day">{phase.time ? `${phase.day} · ${phase.time}` : phase.day}</span>
+                  {phase.dateLabel && <span class="challenge-linear-step__tag">{phase.dateLabel}</span>}
+                </div>
+                <div class="challenge-linear-step__body">
+                  <h3>{phase.stage}</h3>
+                  <p>{phase.summary}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section class="challenge-section" id="register" tabindex="-1" aria-labelledby="register-heading">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <h2 id="register-heading">报名状态</h2>
+            <p class="section-head__desc">{dates.registration}</p>
+          </div>
+        </div>
+
+        <div class="challenge-register-grid">
+          <article class="challenge-register-card card">
+            <div class="challenge-register-card__head">
+              <h3>{registration.platform}报名</h3>
+              <span class:list={['challenge-status-pill', { 'challenge-status-pill--closed': phase.archived }]} data-registration-status hidden={!phase.archived}>{phase.archived && phase.registrationStatus}</span>
+            </div>
+            <div class="challenge-register-card__body" data-challenge-registration-open hidden>
+              <p class="challenge-register-card__lead">{registration.contact}</p>
+              {registrationUrl && (
+                <div class="challenge-register-card__actions">
+                  <a class="btn btn--primary" href={registrationUrl} target="_blank" rel="noopener noreferrer">
+                    查看腾讯文档报名表
+                    <Icon name="external-link" size={16} />
+                  </a>
+                </div>
+              )}
+              <p class="challenge-registration-privacy">{registration.privacyNotice}</p>
+            </div>
+          </article>
+
+          <figure class="challenge-registration-qr card" data-challenge-registration-open hidden>
+            <img src={registration.qrImage} alt="腾讯文档报名表二维码" width="148" height="148" loading="lazy" />
+            <figcaption>扫码查看报名表</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="challenge-section" id="tracks" aria-labelledby="tracks-heading">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <h2 id="tracks-heading">组别与形式</h2>
+            <p class="section-head__desc">报名时按经验与项目起点选组，两组分别评奖。</p>
+          </div>
+        </div>
+        <ul class="challenge-summary-list">
+          {competitionTracks.map((track) => (
+            <li>
+              <h3>{track.title}</h3>
+              <div>
+                <p><strong>{track.teamRule}</strong>。{track.summary}</p>
+                <p>{track.requirement}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a class="link-arrow challenge-detail-link" href="/events/rules/#registration-and-teams">
+          查看组队与调组细则
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </section>
+
+      <section class="challenge-section" id="works" aria-labelledby="works-heading">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <h2 id="works-heading">作品要求</h2>
+            <p class="section-head__desc">让评委能运行作品、复现核心功能，并看清参赛期间完成的工作。</p>
+          </div>
+        </div>
+        <ul class="challenge-summary-list">
+          {workRequirements.map((item) => (
+            <li>
+              <h3>{item.badge}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="link-arrow challenge-detail-link" href="/events/rules/#work-requirements">
+          查看作品与材料细则
+          <Icon name="arrow-right" size={15} />
+        </a>
+
+        <div class="challenge-showcase-entry">
+          <div>
+            <p class="eyebrow">模板在线体验</p>
+            <h3>{starterTemplates.length} 个新手模板，先跑通再改造</h3>
+            <p>前往本届作品集，浏览参赛作品或体验新手模板。</p>
+            <p>推荐零基础的新手小白：如果暂时没有想法，可以在模板上二次开发；有自己的想法，当然也可以不使用模板。</p>
+          </div>
+          <a class="btn btn--primary btn--sm" href="/works/2026-ai-challenge/">
+            查看本届作品
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </section>
+
+      <section class="challenge-section" id="submit" tabindex="-1" aria-labelledby="submit-heading">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <h2 id="submit-heading">作品提交</h2>
+            <p class="section-head__desc">{dates.submission}截止（北京时间）<span data-challenge-submission-note hidden>，提交入口以选手群通知为准</span>。</p>
+          </div>
+        </div>
+        <ul class="challenge-deliverables">
+          {finalDeliverables.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="link-arrow challenge-detail-link" href="/events/archive/">
+          查看活动要求归档
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </section>
+
+      <section class="challenge-section" id="awards" aria-labelledby="awards-heading">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <h2 id="awards-heading">奖项设置</h2>
+            {phase.archived && hasResults ? (
+              <p class="section-head__desc">
+                下方为赛前公布的奖项设置。<a class="text-link" href={`${challengeArchivePath}#results`}>查看获奖作品名单 →</a>
+              </p>
+            ) : (
+              <p class="section-head__desc">拟按组别设奖，名额与奖励以组委会最终公示为准。</p>
+            )}
+          </div>
+        </div>
+        <div class="challenge-award-groups">
+          {competitionTracks.map(({ title }) => (
+            <section class="challenge-award-group" aria-label={`${title}奖项`}>
+              <h3>{title}</h3>
+              <dl>
+                {awardRows.filter((award) => award.group === title).map((award) => (
+                  <div>
+                    <dt>{award.title}</dt>
+                    <dd>{award.quantity} 个</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
+        </div>
+        <a class="link-arrow challenge-detail-link" href="/events/rules/#judging-and-awards">
+          查看评分与评奖细则
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </section>
+    </div>
+  </div>
+
+  <!-- 赛事速览弹窗（<dialog> Modal） -->
+  <dialog
+    id="challenge-overview-dialog"
+    class="challenge-modal"
+    aria-labelledby="challenge-overview-title"
+    {...({ closedby: 'any' } as Record<string, string>)}
+  >
+    <div class="challenge-modal__panel">
+      <header class="challenge-modal__head">
+        <div>
+          <p class="eyebrow">赛事速览</p>
+          <h2 id="challenge-overview-title">{challengeConfig.shortTitle}</h2>
+        </div>
+        <button
+          type="button"
+          class="challenge-drawer__close"
+          data-dialog-close
+          aria-label="关闭赛事速览弹窗"
+          autofocus
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </header>
+
+      <div class="challenge-modal__body">
+        <div class="status-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{challengeConfig.statusBadge}</span>
+        </div>
+
+        <dl class="meta-rows challenge-modal__rows">
+          {quickFacts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="notice">
+          <Icon name="info" size={16} />
+          <p>{challengeConfig.organizerNote}</p>
+        </div>
+      </div>
+
+      <footer class="challenge-modal__foot">
+        <button
+          type="button"
+          class="btn btn--soft"
+          data-dialog-switch="challenge-info-drawer"
+        >
+          <Icon name="layers" size={15} />
+          赛道与作品要求
+        </button>
+        <a class="btn btn--primary" href="/events/rules/">
+          完整赛事细则
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- 赛道设置与作品要求：右侧滑出抽屉弹窗 -->
+  <dialog
+    id="challenge-info-drawer"
+    class="challenge-drawer"
+    aria-labelledby="challenge-drawer-title"
+    {...({ closedby: 'any' } as Record<string, string>)}
+  >
+    <div class="challenge-drawer__panel">
+      <header class="challenge-drawer__head">
+        <div>
+          <p class="eyebrow">赛制速查</p>
+          <h2 id="challenge-drawer-title">双赛道、作品要求与反作弊审核</h2>
+        </div>
+        <button
+          type="button"
+          class="challenge-drawer__close"
+          data-dialog-close
+          aria-label="关闭赛事要求抽屉"
+          autofocus
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </header>
+
+      <div class="challenge-drawer__body">
+        <section class="challenge-drawer__group" aria-labelledby="drawer-tracks-title">
+          <h3 id="drawer-tracks-title">双赛道设置</h3>
+          <div class="challenge-drawer__list">
+            {competitionTracks.map((track) => (
+              <article class="challenge-drawer__item">
+                <div class="challenge-drawer__item-head">
+                  <strong>{track.title}</strong>
+                  <span class="tag">{track.teamRule}</span>
+                </div>
+                <p>{track.summary} {track.requirement}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="challenge-drawer__group" aria-labelledby="drawer-req-title">
+          <h3 id="drawer-req-title">比赛作品要求、审核与反抄袭</h3>
+          <div class="challenge-drawer__list">
+            {workRequirements.map((item) => (
+              <article class="challenge-drawer__item">
+                <div class="challenge-drawer__item-head">
+                  <span class="badge badge--sky">
+                    {item.badge}
+                  </span>
+                  <strong>{item.title}</strong>
+                </div>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="challenge-drawer__group" aria-labelledby="drawer-resources-title">
+          <h3 id="drawer-resources-title">配套学习指南与工具</h3>
+          <p class="challenge-drawer__hint">
+            官网配套提供 AI 使用教程、学习指南与工具资源库，帮助零基础同学快速上手。
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--soft btn--sm" href="/guide/">学习指南</a>
+            <a class="btn btn--ghost btn--sm" href="/tools/">工具资源</a>
+          </div>
+        </section>
+      </div>
+
+      <footer class="challenge-drawer__foot">
+        <a class="btn btn--primary" href="/events/rules/">
+          阅读完整赛事细则
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--soft" href={actionHref} data-challenge-action="">
+          <span data-challenge-action-label>{actionLabel}</span>
+        </a>
+      </footer>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  import '../../scripts/challenge-ascii-planet';
+  import '../../scripts/challenge-drawer';
+  import '../../scripts/challenge-jumps';
+  import '../../scripts/challenge-phase';
+
+  const timelineSteps = Array.from(document.querySelectorAll<HTMLElement>('[data-timeline-step]'));
+  if (timelineSteps.length > 0) {
+    const updateTimelineSteps = () => {
+      const now = Date.now();
+      let nextChange = Infinity;
+      for (const step of timelineSteps) {
+        const endsAt = Date.parse(step.dataset.endsAt ?? '');
+        if (Number.isNaN(endsAt)) continue;
+        const isPast = now >= endsAt;
+        step.classList.toggle('is-past', isPast);
+        if (!isPast && endsAt < nextChange) nextChange = endsAt;
+      }
+      if (Number.isFinite(nextChange) && nextChange > now) {
+        window.setTimeout(updateTimelineSteps, Math.min(nextChange - now, 2_147_483_647));
+      }
+    };
+
+    updateTimelineSteps();
+  }
+</script>

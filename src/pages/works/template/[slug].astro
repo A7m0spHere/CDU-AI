@@ -33,7 +33,7 @@ const startPrompt = buildTemplateStartPrompt(template, Astro.site);
     description={template.summary}
     crumbs={[
       { label: '作品广场', href: '/works/' },
-      { label: '本次活动模板', href: '/works/#event-templates' },
+      { label: '本次活动模板', href: '/works/2026-ai-challenge/#event-templates' },
       { label: template.title },
     ]}
     tone="warm"
@@ -47,9 +47,9 @@ const startPrompt = buildTemplateStartPrompt(template, Astro.site);
         <Icon name="download" size={15} />
         下载模板包
       </a>
-      <a class="btn btn--ghost" href="/works/#event-templates">
+      <a class="btn btn--ghost" href="/works/2026-ai-challenge/#event-templates">
         <Icon name="arrow-left" size={15} />
-        返回活动广场
+        返回本届作品集
       </a>
     </Fragment>
 
@@ -168,7 +168,7 @@ const startPrompt = buildTemplateStartPrompt(template, Astro.site);
           </div>
 
           <nav class="work-detail__nav" aria-label="模板页导航">
-            <a class="link-arrow" href="/works/#event-templates"><Icon name="arrow-left" size={15} />返回活动广场</a>
+            <a class="link-arrow" href="/works/2026-ai-challenge/#event-templates"><Icon name="arrow-left" size={15} />返回本届作品集</a>
             <a class="link-arrow" href="/events/rules/#work-requirements">查看作品要求<Icon name="arrow-right" size={15} /></a>
           </nav>
         </div>
@@ -194,7 +194,7 @@ const startPrompt = buildTemplateStartPrompt(template, Astro.site);
             <div class="aside-card__head"><Icon name="shield-check" size={16} />使用说明</div>
             <p>模板包可在本页下载，内含 README、启动提示词、AI 使用记录和过程记录模板；仅供本届参赛者学习与改造。</p>
             <a class="text-link" href={template.downloadPath} download>下载模板包 →</a>
-            <a class="text-link" href={phase.archived ? phase.target : '/events/'}>
+            <a class="text-link" href={phase.archived ? phase.target : '/events/2026-ai-challenge/'}>
               {phase.archived ? phase.label : '查看活动与报名'} →
             </a>
           </div>

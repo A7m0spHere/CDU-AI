@@ -64,6 +64,7 @@ const expectedRoutes = [
   'about/index.html',
   'community/index.html',
   'events/index.html',
+  'events/2026-ai-challenge/index.html',
   'events/rules/index.html',
   'events/archive/index.html',
   'events/archive/2026-ai-challenge/index.html',
@@ -71,6 +72,7 @@ const expectedRoutes = [
   'glossary/index.html',
   'tools/index.html',
   'works/index.html',
+  'works/2026-ai-challenge/index.html',
   ...templateSlugs.map((slug) => 'works/template/' + slug + '/index.html'),
   ...registeredGuideSlugs.map((slug) => 'guide/' + slug + '/index.html'),
   ...workSlugs.map((slug) => 'works/' + slug + '/index.html'),
@@ -151,10 +153,10 @@ test('所有页面具备基本文档结构与唯一 h1', async () => {
 test('新手模板演示页与详情页随构建发布，卡片先进入详情', async () => {
   assert.ok(templateSlugs.length >= 4, '至少应随站发布 4 个新手模板');
   for (const slug of workSlugs) {
-    assert.ok(!['template', 'project'].includes(slug), '策划示例 slug 不能占用保留路径：' + slug);
+    assert.ok(!['template', 'project', '2026-ai-challenge'].includes(slug), '策划示例 slug 不能占用保留路径：' + slug);
   }
 
-  const showcase = await read('works/index.html');
+  const showcase = await read('works/2026-ai-challenge/index.html');
   for (const slug of templateSlugs) {
     const demo = await read(`templates/${slug}/index.html`);
     assert.match(demo, /<html lang="zh-CN"/, slug + ' 模板缺少中文 lang');
@@ -496,10 +498,19 @@ test('作品详情保留维护入口，指南按需展示参考来源', async ()
   }
 });
 
-test('示例、社区与活动状态都有明确标注', async () => {
+test('广场只列赛事作品集，赛事总览与单届详情分开', async () => {
   const works = await read('works/index.html');
-  assert.match(works, /策划示例/);
-  assert.match(works, /不是真实学生(作品|投稿)/);
+  const collection = await read('works/2026-ai-challenge/index.html');
+  assert.ok(works.includes('href="/works/2026-ai-challenge/"'));
+  assert.doesNotMatch(works, /策划示例|作品示例正在准备中|id="event-templates"|id="making-notes"/);
+  assert.doesNotMatch(collection, /策划示例|id="examples"/);
+  assert.match(collection, /id="making-notes"/);
+  assert.match(collection, /id="event-templates"/);
+  const overview = await read('events/index.html');
+  assert.match(overview, /赛事总览/);
+  assert.ok(overview.includes('href="/events/2026-ai-challenge/"'));
+  assert.ok(overview.includes('href="/works/2026-ai-challenge/"'));
+  assert.doesNotMatch(overview, /id="challenge-overview-dialog"/);
 
   if (workSlugs.length > 0) {
     const workDetail = await read('works/' + workSlugs[0] + '/index.html');
@@ -512,11 +523,9 @@ test('示例、社区与活动状态都有明确标注', async () => {
   assert.doesNotMatch(community, /参与路径|讨论起点|社区公约|版块/, '社区页不应再包含指引或版块内容');
 
   const home = await read('index.html');
-  assert.match(home, /成都大学第八届网络创新大赛——AI创作挑战赛/, '首页应保留第八届 AI 创作挑战赛入口');
-  assert.match(home, /class="home-event-banner"[^>]*href="\/events\/archive\/2026-ai-challenge\/"/, '静态首页赛事横幅应直达归档');
-  assert.match(home, /已归档/, '静态首页应标记赛事已归档');
+  assert.doesNotMatch(home, /home-event-banner|data-challenge-action/, '首页不再显示赛事横幅');
 
-  const events = await read('events/index.html');
+  const events = await read('events/2026-ai-challenge/index.html');
   assert.match(events, /活动 · 已结束/, '活动页应标记赛事已结束');
   const eventHeading = events.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
   assert.match(eventHeading, /class="challenge-title__series">成都大学第八届网络创新大赛<\/span>[\s\S]*class="challenge-title__name">AI创作挑战赛<\/span>/, '活动页应分行展示赛事名称');
@@ -583,7 +592,7 @@ test('赛事要求按届次归档，当前规则与归档版本分开', async ()
   const currentRules = await read('events/rules/index.html');
   assert.match(currentRules, /href="\/events\/archive\/2026-ai-challenge\/"/, '当前规则页应提供归档版本入口');
 
-  const events = await read('events/index.html');
+  const events = await read('events/2026-ai-challenge/index.html');
   assert.match(events, /href="\/events\/archive\/"/, '活动页应提供活动要求归档入口');
 });
 
@@ -708,11 +717,9 @@ test('页面文案中的数量来自数据，不写死', async () => {
     assert.ok(toolsPage.includes('工具目录暂时为空'), '空工具目录缺少占位说明');
     assert.ok(home.includes('工具目录由维护者按需补充'), '首页缺少工具目录占位说明');
   }
-  if (workFiles.length > 0) {
-    assert.ok(worksPage.includes(workFiles.length + ' 个策划示例'), '作品页数量与内容目录不一致');
-  } else {
-    assert.ok(worksPage.includes('data-content-empty'), '空作品页缺少「内容准备中」占位');
-  }
+  const collection = await read('works/2026-ai-challenge/index.html');
+  const featured = (collection.match(/<article id="making-/g) ?? []).length;
+  assert.ok(featured > 0 && worksPage.includes(featured + ' 件作品'), '作品集应标注实际展示数量');
 
   // 社区功能已关闭：首页与社区页只保留「暂不开放」提示，不再展示版块数量或参与指引。
   assert.ok(communityPage.includes('暂不开放'), '社区页应提示暂不开放');
@@ -805,7 +812,6 @@ test('内容集合为空时保留框架、写作模板与占位状态', async ()
 
   const expectations = [
     ['glossary/index.html', glossarySlugs.length === 0],
-    ['works/index.html', workSlugs.length === 0],
   ];
   for (const [route, shouldBeEmpty] of expectations) {
     if (!shouldBeEmpty) continue;
@@ -836,7 +842,6 @@ test('资源列表页使用共享页头与 v2 空状态', async () => {
   // 空状态断言按实际内容集合推导：有内容时不应再要求 v2 空状态（避免新增内容导致旧断言失败）。
   const emptyRoutes = [];
   if (glossarySlugs.length === 0) emptyRoutes.push('glossary/index.html');
-  if (workSlugs.length === 0) emptyRoutes.push('works/index.html');
   for (const route of emptyRoutes) {
     const html = await read(route);
     assert.match(html, /empty-state--v2/, route + ' 空状态未使用 v2 样式');

@@ -83,10 +83,6 @@ export const challengeConfig = {
     demoDay: '12 月 6 日（具体时间以群通知为准）',
     kickoffVenue: '第十教学楼（具体教室以选手群通知为准）',
   },
-  homeBanner: {
-    badge: 'AI 创作挑战赛',
-    title,
-  },
   registration: {
     opensAt: '2026-11-21T10:00:00+08:00',
     closesAt: '2026-11-23T20:00:00+08:00',

@@ -38,7 +38,7 @@ const template = work.templateSlug
     description={work.summary}
     crumbs={[
       { label: '作品广场', href: '/works/' },
-      { label: '参赛作品', href: '/works/#event-works' },
+      { label: '参赛作品', href: '/works/2026-ai-challenge/#event-works' },
       { label: work.title },
     ]}
     tone="warm"
@@ -48,9 +48,9 @@ const template = work.templateSlug
         打开作品站点
         <Icon name="external-link" size={16} />
       </a>
-      <a class="btn btn--soft" href="/works/#event-works">
+      <a class="btn btn--soft" href="/works/2026-ai-challenge/#event-works">
         <Icon name="arrow-left" size={15} />
-        返回活动广场
+        返回本届作品集
       </a>
     </Fragment>
 
@@ -145,7 +145,7 @@ const template = work.templateSlug
           </div>
 
           <nav class="work-detail__nav" aria-label="作品页导航">
-            <a class="link-arrow" href="/works/#event-works"><Icon name="arrow-left" size={15} />返回活动广场</a>
+            <a class="link-arrow" href="/works/2026-ai-challenge/#event-works"><Icon name="arrow-left" size={15} />返回本届作品集</a>
             <a class="link-arrow" href="/events/rules/#work-requirements">查看作品要求<Icon name="arrow-right" size={15} /></a>
           </nav>
         </div>

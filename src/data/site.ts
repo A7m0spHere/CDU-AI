@@ -29,8 +29,8 @@ export const navItems: NavItem[] = [
   { label: '学习指南', href: '/guide/', description: '先判断，再动手的学习路线' },
   { label: '术语表', href: '/glossary/', description: 'AI 术语速查' },
   { label: '工具资源', href: '/tools/', description: '按真实场景整理的工具索引' },
-  { label: '作品广场', href: '/works/', description: '看示例，想自己的第一个作品' },
-  { label: '活动', href: '/events/', description: '成都大学第八届网络创新大赛——AI创作挑战赛' },
+  { label: '作品广场', href: '/works/', description: '按赛事浏览作品与创作手记' },
+  { label: '活动', href: '/events/', description: '进行中的比赛与往届赛事归档' },
 ];
 
 export const footerGroups = [
@@ -74,7 +74,7 @@ export const transparencyItems = [
   },
   {
     title: '不虚构作品与活动',
-    text: '比赛模板、策划示例和学生作品分别标注。第八届 AI 创作挑战赛已结束，参赛作品经审核和作者授权后才展示外链。',
+    text: '比赛模板和参赛作品分别展示。第八届 AI 创作挑战赛已结束，参赛作品经审核和作者授权后才展示外链。',
   },
   {
     title: '工具收录不等于推荐',

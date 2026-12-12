@@ -7,34 +7,12 @@ import HomeScenarios from '../components/HomeScenarios.astro';
 import HomeExploreMenu from '../components/HomeExploreMenu.astro';
 import CduLibraryLineArt from '../components/CduLibraryLineArt.astro';
 import { site } from '../data/site';
-import { challengeConfig } from '../data/challenge';
-import { getChallengePhase } from '../lib/challenge-phase';
 import '../styles/home-v2.css';
-
-const { homeBanner: banner, dates } = challengeConfig;
-const phase = getChallengePhase(Date.now());
 ---
 
 <BaseLayout>
   <div class="home-v2">
     <section class="home-hero" aria-labelledby="hero-title">
-      <div class="container home-event-banner-wrap" data-enter style="--enter-index: 0">
-        <a class="home-event-banner" href={phase.archived ? phase.target : '/events/#schedule'} data-challenge-action="/events/">
-          <span class="home-event-banner__badge">
-            <span class="status-dot" aria-hidden="true" data-challenge-badge-dot hidden={phase.archived}></span>
-            <span data-challenge-badge={banner.badge}>{phase.archived ? '已归档' : banner.badge}</span>
-          </span>
-          <span class="home-event-banner__copy">
-            <strong>{banner.title}</strong>
-            <span data-challenge-summary>{phase.archived ? phase.summary : `作品提交截止：${dates.submission}（北京时间）`}</span>
-          </span>
-          <span class="home-event-banner__cta">
-            <span data-challenge-action-label>{phase.archived ? phase.label : '查看赛事详情'}</span>
-            <Icon name="arrow-right" size={15} />
-          </span>
-        </a>
-      </div>
-
       <div class="container home-hero__grid">
         <div class="home-hero__main" data-hero-pixels>
           <canvas class="home-hero__pixels" aria-hidden="true"></canvas>
@@ -113,7 +91,6 @@ const phase = getChallengePhase(Date.now());
 
 <script>
   import '../scripts/ascii-ai';
-  import '../scripts/challenge-phase';
   import '../scripts/hero-network';
   import '../scripts/pixel-card';
   import '../scripts/target-reticle';
