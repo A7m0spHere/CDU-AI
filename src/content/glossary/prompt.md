@@ -6,7 +6,7 @@ aliases:
   - "Prompt"
   - "提问词"
   - "指令"
-definition: "发送给人工智能模型的全部输入内容，用于传达任务目标、背景信息与约束条件并引导生成结果。"
+definition: "用来引导模型完成任务的指令和材料，可以包含目标、背景、示例和对输出的要求。"
 example: "「帮我润色这段文字」往往只能得到泛泛修改；而「保留原有实验数据，将语气调整为正式摘要并控制在三百字内」则能更精准地引导输出。"
 order: 1
 related:
@@ -14,16 +14,18 @@ related:
   - "context-window"
   - "few-shot"
   - "output-format"
-updated: "2026-11-18"
+updated: "2026-12-12"
 sources:
   - title: "Prompt engineering overview · Anthropic"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+  - title: "Effective context engineering for AI agents · Anthropic"
+    url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
 basis: "desk-research"
 aiUsage: "drafted"
-reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
+reviewNote: "2026-12-12 AI 核验对照 Anthropic 文档，区分用户提示词与完整上下文，待负责人复审。"
 ---
 
-在与[大语言模型](/glossary/llm/)或[多模态](/glossary/multimodal/)模型交互时，提示词是人机之间传递意图的直接载体。模型无法感知用户的隐含处境或真实业务背景，只能依据本次输入的文本、附件及历史对话概率性地推演后续内容，因此提示词的清晰度直接决定输出的相关性与可用度。
+例如，请[对话助手](/glossary/chatbot/)把活动通知整理成表格时，可以写明要提取的字段，并附上通知原文。这些指令和材料构成了你的提示词。应用还可能把系统指令、对话历史或检索结果一同交给模型。写清任务能减少歧义，表格中的日期和地点仍需对照原文。
 
 ## 提示词的核心要素
 
@@ -38,7 +40,7 @@ reviewNote: "按极简维基体例重构正文与结构，待负责人复审。"
 
 ## 常用提示词策略
 
-针对不同复杂度的任务，可以通过结构化技巧提升模型响应稳定性。例如，使用[少样本示例](/glossary/few-shot/)向模型展示期望的格式与风格；在处理多步计算或逻辑判断时，引导模型展开[思维链](/glossary/chain-of-thought/)逐步推导后再给出结论；对于高频重复任务，则可沉淀为可复用的[提示词模板](/glossary/prompt-template/)以统一输出质量。
+用[少样本示例](/glossary/few-shot/)展示你需要的格式和风格。遇到多步计算时，可以要求列出算式和小计，方便逐项复算。模型给出的解释未必忠实反映它的[思维链](/glossary/chain-of-thought/)。重复做同类任务时，可以把固定要求写成[提示词模板](/glossary/prompt-template/)，每次替换材料。
 
 ## 在消息层级中的位置
 

@@ -36,10 +36,9 @@ const aiUsageLabels: Record<AiUsage, string> = {
 const contextNotes: Record<'guide' | 'glossary' | 'work', string> = {
   guide:
     '状态按《内容审校与溯源规范》标注；发现过期或错误内容，可在 GitHub 提 issue 或直接编辑本页。',
-  // 术语页只保留状态、依据、AI 参与与审校信息，不再追加说明段落。
-  glossary: '',
+  glossary: 'AI 核验可能有遗漏，最终审核结论由负责人确认。',
   work:
-    '策划示例用于展示作品可以如何组织，不代表已完成或已验证的成品；真实投稿的审校与授权规则在 M1 明确。',
+    '策划示例用于展示作品可以如何组织。真实作品须经审核和作者授权后展示。',
 };
 
 export interface ContentStatusView {

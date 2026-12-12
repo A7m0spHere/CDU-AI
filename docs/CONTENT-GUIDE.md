@@ -175,7 +175,7 @@ tags: ["AI 素养", "安全"]
 
 ## 4. 作品示例 frontmatter
 
-文件放在 `src/content/works/`。M0 **所有条目必须是策划示例**：
+文件放在 `src/content/works/`。该集合中**所有条目必须是策划示例**：
 
 ```yaml
 ---
@@ -190,7 +190,7 @@ effort: "一个下午"
 level: "零基础"
 order: 1
 updated: "2026-10-18" # 必填，ISO 日期；页面显示“最后更新”
-status: "example" # M0 只能是 example
+status: "example" # 该集合只收策划示例
 ---
 ```
 

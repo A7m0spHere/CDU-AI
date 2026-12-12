@@ -6,6 +6,7 @@
 
 | 我想做什么 | 先看哪里 |
 | --- | --- |
+| 查看 M0 结项依据、AI 核验范围和 M1 首批任务 | [M0 结项与 M1 启动](records/m0-closeout.md) |
 | 在 GitHub 网页改字、反馈错误或分享经验 | [贡献指南](../CONTRIBUTING.md) |
 | 新增指南、术语或作品示例 | [内容维护规范](CONTENT-GUIDE.md) |
 | 调整指南分组、阅读顺序或「可选读」标记 | [指南目录维护](CONTENT-GUIDE.md#目录归属srcdataguide-navts) |
@@ -33,7 +34,7 @@
 | 学习指南 | [`src/content/guide/`](../src/content/guide/) | 复制模板后，在 [`guide-nav.ts`](../src/data/guide-nav.ts) 登记 slug 和分组 |
 | 指南配图 | [`src/assets/guide/`](../src/assets/guide/) | 正文用相对路径引用，alt 必填；示意图优先 SVG，位图用 WebP |
 | 术语 | [`src/content/glossary/`](../src/content/glossary/) | 分类取自 [`glossary.ts`](../src/data/glossary.ts)，审核结论按实际情况标注 |
-| 作品示例 | [`src/content/works/`](../src/content/works/) | M0 保留 `status: example`，不虚构真实投稿 |
+| 作品示例 | [`src/content/works/`](../src/content/works/) | 保留 `status: example`，不虚构真实投稿 |
 | 活动模板与参赛作品 | [`src/data/showcase.ts`](../src/data/showcase.ts)；模板演示在 [`public/templates/`](../public/templates/)，模板包在 [`public/downloads/templates/`](../public/downloads/templates/) | 模板随站托管并可在线体验；参赛作品只收作者外链、介绍与授权状态 |
 | 工具目录 | [`src/data/tools.ts`](../src/data/tools.ts) | 官网和仓库入口分别维护，图标来源同步记录 |
 | 赛事赛程、报名与细则 | [`src/data/challenge.ts`](../src/data/challenge.ts) | 核对组委会通知，同步正文、报名状态、首页横幅和搜索摘要 |
@@ -46,7 +47,7 @@
 
 本地安装依赖后运行 `npm run verify`，统一执行类型检查、内容与文档校验、构建、测试和站内链接检查。`npm run build` 只生成构建产物，单独运行页面测试前需要先构建。只检查说明文档可运行 `npm run check:docs`，覆盖范围见 [维护者操作说明](MAINTAINING.md#文档检查范围)。
 
-文档或截图更新还需检查本地路径、标题锚点、图像引用及当前内容状态。页面视觉、可访问性与内容审核结论分别记录，构建成功不等于 M0 阶段验收完成。
+文档或截图更新还需检查本地路径、标题锚点、图像引用及当前内容状态。页面视觉、可访问性与内容审核结论分别记录。AI 核验与工程检查不代替负责人签审。
 
 ## 文档职责
 
@@ -56,7 +57,7 @@
 | --- | --- | --- |
 | 现行规范 | [贡献指南](../CONTRIBUTING.md) | 参与、PR、审稿、合并和署名流程 |
 | 现行规范 | [内容维护规范](CONTENT-GUIDE.md)、[审校规范](CONTENT-REVIEW.md) | 内容字段与写法、收录、来源和审核规则 |
-| 当前实现与边界 | [架构说明](ARCHITECTURE.md) | 技术选择、页面/内容关系、整体边界；M1/M2 单独标为后续规划 |
+| 当前实现与边界 | [架构说明](ARCHITECTURE.md) | 技术选择、页面/内容关系、整体边界、M1 当前任务与 M2 规划 |
 | 现行设计要求 | [设计系统](DESIGN-SYSTEM.md) | 视觉令牌、用户可见的交互和可访问性要求 |
 | 当前模块实现 | [主题](modules/theme.md)、[工具目录](modules/tool-catalog.md)、[搜索](modules/search.md) | 文件职责、数据流、关键行为、常见修改与测试对应关系 |
 | 现行操作说明 | [维护说明](MAINTAINING.md) | 命令、环境、检查边界与排障；其中仓库设置快照仅表示当日状态 |

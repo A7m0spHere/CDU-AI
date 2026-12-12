@@ -10,8 +10,8 @@ const { phases } = Astro.props;
 
 <ol class="roadmap">
   {phases.map((phase) => (
-    <li class:list={['roadmap__item', { 'roadmap__item--current': phase.status === '当前阶段' }]}>
-      <div class="roadmap__marker" aria-hidden="true">
+    <li class:list={['roadmap__item', { 'roadmap__item--current': phase.status === '当前阶段' }]} aria-current={phase.status === '当前阶段' ? 'step' : undefined}>
+      <div class="roadmap__marker">
         <span>{phase.phase}</span>
       </div>
       <div class="roadmap__body">

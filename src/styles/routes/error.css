@@ -31,7 +31,7 @@
 }
 
 .error-page__code {
-  color: var(--line-strong);
+  color: var(--faint);
   font-family: var(--font-mono);
   font-size: clamp(4rem, 12vw, 7.5rem);
   font-weight: 650;

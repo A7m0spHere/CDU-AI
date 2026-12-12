@@ -15,7 +15,7 @@ const guide = defineCollection({
 });
 
 /**
- * 作品广场：M0 只收录明确标注的「策划示例」，不冒充真实学生投稿。
+ * 作品内容集合只收明确标注的「策划示例」。赛事模板与授权作品由 showcase.ts 维护。
  * 未来接入真实投稿时，把 status 改为 community，并补充作者与授权字段即可。
  */
 const works = defineCollection({

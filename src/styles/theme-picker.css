@@ -244,10 +244,6 @@
   .theme-swatch__badge--del {
     right: 0;
   }
-
-  .theme-panel__switches {
-    display: none;
-  }
 }
 
 @media (max-height: 740px) {
@@ -370,11 +366,13 @@
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .theme-panel__switches {
     display: none;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
   .theme-panel__toggle,
   .theme-panel__switch,
   .theme-panel__switch::after {

@@ -139,7 +139,14 @@ const catalogConfig = JSON.stringify({
                   const group = defaultGroups.get(key)!;
                   const collapsedIds = new Set(group.collapsedIds);
                   return (
-                    <section class="tool-group" data-filter-group data-tool-group={key} data-tool-category={category.id} hidden={group.toolIds.length === 0} aria-labelledby={`tool-group-${key}`}>
+                    <section
+                      class="tool-group"
+                      data-filter-group
+                      data-tool-group={key}
+                      data-tool-category={category.id}
+                      hidden={group.toolIds.length === 0}
+                      aria-labelledby={toolSections[category.id].length > 1 ? `catalog-category-${category.id} tool-group-${key}` : undefined}
+                    >
                       <div class:list={['tool-group__heading', { 'sr-only': toolSections[category.id].length === 1 }]}>
                         <h3 id={`tool-group-${key}`}>{section.name}</h3>
                         {section.description && <p>{section.description}</p>}
