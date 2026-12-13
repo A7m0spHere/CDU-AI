@@ -360,7 +360,7 @@
   letter-spacing: -.04em;
 }
 .scenario-card__copy p {
-  max-width: 27ch;
+  text-wrap: balance;
   margin-top: .65rem;
   color: var(--muted);
   font-size: .8rem;

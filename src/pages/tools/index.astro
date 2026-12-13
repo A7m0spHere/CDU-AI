@@ -29,46 +29,32 @@ const catalogConfig = JSON.stringify({
   description={
     hasTools
       ? `按使用场景整理的 AI 工具索引，共 ${tools.length} 个工具、${toolCategories.length} 个分类。标注类型、门槛、费用与限制。`
-      : '工具目录由维护者按需补充：标注使用场景、上手门槛、费用模式与限制，收录不等于推荐。'
+      : '工具目录由维护者按需补充，标注使用场景、上手门槛、费用模式与限制。'
   }
 >
-  <PageHeader
-    index="03"
-    eyebrow="工具资源"
-    title="AI 工具资源"
-    lede="按使用场景分类，写清技术类型、上手门槛、费用与限制。收录不等于推荐，也不按热度排名。"
-    meta={
-      hasTools
-        ? [
-            { label: tools.length + ' 个工具', tone: 'brand' },
-            { label: toolCategories.length + ' 个场景' },
-            { label: '收录 ≠ 推荐' },
-          ]
-        : [{ label: '待补充', tone: 'brand' }, { label: '收录 ≠ 推荐' }]
-    }
-    crumbs={[{ label: '工具资源' }]}
-  >
-    <Fragment slot="aside">
-      <div class="aside-card">
-        <div class="aside-card__head"><Icon name="layers" size={17} />当前收录</div>
-        <dl class="aside-stat-row">
-          <div><dt>工具</dt><dd>{String(tools.length).padStart(2, '0')}</dd></div>
-          <div><dt>场景分类</dt><dd>{String(toolCategories.length).padStart(2, '0')}</dd></div>
-        </dl>
-        <p>{hasTools ? '持续补充中，收录不等于推荐。' : '由维护者按需补充，收录不等于推荐。'}</p>
-        <a class="aside-card__link" href={suggestionUrl} target="_blank" rel="noopener noreferrer">
-          建议收录工具
-          <Icon name="arrow-up-right" size={14} />
-        </a>
-      </div>
-    </Fragment>
-  </PageHeader>
+  <div class="tools-page-header">
+    <PageHeader
+      index="03"
+      eyebrow="工具资源"
+      title="AI 工具资源"
+      meta={[
+        { label: hasTools ? `${tools.length} 个工具 · ${toolCategories.length} 个场景` : '待补充', tone: 'brand' },
+        ...(hasTools ? [{ label: '收录 ≠ 推荐', tone: 'warn' as const }] : []),
+      ]}
+      crumbs={[{ label: '工具资源' }]}
+    >
+      <a slot="aside" class="btn btn--soft" href={suggestionUrl} target="_blank" rel="noopener noreferrer">
+        建议收录工具
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </PageHeader>
+  </div>
 
   <section class="section section--flush-top">
     <div class="container">
       <div class="notice notice--warm" data-reveal>
         <Icon name="info" size={17} />
-        <p><strong>收录不等于推荐，也不是广告。</strong>工具能力、价格和可用地区会变化，请以官网为准。不要输入个人敏感信息；生成内容发布前先确认版权与授权。</p>
+        <p><strong>收录不等于推荐，也不是广告。</strong>不按热度排名，功能、价格与可用地区以官网为准。不要输入个人敏感信息；生成内容发布前先确认版权与授权。</p>
       </div>
 
       <h2 class="sr-only">工具目录</h2>
@@ -249,7 +235,7 @@ const catalogConfig = JSON.stringify({
         <div class="empty-state">
           <Icon name="layers" size={28} />
           <h2>工具目录暂时为空</h2>
-          <p>工具由维护者按需补充：会写清使用场景、上手门槛、费用与限制，并标注「收录不等于推荐」。</p>
+          <p>工具由维护者按需补充，列出使用场景、上手门槛、费用与限制。</p>
         </div>
       )}
 
@@ -261,3 +247,9 @@ const catalogConfig = JSON.stringify({
   import { initToolCatalog } from '../../scripts/tool-catalog';
   initToolCatalog();
 </script>
+
+<style>
+  @media screen and (min-width: 761px) {
+    .tools-page-header :global(.page-header__chip--warn) { display: none; }
+  }
+</style>
