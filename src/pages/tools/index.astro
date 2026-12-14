@@ -29,7 +29,7 @@ const catalogConfig = JSON.stringify({
   description={
     hasTools
       ? `按使用场景整理的 AI 工具索引，共 ${tools.length} 个工具、${toolCategories.length} 个分类。标注类型、门槛、费用与限制。`
-      : '工具目录由维护者按需补充：标注使用场景、上手门槛、费用模式与限制，收录不等于推荐。'
+      : '工具目录由维护者按需补充，标注使用场景、上手门槛、费用模式与限制。'
   }
 >
   <PageHeader
@@ -254,7 +254,7 @@ const catalogConfig = JSON.stringify({
         <div class="empty-state">
           <Icon name="layers" size={28} />
           <h2>工具目录暂时为空</h2>
-          <p>工具由维护者按需补充：会写清使用场景、上手门槛、费用与限制，并标注「收录不等于推荐」。</p>
+          <p>工具由维护者按需补充，列出使用场景、上手门槛、费用与限制。</p>
         </div>
       )}
 
