@@ -82,10 +82,6 @@
   letter-spacing: 0.04em;
 }
 
-.home-hero__kicker-sep {
-  color: var(--line-strong);
-}
-
 .home-hero__kicker .status-dot {
   margin-right: 0.1rem;
 }
@@ -175,6 +171,18 @@
   opacity: 0;
 }
 
+.home-hero__promise {
+  margin-top: 1.15rem;
+  font-size: clamp(.95rem, 1.5vw, 1.24rem);
+  font-weight: 550;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.home-hero__resume {
+  margin-top: .75rem;
+  font-size: .82rem;
+  color: var(--ink-soft);
+}
 .home-hero__byline {
   margin-top: 0.8rem;
   color: var(--faint);
@@ -662,13 +670,13 @@
   text-decoration: underline;
 }
 
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 761px) and (max-width: 1220px) {
   .home-scenarios__grid {
     gap: 1.6rem;
     padding-inline: .5rem;
   }
   .scenario-stack {
-    height: 455px;
+    height: 495px;
   }
 }
 
@@ -883,16 +891,12 @@
 /* ---------------------------------------------------------
    响应式
    --------------------------------------------------------- */
-@media (max-width: 1120px) {
-  .home-hero__grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .home-hero__main {
-    max-width: none;
-  }
-
+@media (min-width: 761px) and (max-width: 1120px) {
+  .home-hero__wordmark { font-size: 7.7vw; }
+  .home-hero__grid { gap: 2rem; }
+  .home-hero__main { padding: 1.25rem; }
+  .home-hero .hero-network { width: calc(100% - 1.25rem); }
+  .home-hero .hero-node { padding: .35rem .5rem; gap: .3rem; }
 }
 
 @media (max-width: 760px) {
@@ -902,6 +906,7 @@
   }
 
   .home-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
 
@@ -1336,9 +1341,10 @@
 }
 
 @media (max-width: 380px) {
-  .hero-network__nodes {
-    grid-template-columns: 1fr;
-  }
+  .home-hero .hero-node { gap: .35rem; padding-inline: .45rem; }
+  .home-hero .hero-node__arrow { display: none; }
+  .home-hero .hero-node__text strong { font-size: .8rem; }
+  .home-hero .hero-node__text small { font-size: .64rem; }
 }
 
 /* ---------------------------------------------------------
@@ -1470,3 +1476,33 @@
 }
 
 
+
+.scenario-card__row, .scenario-card__links, .scenario-card__links a {
+  display: flex;
+  align-items: center;
+}
+.scenario-card__row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .4rem;
+}
+.scenario-card__links { gap: .65rem; }
+.scenario-card__links a {
+  min-height: 34px;
+  gap: .12rem;
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.scenario-card__links a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .home-hero .home-hero__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .home-mobile-search { grid-column: 1 / -1; }
+  .home-hero__actions .btn { padding-inline: .5rem; }
+  .home-hero__byline { font-size: .66rem; letter-spacing: normal; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .home-hero .hero-node__text small, .home-hero .hero-node__arrow { display: none; }
+  .home-hero .hero-node { min-height: 40px; font-size: .78rem; }
+}

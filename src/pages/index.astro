@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import { getGuideChapters } from '../data/guide-nav';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import AsciiAI from '../components/AsciiAI.astro';
@@ -8,6 +10,10 @@ import HomeExploreMenu from '../components/HomeExploreMenu.astro';
 import CduLibraryLineArt from '../components/CduLibraryLineArt.astro';
 import { site } from '../data/site';
 import '../styles/home-v2.css';
+
+const chapters = getGuideChapters(await getCollection('guide'))
+  .filter(chapter => chapter.published && chapter.id)
+  .map(({ href, title }) => ({ href, title }));
 ---
 
 <BaseLayout>
@@ -20,8 +26,6 @@ import '../styles/home-v2.css';
           <p class="home-hero__kicker" data-enter style="--enter-index: 0">
             <span class="status-dot" aria-hidden="true"></span>
             <span>成都大学 · AI 学习社区</span>
-            <span class="home-hero__kicker-sep" aria-hidden="true">/</span>
-            <span class="mono">{site.stage}</span>
           </p>
 
           <h1 id="hero-title" class="home-hero__title" data-enter style="--enter-index: 1">
@@ -32,19 +36,22 @@ import '../styles/home-v2.css';
             </span>
           </h1>
 
-          <p class="home-hero__byline" data-enter style="--enter-index: 2">由成都大学计算机协会制作</p>
+          <p class="home-hero__promise" data-enter style="--enter-index: 2">从第一次使用 AI，到做出自己的作品。</p>
 
           <div class="home-hero__actions btn-row" data-enter style="--enter-index: 3">
             <button class="home-mobile-search" type="button" data-dock-search>
               <Icon name="search" size={16} />
               <span>搜 AI 工具、术语或指南…</span>
             </button>
-            <a class="btn btn--primary hover-glow-host" href="/guide/" data-glow-host>
+            <a class="btn btn--primary hover-glow-host" href="/guide/" data-glow-host data-resume-guide={JSON.stringify(chapters)}>
               <span class="hover-glow hover-glow--inset" data-glow aria-hidden="true"></span>
-              开始学习
+              <span data-guide-action>开始学习</span>
               <Icon name="arrow-right" size={18} />
             </a>
+            <a class="btn btn--soft" href="/tools/">探索工具</a>
           </div>
+          <p class="home-hero__resume" data-last-chapter hidden></p>
+          <p class="home-hero__byline">成都大学计算机协会制作 · {site.stage}</p>
         </div>
 
         <HeroNetwork />
@@ -90,6 +97,7 @@ import '../styles/home-v2.css';
 </BaseLayout>
 
 <script>
+  import '../scripts/last-guide';
   import '../scripts/ascii-ai';
   import '../scripts/hero-network';
   import '../scripts/pixel-card';

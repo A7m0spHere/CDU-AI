@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import ScenarioArt from './ScenarioArt.astro';
-import { homeScenarioStacks } from '../data/home-scenarios';
+import { homeScenarioStacks, scenarioLinks } from '../data/home-scenarios';
 ---
 
 <section class="home-scenarios" aria-labelledby="scenarios-title">
@@ -26,7 +26,17 @@ import { homeScenarioStacks } from '../data/home-scenarios';
               >
                 <div class="scenario-card__meta"><span>{stack.label}</span><span class="mono">0{stackIndex + 1} /</span></div>
                 <ScenarioArt kind={card.art} />
-                <div class="scenario-card__copy"><h3>{card.title}</h3><p>{card.description}</p></div>
+                <div class="scenario-card__copy">
+                  <div class="scenario-card__row">
+                    <h3>{card.title}</h3>
+                    <div class="scenario-card__links">
+                      {scenarioLinks(card).map(link => (
+                        <a href={link.href} aria-label={card.title + ' · ' + link.label}>{link.label}<Icon name="arrow-right" size={13} /></a>
+                      ))}
+                    </div>
+                  </div>
+                  <p>{card.description}</p>
+                </div>
               </article>
             ))}
           </div>

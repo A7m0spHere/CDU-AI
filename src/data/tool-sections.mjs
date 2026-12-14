@@ -1,4 +1,4 @@
-const personalAgentIds = ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'openclaw', 'hermes-agent'];
+const personalAgentIds = ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'qianwen-go', 'xiaodou', 'openclaw', 'hermes-agent'];
 
 /** 每个栏目的页内规则。关联条目在所进入的栏目中重新归组，不借用主分类的版式。
  * @type {Record<string, {id: string, name: string, description?: string, field?: 'catalogGroup' | 'aigcSection', value?: string, toolIds?: string[], excludeIds?: string[], collapse?: {label: string, featuredIds: string[]}}[]>}

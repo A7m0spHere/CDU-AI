@@ -1,5 +1,6 @@
 ---
 import type { Tool } from '../data/types';
+import { scenarioQueries } from '../data/home-scenarios';
 import Icon from './Icon.astro';
 import { toolBasisLabels, toolCapabilities, toolCategories } from '../data/tools';
 import { getToolSectionLabels } from '../lib/tool-catalog.mjs';
@@ -64,6 +65,7 @@ const githubUrl = tool.githubUrl;
   data-category={[tool.category, ...(tool.alsoIn ?? [])].join(' ')}
   data-capabilities={tool.capabilities.join(' ')}
   data-search={searchText}
+  data-queries={scenarioQueries('tool', tool.id).join('|')}
   data-best-for={tool.bestFor}
   data-collapsed={collapsed ? 'true' : undefined}
 >
@@ -96,6 +98,9 @@ const githubUrl = tool.githubUrl;
       </Heading>
       <p>{tool.kind} · {tool.tech}</p>
     </div>
+    <button class="tool-save" type="button" data-save aria-label={'收藏 ' + tool.name} aria-pressed="false" hidden>
+      <Icon name="heart" size={17} />
+    </button>
   </div>
 
   <p class="tool-card__summary">{tool.summary}</p>

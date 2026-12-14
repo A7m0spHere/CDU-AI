@@ -18,6 +18,7 @@
 | [`ToolCard.astro`](../../src/components/ToolCard.astro) | 链接、图标、分类/能力标记、`data-best-for`、`data-search` 文本及手机瓷贴触发器 |
 | [`filter.ts`](../../src/scripts/filter.ts) | 工具页与术语页共用的筛选、计数、空状态及 URL 恢复 |
 | [`tool-catalog.ts`](../../src/scripts/tool-catalog.ts) | 卡片重排、手机端 App 网格与底部抽屉、打印与结果定位 |
+| [`tool-library.ts`](../../src/scripts/tool-library.ts) | 收藏、最近使用的本机存储与个人视图 |
 | [`tools.css`](../../src/styles/routes/tools.css) | 工具页布局、手机端横向分类条、App 网格及底部抽屉样式 |
 | [`check-content.mjs`](../../scripts/check-content.mjs) | 解析工具源码，检查内容中的工具引用，并提供 `validateTools` |
 
@@ -39,6 +40,10 @@
 1. `beforeApply`：按栏目选择视图，把卡片移入普通或折叠目标分区。
 2. `filter.ts`：用分类和关键词计算完整匹配集，更新卡片、分区、折叠计数及 `aria-pressed`。
 3. `afterApply`：同步单栏目状态标记，桌面端按变化原因决定是否定位结果区域。
+
+个人视图通过 `category=favorites` 和 `category=recent` 选择，独立于专业分类，仍在当前视图内搜索。收藏及最近打开官网或代码仓库的 20 个不同工具以 ID 保存在当前浏览器的 `cdu-ai:tool-library:v1` 中，存储不可写时仅当前页面有效。全站搜索使用 `q` 与 `tool` 参数定位具体工具，手动筛选后清除定位。首页场景关联词也可在工具页直接输入。
+
+手机可展开全部分类、切换带简介的列表，向上滚动可找回筛选栏，长列表提供回顶部入口。两种视图复用卡片和详情抽屉。
 
 `FilterState.reason` 区分 `init`、`filter`、`history` 和 `refresh`。工具页与术语页共享筛选器，但术语页输入关键词时可跨分类检索；不要通过修改默认选项把两页的搜索范围意外统一。
 

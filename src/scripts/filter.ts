@@ -1,3 +1,5 @@
+import { normalizeQuery } from '../lib/search';
+
 export interface FilterState {
   category: string;
   query: string;
@@ -18,6 +20,7 @@ interface FilterOptions {
   searchWithinCategory?: boolean;
   categoryAliases?: Record<string, string>;
   beforeApply?: (state: FilterState) => void;
+  customMatch?: (card: HTMLElement, category: string) => boolean | undefined;
   selectCards?: (matches: HTMLElement[], state: FilterState) => HTMLElement[];
   afterApply?: (state: FilterState) => void;
 }
@@ -52,6 +55,7 @@ export function initFilter(options: FilterOptions = {}): { refresh: () => void }
     searchWithinCategory = false,
     categoryAliases = {},
     beforeApply,
+    customMatch,
     selectCards,
     afterApply,
   } = options;
@@ -120,11 +124,15 @@ export function initFilter(options: FilterOptions = {}): { refresh: () => void }
       if (search) search.placeholder = activeValue === 'all' ? '搜索全部工具…' : `在${label}中搜索…`;
       if (searchScope) searchScope.textContent = `搜索范围：${label}`;
     }
+    const term = searchWithinCategory ? normalizeQuery(query) : query;
     const matches = cards.filter((card) => {
-      const haystack = normalize(card.dataset.search ?? card.textContent ?? '');
-      const categoryMatch = (!searchWithinCategory && searching) || chipMatches(activeChip, card);
-      const queryMatch = !searching || haystack.includes(query);
-      return categoryMatch && capsMatch(card) && queryMatch;
+      const categoryMatch = customMatch?.(card, activeValue) ?? ((!searchWithinCategory && searching) || chipMatches(activeChip, card));
+      if (!categoryMatch || !capsMatch(card)) return false;
+      if (!searching) return true;
+      const text = card.dataset.search ?? card.textContent ?? '';
+      if (!searchWithinCategory) return normalize(text).includes(term);
+      return normalizeQuery(text).includes(term) ||
+        !!card.dataset.queries?.split('|').some(alias => normalizeQuery(alias) === term);
     });
     // 总数始终来自完整匹配集，selectCards 可按需筛选本次展示的卡片。
     const selected = new Set(selectCards?.(matches, state) ?? matches);
@@ -136,7 +144,6 @@ export function initFilter(options: FilterOptions = {}): { refresh: () => void }
       if (show) {
         // 仅给可见卡片加一次轻量进入动画，用索引做极短 stagger
         card.style.setProperty('--filter-i', String(Math.min(visible, 10)));
-        void card.offsetWidth;
         card.classList.add('filter-appear');
         window.setTimeout(() => card.classList.remove('filter-appear'), 320);
         visible += 1;
@@ -213,6 +220,7 @@ export function initFilter(options: FilterOptions = {}): { refresh: () => void }
     else params.set('caps', [...activeCaps].sort().join(','));
     if (!query) params.delete('q');
     else params.set('q', query);
+    if (root.hasAttribute('data-tool-catalog')) params.delete('tool');
     const next = params.toString();
     const nextUrl = `${window.location.pathname}${next ? `?${next}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', nextUrl);

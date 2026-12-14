@@ -55,3 +55,55 @@ export const homeScenarioStacks: ScenarioStack[] = [
     ],
   },
 ];
+
+// 同一组词用于首页下一步、工具筛选和全站搜索。只将完整的任务词作为匹配条件。
+interface ScenarioDestination {
+  aliases: string[];
+  tools: string[];
+  guide?: { slug: string; label: string };
+}
+
+const destinations: Record<ScenarioArt, ScenarioDestination> = {
+  research: {
+    aliases: ['资料检索', '找资料', '搜资料'], tools: ['metaso', 'perplexity'],
+    guide: { slug: 'research-and-sources', label: '学资料检索' },
+  },
+  reading: { aliases: ['阅读论文', '论文阅读', '看论文'], tools: ['notebooklm', 'immersive-translate', 'zotero', 'mineru'] },
+  science: { aliases: ['查文献', '找论文', '论文检索'], tools: ['elicit', 'consensus', 'zotero'] },
+  learning: { aliases: ['课程学习', '复习功课'], tools: ['notebooklm', 'doubao', 'kimi'] },
+  language: { aliases: ['学外语', '学英语', '练英语'], tools: ['immersive-translate', 'chatgpt', 'doubao'] },
+  slides: { aliases: ['PPT', '制作PPT', '幻灯片', '做幻灯片', '制作幻灯片', '演示文稿'], tools: ['gamma', 'canva', 'wps-ai'] },
+  design: { aliases: ['做海报', '海报设计'], tools: ['canva', 'jimeng'] },
+  image: { aliases: ['画图', 'AI绘画', '生成图片', '图片生成'], tools: ['midjourney', 'jimeng', 'comfyui'] },
+  video: { aliases: ['剪视频', '视频生成', '生成视频'], tools: ['kling', 'runway', 'wan', 'hailuo'] },
+  copy: { aliases: ['写推文', '文案写作', '改文案'], tools: ['wps-ai', 'doubao', 'kimi'] },
+  code: {
+    aliases: ['写程序', '编程', '做网页'], tools: ['codex', 'cursor', 'zcode', 'workbuddy', 'github-copilot'],
+    guide: { slug: 'first-agent', label: '跟做网页' },
+  },
+  data: { aliases: ['整理数据', '数据分析', '整理表格', '做表格'], tools: ['wps-ai', 'google-colab'] },
+  browser: { aliases: ['浏览器自动化', '网页自动化'], tools: ['browser-use'] },
+  software: {
+    aliases: ['操作软件', '专业软件'], tools: [],
+    guide: { slug: 'task-description', label: '学写任务说明' },
+  },
+  automation: { aliases: ['工作流自动化', '自动化流程'], tools: ['n8n', 'coze', 'dify'] },
+};
+
+const scenarios = homeScenarioStacks.flatMap(stack => stack.cards.map(card => ({
+  ...card, ...destinations[card.art],
+})));
+
+export function scenarioQueries(kind: 'tool' | 'guide', id: string) {
+  return scenarios
+    .filter(item => kind === 'tool' ? item.tools.includes(id) : item.guide?.slug === id)
+    .flatMap(item => [item.title, ...item.aliases]);
+}
+
+export function scenarioLinks(card: Scenario) {
+  const { guide, tools } = destinations[card.art];
+  return [
+    ...(guide ? [{ href: '/guide/' + guide.slug + '/', label: guide.label }] : []),
+    ...(tools.length ? [{ href: '/tools/?q=' + encodeURIComponent(card.title), label: '查看工具' }] : []),
+  ];
+}

@@ -1048,3 +1048,106 @@ html:has(.tool-sheet[open]) {
     display: none !important;
   }
 }
+
+/* 目录操作与个人工具 */
+:root:has([data-tool-catalog]) .page-header__inner { align-items: center; }
+:root:has([data-tool-catalog]) .page-header__copy { gap: .55rem; }
+@media (min-width: 761px) {
+  :root:has([data-tool-catalog]) .page-header { padding-block: 1.6rem .4rem; }
+  :root:has([data-tool-catalog]) .page-header__inner { grid-template-columns: 1fr auto; }
+  :root:has([data-tool-catalog]) .page-header h1 { font-size: 2rem; }
+}
+[data-tool-catalog] [hidden] { display: none !important; }
+.catalog-search-row { display: flex; align-items: center; gap: .35rem; }
+.catalog-search-row .search-field { flex: 1; min-width: 0; }
+.tool-library { display: flex; gap: .4rem; margin-top: .55rem; }
+.tool-library button, .catalog-view, .tool-save, .catalog-top {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem;
+  min-height: 36px;
+  padding: .25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: .76rem;
+  cursor: pointer;
+}
+.tool-library button { flex: 1; }
+[data-tool-catalog] .tool-card__identity a { overflow-wrap: anywhere; }
+[data-tool-catalog] .tool-card__identity svg { flex: none; }
+.tool-library button span { font: .7rem var(--font-mono); }
+.tool-save { flex: none; width: 36px; margin-left: auto; border-color: transparent; color: var(--muted); }
+.tool-save[aria-pressed="true"] svg { fill: currentColor; }
+:is(.tool-library button, .tool-save, .catalog-view, .catalog-top):is(:hover, [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+[data-tool-catalog] .tool-card[data-located] { outline: 2px solid var(--brand); outline-offset: 2px; }
+.tool-personal h2 { font-size: 1.25rem; }
+.tool-personal p { margin: .25rem 0 1rem; font-size: .82rem; color: var(--muted); }
+.catalog-view, .catalog-top { display: none; }
+@media (min-width: 1021px) {
+  [data-tool-catalog] .catalog-sidebar {
+    max-height: calc(100dvh - var(--header-h) - 2.75rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+@media screen and (max-width: 760px) {
+  [data-tool-catalog] { display: block; }
+  [data-tool-catalog] .catalog-sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + .25rem);
+    z-index: 8;
+    margin-bottom: .65rem;
+    padding: .55rem;
+  }
+  [data-tool-catalog] .catalog-sidebar:not(.is-recalled, .is-expanded, :has(:focus-visible)) { position: static; }
+  [data-tool-catalog] .catalog-sidebar.is-expanded {
+    max-height: calc(100dvh - var(--header-h) - 5.5rem);
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+  }
+  [data-tool-catalog] .is-expanded .catalog-nav--categories .filter-chips--vertical { flex-wrap: wrap; }
+  [data-tool-catalog] .is-expanded .filter-chip { min-height: 36px; }
+  .catalog-view { display: inline-flex; min-width: 42px; }
+  .catalog-top {
+    display: inline-flex;
+    position: fixed;
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+    right: 1rem;
+    z-index: 7;
+    padding-inline: .75rem;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+  }
+  [data-mobile-app-grid] .tool-card .tool-save { display: none; }
+  [data-mobile-app-grid].is-list .tool-grid { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  [data-mobile-app-grid].is-list .tool-card {
+    align-items: stretch;
+    padding: .65rem .35rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    gap: .2rem;
+  }
+  [data-mobile-app-grid].is-list .tool-card__top { flex-direction: row; align-items: center; gap: .75rem; }
+  [data-mobile-app-grid].is-list .tool-mark { position: absolute; top: .7rem; width: 42px; height: 42px; }
+  [data-mobile-app-grid].is-list .tool-card__identity { padding-left: 3.4rem; }
+  [data-mobile-app-grid].is-list .tool-card__identity :is(h3,h4) { font-size: .94rem; }
+  [data-mobile-app-grid].is-list .tool-card__summary {
+    display: block;
+    padding-left: 3.4rem;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 400;
+    margin: 0;
+  }
+}
+@media print {
+  [data-tool-catalog] :is(.tool-save, .catalog-top, .tool-library, .catalog-view) { display: none; }
+}

@@ -42,7 +42,7 @@ const sources = entry?.data.sources ?? [];
       <div class:list={['guide-paper article-toc-layout notion-page', { 'guide-paper--placeholder': !entry }]}>
         <div class="wiki-main">
           <GuideMobileNav currentId={slug} />
-          <article aria-labelledby="guide-title">
+          <article aria-labelledby="guide-title" data-published-guide={entry ? chapter.href : undefined}>
             <GuideHeading
               title={chapter.title}
               pageHref={chapter.href}
@@ -67,6 +67,10 @@ const sources = entry?.data.sources ?? [];
   </div>
   {slug === 'first-agent' && <FirstAgentTutorial />}
 </BaseLayout>
+
+<script>
+  import '../../scripts/last-guide';
+</script>
 
 <style>
   .guide-paper--placeholder {

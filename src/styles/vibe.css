@@ -874,6 +874,12 @@ body.search-open {
   background: var(--surface-muted);
 }
 
+.search-result-group + .search-result-group {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+
 .search-result__type {
   display: inline-flex;
   align-items: center;
