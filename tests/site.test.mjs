@@ -1140,7 +1140,7 @@ test('Agent 与 Harness 展示个人助理及地区、开源分组，工具不�
     assert.doesNotMatch(cardTag(id), /data-collapsed="true"/, id + ' 应直接显示');
   }
   assert.ok(groups.domestic.includes('data-tool-id="deepseek-harness"'), 'DeepSeek Harness 应归入国内工具');
-  for (const id of ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'openclaw', 'hermes-agent']) {
+  for (const id of ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'qianwen-go', 'xiaodou', 'openclaw', 'hermes-agent']) {
     assert.ok(groups.personal.includes(`data-tool-id="${id}"`), id + ' 应归入个人助理');
   }
   assert.ok(groups['open-source'].includes('data-tool-id="ragflow"'), 'RAGFlow 应归入开源工具');

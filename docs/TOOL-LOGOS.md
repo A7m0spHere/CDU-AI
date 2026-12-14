@@ -161,3 +161,10 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | Step Code | `/tool-logos/step-code.webp` | https://platform.stepfun.com/docs/mintlify-assets/_mintlify/favicons/stepfun/UaFoV5WshQmKd4Yh/_generated/favicon/apple-touch-icon.png | 官方文档站点图标，仅用于识别该产品 | 否 |
 | OpenCode Go | `/tool-logos/opencode.webp` | https://opencode.ai/apple-touch-icon-v3.png | 复用官方 OpenCode 品牌图标，仅用于识别该平台 | 否 |
 | CommandCode Goat | `/tool-logos/commandcode-goat.webp` | https://commandcode.ai/favicon/2024/android-chrome-192x192.png | 品牌官网图标，仅用于识别该平台 | 否 |
+
+### 2026-12-14 国内 Personal Agent 增补
+
+| 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
+| --- | --- | --- | --- | --- |
+| 千问 Go | `/tool-logos/qianwen-go.webp` | https://img.alicdn.com/imgextra/i2/O1CN01taBbMS1CfyJoOt0lB_!!6000000000109-2-tps-80-80.png | 复用阿里千问官网品牌图标，仅用于识别该产品 | 否 |
+| 小豆 | `/tool-logos/xiaodou.webp` | https://www.doubao.com/xiaodou/static/image/opening-avatar.edf51e89.webp | 品牌官网图标，仅用于识别该产品 | 否 |

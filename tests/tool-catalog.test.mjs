@@ -52,7 +52,7 @@ test('Agent 个人助理单独展示，其余工具按国内、海外、开源�
   assert.ok(!categories.some((category) => category.id === 'office'));
   assert.ok(tools.every((tool) => tool.category !== 'workflow' && !tool.alsoIn.includes('workflow') && !tool.alsoIn.includes(tool.category)));
   assert.deepEqual(view.categories[0].groups.map((item) => item.key), ['agent-personal', 'agent-domestic', 'agent-overseas', 'agent-open-source']);
-  const personalIds = ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'openclaw', 'hermes-agent'];
+  const personalIds = ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'qianwen-go', 'xiaodou', 'openclaw', 'hermes-agent'];
   assert.deepEqual(group(view, 'agent-personal').toolIds, personalIds);
   assert.deepEqual(group(createCatalogView('all', [...tools].reverse(), categories), 'agent-personal').toolIds, personalIds);
   assert.deepEqual(group(view, 'agent-personal').collapsedIds, []);
