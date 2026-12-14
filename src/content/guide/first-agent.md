@@ -7,8 +7,8 @@ level: "零基础"
 outcome: "选择一款 Agent，完成一个网页任务，并亲自打开、检查和修改结果。"
 forWho: "第一次使用 Agent，希望从一个具体任务开始的同学。"
 author: "A7m0spHere"
-aiAssistant: "GPT"
-updated: "2026-11-22"
+aiAssistant: "GPT、Gemini"
+updated: "2026-12-14"
 tools: ["WorkBuddy", "ZCode"]
 tags: ["入门", "Agent", "网页", "实践"]
 sources:
@@ -49,7 +49,7 @@ reviewNote: "2026-11-22 中性化工具表述并补充 DSH 与 ZCode 权限说�
 
 ### 还有其他选择吗？
 
-当然有，但这些就因人选择。
+当然有，但这些就看个人需求选择了。
 
 还可以了解开源项目 [DeepSeek Harness（DSH）](https://deepseek.com/harness/)，它采用插件化架构，能够通过扩展机制增加 Agent 的能力。
 
@@ -121,7 +121,7 @@ ZCode 则可以打开这个目录作为项目工作区。
 
 为什么要单独创建一个文件夹？
 
-因为 Agent 会进行实际读取、创建或者修改文件。使用一个独立的工作区，方便管理，也能减少开发中的风险。
+因为 Agent 会实际读取、创建或者修改文件。使用一个独立的工作区，方便管理，也能减少开发中的风险。
 
 ## 04. 第一次任务：让 Agent 制作一个网页
 
@@ -252,7 +252,7 @@ Agent 尝试理解你的意图，通过工具创建和编辑文件，最终生�
 
 这只是一个开始。
 
-接下来，我们会继续学习[提示词撰写思路](/guide/task-description/)、管理 Agent 的操作权限，以及利用它完成更复杂的实际工作。
+接下来，我们会继续学习[提示词撰写思路](/guide/task-description/)、[管理 Agent 的操作权限](/guide/permissions-and-review/)，以及利用它完成更复杂的实际工作。
 
 ---
 
