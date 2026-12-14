@@ -16,6 +16,7 @@ if (searchDialog) {
   let composing = false;
   const retryButton = searchDialog.querySelector<HTMLButtonElement>('[data-search-retry]');
   let previousFocus: HTMLElement | null = null;
+  let restoreFocus = true;
 
   const createResult = (entry: SearchEntry): HTMLAnchorElement => {
     const link = document.createElement('a');
@@ -37,6 +38,7 @@ if (searchDialog) {
 
     link.append(type, copy);
     link.addEventListener('click', () => {
+      restoreFocus = false;
       searchDialog.close();
     });
     return link;
@@ -147,6 +149,7 @@ if (searchDialog) {
 
   const openSearch = () => {
     previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    restoreFocus = true;
     document.body.classList.add('search-open');
     if (typeof searchDialog.showModal === 'function') {
       searchDialog.showModal();
@@ -173,7 +176,8 @@ if (searchDialog) {
 
   searchDialog.addEventListener('close', () => {
     document.body.classList.remove('search-open');
-    previousFocus?.focus();
+    if (restoreFocus) previousFocus?.focus();
+    restoreFocus = true;
   });
 
   retryButton?.addEventListener('click', () => {

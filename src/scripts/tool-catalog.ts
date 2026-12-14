@@ -452,11 +452,15 @@ export function initToolCatalog(): void {
   syncCardMode();
   const requested = new URLSearchParams(location.search).get('tool');
   const target = requested && cards.get(requested);
-  if (target && !target.hidden && target.getClientRects().length) {
-    target.dataset.located = 'true';
-    target.scrollIntoView({ block: 'center', behavior: 'instant' });
-    if (isMobileAppMode()) openSheet(target, target.querySelector<HTMLButtonElement>('[data-tool-tile]')!);
-    else target.querySelector<HTMLAnchorElement>('.tool-card__identity a')?.focus({ preventScroll: true });
+  if (target && !target.hidden) {
+    const collapse = target.closest<HTMLDetailsElement>('details[data-collapse]');
+    if (collapse && !collapse.open) collapse.open = true;
+    if (target.getClientRects().length) {
+      target.dataset.located = 'true';
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (isMobileAppMode()) openSheet(target, target.querySelector<HTMLButtonElement>('[data-tool-tile]')!);
+      else target.querySelector<HTMLAnchorElement>('.tool-card__identity a')?.focus({ preventScroll: true });
+    }
   }
   mobile.addEventListener('change', () => {
     syncCardMode();

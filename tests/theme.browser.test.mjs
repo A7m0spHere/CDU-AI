@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { parseToolsFromSource } from '../scripts/check-content.mjs';
+import { toolSections } from '../src/data/tool-sections.mjs';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import config from '../astro.config.mjs';
 
@@ -679,8 +680,9 @@ test('旧工作流及办公链接保留搜索，重分类后的 Agent 与 AIGC �
   assert.equal(await page.locator('[data-tool-id="langgraph"]').isVisible(), false);
   assert.equal(await page.locator('[data-tool-id]').count(), tools.length);
 
+  const personalAgentCount = String(toolSections.agent.find(section => section.id === 'personal').toolIds.length);
   await page.locator('[data-filter-search]').fill('Personal Agent');
-  await page.waitForFunction(() => document.querySelector('[data-filter-count]').textContent === '6');
+  await page.waitForFunction(expected => document.querySelector('[data-filter-count]').textContent === expected, personalAgentCount);
   assert.deepEqual(await page.locator('[data-tool-group]:visible').evaluateAll(elements => elements.map(el => el.dataset.toolGroup)), ['agent-personal']);
   assert.equal(await page.locator('[data-tool-id="meta-muse"]').isVisible(), true);
   assert.equal(await page.locator('[data-tool-id="openclaw"]').isVisible(), true);

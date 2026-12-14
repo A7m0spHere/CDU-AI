@@ -38,6 +38,10 @@ export function initToolLibrary(root: HTMLElement, cards: Map<string, HTMLElemen
   const persist = () => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(library));
+      if (!message.classList.contains('sr-only') || message.textContent) {
+        message.classList.add('sr-only');
+        message.textContent = '';
+      }
     } catch {
       message.classList.remove('sr-only');
       message.textContent = '浏览器未能保存记录，本次操作仅在当前页面有效。';
