@@ -28,14 +28,17 @@ async function listMarkdown(dir) {
 const contentRoot = path.join(root, 'src/content');
 const sources = {
   guide: path.join(contentRoot, 'guide'),
+  articles: path.join(contentRoot, 'articles'),
   works: path.join(contentRoot, 'works'),
   glossary: path.join(contentRoot, 'glossary'),
 };
 const glossarySource = sources.glossary;
 const guideFiles = await listMarkdown(sources.guide);
+const articleFiles = await listMarkdown(sources.articles);
 const workFiles = await listMarkdown(sources.works);
 const glossaryFiles = await listMarkdown(sources.glossary);
 const guideSlugs = guideFiles.map((file) => file.replace(/\.md$/, ''));
+const articleSlugs = articleFiles.map((file) => file.replace(/\.md$/, ''));
 const guideNavSource = await readFile(path.join(root, 'src/data/guide-nav.ts'), 'utf8');
 const registeredGuideSlugs = loadGuideNavSlugsFromSource(guideNavSource);
 const workSlugs = workFiles.map((file) => file.replace(/\.md$/, ''));
@@ -69,12 +72,14 @@ const expectedRoutes = [
   'events/archive/index.html',
   'events/archive/2026-ai-challenge/index.html',
   'guide/index.html',
+  'guide/articles/index.html',
   'glossary/index.html',
   'tools/index.html',
   'works/index.html',
   'works/2026-ai-challenge/index.html',
   ...templateSlugs.map((slug) => 'works/template/' + slug + '/index.html'),
   ...registeredGuideSlugs.map((slug) => 'guide/' + slug + '/index.html'),
+  ...articleSlugs.map((slug) => 'guide/articles/' + slug + '/index.html'),
   ...workSlugs.map((slug) => 'works/' + slug + '/index.html'),
   ...glossarySlugs.map((slug) => 'glossary/' + slug + '/index.html'),
 ];
@@ -758,7 +763,7 @@ test('内容检查器能识别新增合法条目与错误条目（fixture，不�
   }
 
   // 主站正式内容也必须通过同一个检查器。
-  for (const collection of ['guide', 'works', 'glossary']) {
+  for (const collection of ['guide', 'articles', 'works', 'glossary']) {
     const result = await validateCollection({ collection, dir: sources[collection], context });
     assert.deepEqual(result.errors, [], collection + ' 内容一致性检查发现问题：' + JSON.stringify(result.errors));
   }
@@ -917,7 +922,7 @@ test('构建产物中不存在危险协议的 href / src（#22）', async () => 
 });
 
 
-test('学习指南目录：六个分组、待补充章节可访问、站内链接可达（信息架构）', async () => {
+test('学习指南目录与文章区：入门分组、随时更新的文章列表与投稿入口可达（信息架构）', async () => {
   const html = await read('guide/index.html');
   const navSource = await readFile(path.join(root, 'src/data/guide-nav.ts'), 'utf8');
   const { loadGuideNavSlugsFromSource, checkGuideNavCoverage } = await import('../scripts/check-content.mjs');
@@ -927,19 +932,23 @@ test('学习指南目录：六个分组、待补充章节可访问、站内链�
   assert.ok(sidebarStart > -1, '指南页缺少侧边栏');
   const sidebarHtml = html.slice(sidebarStart, html.indexOf('</aside>', sidebarStart));
 
-  // 六个分组按规划顺序出现
-  const groupLabels = ['先从这里开始', '认识并开始使用 Agent', 'AI 能帮你做什么', '进一步了解 Agent', '跟着案例实践', '资源与交流'];
+  // 顶部双轨切换：入门 / 文章
+  assert.ok(sidebarHtml.includes('class="guide-mode-switch"'), '侧边栏缺少入门与文章切换');
+  assert.ok(sidebarHtml.includes('href="/guide/articles/"'), '侧边栏缺少文章区入口');
+
+  // 三个精简分组按规划顺序出现
+  const groupLabels = ['先从这里开始', '上手与核验', '扩展阅读与资源'];
   let cursor = -1;
   for (const label of groupLabels) {
     const at = sidebarHtml.indexOf(label);
     assert.ok(at > cursor, '侧边栏缺少分组或顺序不对：' + label);
     cursor = at;
   }
-  assert.equal((sidebarHtml.match(/class="guide-nav__group"/g) || []).length, 6, '侧边栏分组数量应为 6');
+  assert.equal((sidebarHtml.match(/class="guide-nav__group"/g) || []).length, 3, '侧边栏分组数量应为 3');
 
-  // 占位章节仍标注待补充，并提供真实可达的链接。
+  // 已登记的入门章节与实际正文一致，不再堆积空占位页；如后续新增占位仍保持 noindex
   const registeredSlugs = loadGuideNavSlugsFromSource(navSource);
-  assert.ok(registeredSlugs.length >= 20, '目录登记条目过少：' + registeredSlugs.length);
+  assert.ok(registeredSlugs.length >= guideFiles.length, '目录登记条目不应少于已发布章节');
   const plannedCount = (sidebarHtml.match(/data-planned="true"/g) || []).length;
   assert.equal(plannedCount, registeredSlugs.length - guideFiles.length, '规划中条目数量与登记表不一致');
   for (const slug of registeredSlugs) {
@@ -953,6 +962,19 @@ test('学习指南目录：六个分组、待补充章节可访问、站内链�
 
   // 当前页高亮：指南首页
   assert.ok(sidebarHtml.includes('href="/guide/" aria-current="page"'), '目录首页缺少当前页高亮');
+
+  // 文章列表页与单篇阅读页：不设分类、支持标题筛选、带投稿入口且可被站内搜索命中
+  const articlesIndex = await read('guide/articles/index.html');
+  assert.match(articlesIndex, /data-articles-search/, '文章列表页缺少标题即时筛选输入框');
+  assert.ok(articlesIndex.includes('template=article-submission.yml'), '文章列表页缺少投稿表单入口');
+  const search = JSON.parse(await read('search-index.json'));
+  assert.ok(search.some((item) => item.href === '/guide/articles/'), '站内搜索缺少文章列表页入口');
+  for (const slug of articleSlugs) {
+    assert.ok(articlesIndex.includes(`href="/guide/articles/${slug}/"`), '文章列表缺少文章链接：' + slug);
+    const articleHtml = await read(`guide/articles/${slug}/index.html`);
+    assert.ok(articleHtml.includes('href="/guide/articles/"'), slug + ' 缺少返回文章列表链接');
+    assert.ok(search.some((item) => item.type === '文章' && item.href === `/guide/articles/${slug}/`), '站内搜索缺少文章：' + slug);
+  }
 
   // 站内链接都能在构建产物中找到对应页面（无死链）
   const hrefs = new Set([...html.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]));

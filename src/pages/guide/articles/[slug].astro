@@ -1,0 +1,126 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageSources from '../../../components/PageSources.astro';
+import ArticleToc from '../../../components/ArticleToc.astro';
+import GuideHeading from '../../../components/GuideHeading.astro';
+import GuideSidebar from '../../../components/GuideSidebar.astro';
+import GuideMobileNav from '../../../components/GuideMobileNav.astro';
+import Icon from '../../../components/Icon.astro';
+import { guideArticlesHome } from '../../../data/guide-nav';
+import { repository } from '../../../data/site';
+import '../../../styles/notion.css';
+
+export const getStaticPaths = (async () => {
+  const entries = (await getCollection('articles')).sort((a, b) =>
+    b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: {
+      entry,
+      recent: entries
+        .filter((other) => other.id !== entry.id)
+        .slice(0, 3)
+        .map((other) => ({
+          slug: other.id.replace(/\.md$/, ''),
+          title: other.data.title,
+          updated: other.data.updated,
+          community: other.data.community,
+        })),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface RecentArticle {
+  slug: string;
+  title: string;
+  updated: string;
+  community: boolean;
+}
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+  recent: RecentArticle[];
+}
+
+const { entry, recent } = Astro.props;
+const slug = entry.id.replace(/\.md$/, '');
+const pageHref = `/guide/articles/${slug}/`;
+const { Content, headings } = await render(entry);
+const sources = entry.data.sources ?? [];
+const submitUrl = `${repository.url}/issues/new?template=article-submission.yml`;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <div class="wiki-shell guide-doc-shell">
+    <div class="container guide-doc-layout">
+      <GuideSidebar section="articles" />
+
+      <div class="guide-paper article-toc-layout notion-page">
+        <div class="wiki-main">
+          <GuideMobileNav section="articles" />
+
+          <div class="article-back-bar">
+            <a class="article-back-link" href={guideArticlesHome.href}>
+              <Icon name="arrow-left" size={15} />
+              <span>返回文章列表</span>
+            </a>
+            {entry.data.community && <span class="article-badge">同学投稿</span>}
+          </div>
+
+          <article aria-labelledby="guide-title">
+            <GuideHeading
+              title={entry.data.title}
+              pageHref={pageHref}
+              author={entry.data.author}
+              aiAssistant={entry.data.aiAssistant}
+              updated={entry.data.updated}
+            />
+
+            <div class="prose wiki-prose notion-prose guide-reading-prose">
+              <Content />
+              <PageSources sources={sources} heading="参考来源" />
+            </div>
+          </article>
+
+          <footer class="article-footer" aria-label="更多文章与投稿">
+            <div class="article-footer__actions">
+              <a class="article-footer__back" href={guideArticlesHome.href}>
+                <Icon name="arrow-left" size={15} />
+                <span>查看全部文章</span>
+              </a>
+              <a class="article-footer__submit" href={submitUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="pen" size={14} />
+                <span>也想分享经验？我要投稿</span>
+                <Icon name="arrow-up-right" size={13} />
+              </a>
+            </div>
+
+            {recent.length > 0 && (
+              <div class="article-footer__recent">
+                <p class="article-footer__label">近期其他文章</p>
+                <ul>
+                  {recent.map((item) => (
+                    <li>
+                      <a href={`/guide/articles/${item.slug}/`}>
+                        <span class="article-footer__recent-title">{item.title}</span>
+                        <span class="article-footer__recent-meta">
+                          {item.community && <span class="article-badge">投稿</span>}
+                          <time class="mono" datetime={item.updated}>{item.updated}</time>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </footer>
+        </div>
+
+        <ArticleToc headings={headings} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

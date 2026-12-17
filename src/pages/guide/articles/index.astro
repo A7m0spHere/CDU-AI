@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuideSidebar from '../../../components/GuideSidebar.astro';
+import GuideMobileNav from '../../../components/GuideMobileNav.astro';
+import Icon from '../../../components/Icon.astro';
+import { guideArticlesHome } from '../../../data/guide-nav';
+import { repository } from '../../../data/site';
+import '../../../styles/notion.css';
+
+const articles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id),
+);
+
+const submitUrl = `${repository.url}/issues/new?template=article-submission.yml`;
+const slugOf = (id: string) => id.replace(/\.md$/, '');
+---
+
+<BaseLayout title={guideArticlesHome.title} description={guideArticlesHome.description}>
+  <div class="wiki-shell guide-doc-shell">
+    <div class="container guide-doc-layout">
+      <GuideSidebar section="articles" />
+
+      <div class="guide-paper notion-page articles-page">
+        <div class="wiki-main">
+          <GuideMobileNav section="articles" />
+
+          <header class="articles-head">
+            <h1>{guideArticlesHome.title}</h1>
+            <p class="articles-head__lead">
+              不设分类，随时更新的 AI 实用做法、使用感悟与同学投稿——直接按标题挑感兴趣的看。
+            </p>
+          </header>
+
+          <section class="articles-submit" aria-label="文章投稿入口">
+            <div class="articles-submit__copy">
+              <p class="articles-submit__title">有好用的 AI 玩法、踩坑复盘或想分享的干货？</p>
+              <p class="articles-submit__desc">
+                不需要会编程或 Git，点击右侧按钮在网页填表就能投稿。支持笔名，维护者核对来源后整理上线。
+              </p>
+            </div>
+            <div class="articles-submit__actions">
+              <a class="btn btn--primary articles-submit__cta" href={submitUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="pen" size={15} />
+                <span>我要投稿</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+              <a class="articles-submit__note" href="/about/#contribute">查看共建与署名说明</a>
+            </div>
+          </section>
+
+          {articles.length > 0 ? (
+            <section class="articles-stream" aria-label="全部文章" data-articles-root>
+              <div class="articles-filter">
+                <label class="search-field articles-filter__field" for="articles-search-input">
+                  <Icon name="search" size={15} />
+                  <input
+                    id="articles-search-input"
+                    type="search"
+                    placeholder="按标题、简介或关键词筛选文章…"
+                    autocomplete="off"
+                    data-articles-search
+                  />
+                  <button
+                    class="articles-filter__clear"
+                    type="button"
+                    aria-label="清空筛选"
+                    data-articles-clear
+                    hidden
+                  >
+                    <Icon name="close" size={14} />
+                  </button>
+                </label>
+                <p class="articles-filter__count mono" data-articles-count aria-live="polite">
+                  共 {articles.length} 篇
+                </p>
+              </div>
+
+              <ul class="articles-list" data-articles-list>
+                {articles.map((entry) => {
+                  const slug = slugOf(entry.id);
+                  const searchText = [
+                    entry.data.title,
+                    entry.data.summary,
+                    entry.data.author ?? '',
+                    entry.data.community ? '投稿 同学投稿' : '',
+                    ...entry.data.tags,
+                    ...entry.data.tools,
+                  ]
+                    .join(' ')
+                    .toLowerCase();
+
+                  return (
+                    <li class="articles-list__item" data-article-item data-search={searchText}>
+                      <a class="article-row" href={`/guide/articles/${slug}/`}>
+                        <div class="article-row__top">
+                          <h2 class="article-row__title">{entry.data.title}</h2>
+                          <div class="article-row__badges">
+                            {entry.data.community && <span class="article-badge">投稿</span>}
+                            <time class="article-row__date mono" datetime={entry.data.updated}>
+                              {entry.data.updated}
+                            </time>
+                          </div>
+                        </div>
+                        <p class="article-row__summary">{entry.data.summary}</p>
+                        {(entry.data.author || entry.data.aiAssistant) && (
+                          <p class="article-row__meta">
+                            {entry.data.author && <span>作者 {entry.data.author}</span>}
+                            {entry.data.aiAssistant && <span>AI {entry.data.aiAssistant}</span>}
+                          </p>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div class="articles-empty" data-articles-empty hidden>
+                <p>没有找到包含该关键词的文章。</p>
+                <button class="clear-filters" type="button" data-articles-reset>显示全部文章</button>
+              </div>
+            </section>
+          ) : (
+            <div class="articles-empty">
+              <p>这里暂时还没有发布文章，欢迎通过上方入口投出第一篇。</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-articles-root]');
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>('[data-articles-search]');
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-articles-clear]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-articles-reset]');
+    const countEl = root.querySelector<HTMLElement>('[data-articles-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-articles-empty]');
+    const items = [...root.querySelectorAll<HTMLElement>('[data-article-item]')];
+    const total = items.length;
+
+    const applyFilter = () => {
+      if (!input) return;
+      const raw = input.value.trim();
+      const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      for (const item of items) {
+        const haystack = item.dataset.search ?? '';
+        const matched = terms.every((term) => haystack.includes(term));
+        item.hidden = !matched;
+        if (matched) visible += 1;
+      }
+
+      if (clearBtn) clearBtn.hidden = raw.length === 0;
+      if (countEl) {
+        countEl.textContent = terms.length > 0 ? `匹配 ${visible} / ${total} 篇` : `共 ${total} 篇`;
+      }
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    };
+
+    const reset = () => {
+      if (!input) return;
+      input.value = '';
+      applyFilter();
+      input.focus();
+    };
+
+    input?.addEventListener('input', applyFilter);
+    clearBtn?.addEventListener('click', reset);
+    resetBtn?.addEventListener('click', reset);
+  }
+</script>

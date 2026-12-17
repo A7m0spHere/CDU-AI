@@ -448,6 +448,25 @@ export async function validateCollection({ collection, dir, context }) {
       }
     }
 
+    if (collection === 'articles') {
+      for (const [field, description] of [['author', '公开署名'], ['aiAssistant', 'AI 协作名称']]) {
+        const value = data[field];
+        if (value !== undefined && (typeof value !== 'string' || !value.trim() || value.trim().length > 80)) {
+          errors.push({ file: label(file), message: `${field} 须为 1 至 80 字的${description}` });
+        }
+      }
+      if (data.community !== undefined && typeof data.community !== 'boolean') {
+        errors.push({ file: label(file), message: 'community 必须是布尔值 true / false' });
+      }
+      if (Array.isArray(data.tools)) {
+        for (const tool of data.tools) {
+          if (!context.toolNames.includes(tool)) {
+            errors.push({ file: label(file), message: `tools 引用了工具目录中不存在的工具：${tool}` });
+          }
+        }
+      }
+    }
+
     if (collection === 'works') {
       if (data.category !== undefined && !WORK_CATEGORIES.includes(data.category)) {
         errors.push({ file: label(file), message: `category 不合法（当前：${data.category}）` });
@@ -632,7 +651,7 @@ async function main() {
     for (const error of errors) console.error(`- ${error.file}  ${error.message}`);
     process.exit(1);
   }
-  console.log(`内容一致性检查通过：${count} 个内容文件（guide / works / glossary）未发现问题。`);
+  console.log(`内容一致性检查通过：${count} 个内容文件（guide / articles / works / glossary）未发现问题。`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

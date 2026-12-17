@@ -4,23 +4,24 @@ import { repository } from '../data/site';
 
 interface Props {
   currentId?: string;
+  section?: 'guide' | 'articles';
 }
 
-const { currentId } = Astro.props;
+const { currentId, section = 'guide' } = Astro.props;
 ---
 
 <aside class="guide-sidebar" aria-label="学习指南目录">
   <div class="guide-sidebar__head">
     <span class="mono">学习指南</span>
-    <p class="guide-sidebar__title">AI 学习指南</p>
+    <p class="guide-sidebar__title">入门与文章</p>
   </div>
-  <GuideNav currentId={currentId} />
+  <GuideNav currentId={currentId} section={section} />
   <div class="guide-sidebar__foot">
+    <a href={`${repository.url}/issues/new?template=article-submission.yml`} target="_blank" rel="noopener noreferrer">
+      投稿文章
+    </a>
     <a href={`${repository.url}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">
       贡献指南
-    </a>
-    <a href={`${repository.url}/issues/new?template=experience-submission.yml`} target="_blank" rel="noopener noreferrer">
-      投稿真实经验
     </a>
   </div>
 </aside>

@@ -1,19 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import GuideNav from './GuideNav.astro';
 import Icon from './Icon.astro';
 
 interface Props {
   currentId?: string;
+  section?: 'guide' | 'articles';
 }
 
-const { currentId } = Astro.props;
+const { currentId, section = 'guide' } = Astro.props;
+const guideCount = (await getCollection('guide')).length + 1;
+const articleCount = (await getCollection('articles')).length;
+const hint = articleCount > 0 ? `入门 ${guideCount} 篇 · 文章 ${articleCount} 篇` : `入门 ${guideCount} 篇`;
 ---
 
 <details class="guide-mobile-nav" id="guide-mobile-nav" data-guide-mobile-nav>
   <summary>
     <span>目录</span>
-    <span class="guide-mobile-nav__hint">6 个分组</span>
+    <span class="guide-mobile-nav__hint">{hint}</span>
     <Icon name="chevron-down" size={16} />
   </summary>
-  <GuideNav currentId={currentId} />
+  <GuideNav currentId={currentId} section={section} />
 </details>

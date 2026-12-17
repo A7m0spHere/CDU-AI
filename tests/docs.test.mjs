@@ -150,6 +150,19 @@ test('三类集合在省略默认字段、缺失必填字段、审校边界与�
       },
       requiredKey: 'effort',
     },
+    articles: {
+      frontmatter: [
+        'title: "示例文章"',
+        'summary: "一句话简介"',
+        'updated: "2026-12-17"',
+      ],
+      data: {
+        title: '示例文章',
+        summary: '一句话简介',
+        updated: '2026-12-17',
+      },
+      requiredKey: 'summary',
+    },
     glossary: {
       frontmatter: [
         'term: "示例术语"',

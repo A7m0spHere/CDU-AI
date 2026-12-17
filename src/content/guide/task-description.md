@@ -1,17 +1,19 @@
 ---
 title: "提示词撰写思路"
-summary: "给 Agent 下达指令时，把模糊愿望拆成目标、边界、验收标准与确认节奏，让它动手前少猜少跑偏。"
+summary: "给 Agent 下达指令时，把模糊愿望拆成目标、边界、验收标准与确认节奏，并学会用反问对齐和管理上下文。"
 stage: "start"
 order: 5
 level: "零基础"
-outcome: "能写出一份包含目标、范围边界、验收标准和确认节点的 Agent 提示词。"
+outcome: "能写出一份包含目标、范围边界、验收标准和确认节点的指令，并懂得在复杂任务中先对齐、管好上下文。"
 forWho: "已经跑通第一次 Agent 实践，准备把日常文件整理、资料汇总或小工具任务交给它的同学。"
 author: "A7m0spHere"
 aiAssistant: "Gemini"
-updated: "2026-12-14"
+updated: "2026-12-17"
 tools: []
-tags: ["入门", "Agent", "提示词", "任务描述"]
+tags: ["入门", "Agent", "提示词", "任务描述", "上下文"]
 sources:
+  - title: "Anthropic · Effective context engineering for AI agents"
+    url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
   - title: "OpenAI · Prompt engineering"
     url: "https://developers.openai.com/api/docs/guides/prompt-engineering"
   - title: "Anthropic · Prompt engineering overview"
@@ -22,16 +24,14 @@ sources:
     url: "https://www.promptingguide.ai/zh"
 basis: "teaching-example"
 aiUsage: "drafted"
-reviewed: "2026-11-22"
-reviewedBy: "A7m"
-reviewNote: "2026-11-22 更新 OpenAI 官方指南链接与表述边界，AI 辅助初审后由 A7m 确认复核通过；未逐一实测各模型对示例提示词的执行成功率。"
+reviewNote: "2026-12-17 补充「先反问再对齐」与「从写提示词到管上下文」两节，更新过时提示词误区，待负责人复审。"
 ---
 
 在上一篇[第一次使用 Agent](/guide/first-agent/) 中，你已经照着示例让 Agent 做了一个介绍成都大学的网页。
 
 你可能注意到了，当时发给它的并不是一句“帮我做个介绍成大的网页”，而是带编号的几条具体要求：写什么内容、先询问设计、生成哪个文件、怎么打开、不要编造学校信息、不要修改工作区之外的文件。
 
-这一篇就讲清楚**给 Agent 写提示词的基本思路**：当 AI 不只是聊天、而是真的要动手操作文件或执行步骤时，任务到底该怎么描述。
+这一篇就讲清楚**给 Agent 写提示词和管理上下文的基本思路**：当 AI 不只是聊天、而是真的要动手操作文件或执行步骤时，任务到底该怎么交代。
 
 ## 为什么不能只给 Agent 一句“许愿式”指令
 
@@ -98,12 +98,31 @@ Agent 很难自己判断“好不好看”“够不够用”，你需要把你�
 第一步完成后先汇报方案，等我确认再执行。
 ```
 
-## 复杂任务分两步走，比一次全包更稳
+## 比背模板更管用：让 AI 先反问、再对齐
 
-当你发现自己的需求越写越长，可以照着这个两步节奏来推进：
+很多时候，你自己一开始也没完全想明白所有细节。与其憋半天去凑一段几百字的“完美提示词”，不如把第一轮变成**需求访谈**——让 AI 主动把你没说清的地方问出来：
 
-1. **先调研与对齐，不动手**：让 Agent 先读文件、查现状、列计划，把不清楚的地方问出来。这个阶段最容易发现它有没有理解错你的意思。
-2. **确认后再执行，小步修改**：方向对头再让它生成或修改文件；结果出来后如果只有局部不满意，就像上一篇修改 `CDU.html` 那样，明确指出**保留什么、只改哪里**，不要动辄推翻重来。
+```text
+我想用这个文件夹里的资料做一个期末复习网页，面向我自己刷题和查重点。
+
+先不要开始写代码。
+请先检查文件夹里已有的材料，向我提出 3 到 5 个你觉得还不清晰的问题（例如页面结构、重点范围或风格偏好）。
+等我回答完，再给我 2 到 3 个不同取向的方案让我选。
+```
+
+这种“先反问对齐 → 选方案 → 再动手”的节奏，往往比第一轮硬写一长段空泛要求稳得多，也能很快看出模型有没有理解错你的意思。
+
+## 从写提示词到管上下文：为什么聊久了反而变笨？
+
+过去网上流传过不少“提示词咒语”，比如开头一定要写“你是一名拥有 20 年经验的资深专家”，或者每句话末尾都加上“请一步步思考”。
+
+面对现在具备内置推理和工具调用能力的新一代模型，这类空洞套话的作用越来越有限，有时甚至会拖慢回答或画蛇添足。**真正决定效果的，往往不是词藻多华丽，而是你送进[上下文窗口](/glossary/context-window/)的信息干不干净。**
+
+社区常把这个思路叫作**上下文管理（Context Engineering）**。日常使用时，记住三个很实用的习惯就够了：
+
+- **换一个新任务，就新开一个对话**：在同一个聊天框里先聊作业、又改简历、再调试网页，前面的无关记录和报错都会留在上下文里干扰判断，模型很容易越聊越偏、丢掉你刚提的新约束。
+- **只喂这一步真正需要的材料**：不是把整个盘的资料一股脑全塞进去就更好。无关内容太多会稀释模型注意力，也更费额度；先把范围缩到具体文件和章节。
+- **反复要用的规则写成文档，别每次靠嘴说**：如果同一个项目要连续做好几天，可以把目标、目录约定和禁止事项存成一份简单的 Markdown 说明文件放在工作区里，下次新开会话时让 Agent 先读它，比翻几十页旧聊天记录靠谱得多。
 
 ## 常见坑与边界提醒
 
@@ -111,13 +130,14 @@ Agent 很难自己判断“好不好看”“够不够用”，你需要把你�
 - **把没说出口的偏好当成默认共识**：“页面简洁一点”“命名规范一点”这类说法，每个人理解都不一样。最好直接给个例子，告诉它你想要什么格式或风格，省得事后返工。
 - **任务描述写得再细，也不能替代权限控制和结果检查**：提示词本质上是给模型的文字说明，它依然可能看漏要求、执行出错或产生[AI 幻觉](/glossary/hallucination/)。别把安全寄托在“我已经叮嘱过它别乱删”上。具体怎么限制权限、拿到结果怎么核对，下一章[权限与结果检查](/guide/permissions-and-review/)会接着讲。
 
-## 想再深入一点：提示词撰写参考教程
+## 想再深入一点：参考资料
 
-如果你想进一步系统学习怎么写[提示词](/glossary/prompt/)（比如怎么用[少样本示例](/glossary/few-shot/)约定格式、怎么用分隔符把指令和参考材料隔开、什么时候适合引导模型做[思维链](/glossary/chain-of-thought/)分步推导），可以参考下面这几份资料。它们写得比网上流传的“万能模板”更扎实，也更贴近当前主流模型的工作方式：
+如果你想进一步了解如何组织上下文和[提示词](/glossary/prompt/)（例如用[少样本示例](/glossary/few-shot/)对齐格式、用分隔符区分指令与参考材料、理解[思维链](/glossary/chain-of-thought/)的适用边界），可以参考下面几份一手资料：
 
-- **[Prompt Engineering Guide（中文版）](https://www.promptingguide.ai/zh)**：开源社区整理的中文提示工程入门指南，从提示词基本要素讲到零样本/少样本提示、思维链等常用方法，适合想用中文系统补一遍基础概念的同学。
-- **[OpenAI · Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)**（英文）：涵盖写清指令细节、提供参考上下文、把复杂任务拆成子步骤、使用少样本示例以及按模型特性调整提示词等做法，里面有不少可以直接对照改写的例子。
-- **[Anthropic · Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)**（英文）：重点讲清为什么“直接、明确、少歧义”比玄学套话更有效，并介绍了用标签分隔上下文与指令、提供输入输出示例等实用做法。
-- **[Google Gemini · Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies)**（英文）：从角色、任务目标、上下文和输出约束四个角度梳理提示词结构，适合参考如何把长提示词写得层次分明、方便反复迭代修改。
+- **[Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)**（英文）：系统讲清为什么对 Agent 而言，筛选和整理有效上下文比堆砌长提示词更关键。
+- **[Anthropic · Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)**（英文）：重点说明“直接、明确、少歧义”的原则，以及用标签分隔上下文和提供输入输出示例的做法。
+- **[OpenAI · Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)**（英文）：涵盖写清指令边界、提供参考材料、拆分子步骤以及按模型特性调整写法。
+- **[Google Gemini · Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies)**（英文）：梳理目标、上下文和输出约束的组织结构。
+- **[Prompt Engineering Guide（中文版）](https://www.promptingguide.ai/zh)**：开源社区整理的中文入门参考，适合按需查阅基础概念。
 
-看这些资料别走偏：**技巧只是帮你把需求说清楚，平时用 Agent 没必要每次硬套一整套格式。** 交代清目标、边界、验收标准和确认节点，大多数日常任务已经够用；真遇到复杂或反复跑的活，再翻一两招来补强就行。
+看这些资料别走偏：**技巧只是帮你把需求和材料交代清楚，平时用 Agent 没必要每次硬套一整套模板。** 说清目标、边界、验收标准和确认节点，遇复杂活先让它反问对齐，聊乱了就果断新开对话，大多数日常任务已经很顺手了。
