@@ -93,10 +93,11 @@ PR 按[贡献流程](../CONTRIBUTING.md#7-审稿与合并维护者检查清单)�
 | 首页角色插画 | [`mascot.webp`](../public/brand/mascot.webp)；原始插画保存在 [`docs/design/brand/`](design/brand/) |
 | 赛事页角色插画 | [`mascot-drawing-world.webp`](../public/images/events/mascot-drawing-world.webp)，以站内看板娘为原型，通过 ImageGen 生成羽毛笔与星空插画 |
 | 赛事报名二维码 | [`tencent-docs-registration-qr.png`](../public/images/events/tencent-docs-registration-qr.png)，来源和报名链接见 [PR #43](https://github.com/A7m0spHere/CDU-AI/pull/43) |
+| 文章交互图解配图 | [`namigpt-matrix-attention.gif`](../public/images/articles/namigpt-matrix-attention.gif)，来自 [aa1143/NamiGPT](https://github.com/aa1143/NamiGPT)（作者：纳米AI · [namiai.tech](https://namiai.tech)），按仓库 `LICENSE-docs` 沿用 CC BY-NC 4.0（署名、非商业使用） |
 | 赛事页首屏预览 | [`events-hero.png`](screenshots/events-hero.png)，采集于 2026-11-21 的本地生产构建 |
 | 作品封面组件 | [`WorkArt.astro`](../src/components/WorkArt.astro)，当前用于示例版式 |
 | 工具品牌图标 | [`public/tool-logos/`](../public/tool-logos/)，来源与处理方式见 [TOOL-LOGOS.md](TOOL-LOGOS.md) |
 | 主题图片、贴图与字体 | 来源、署名及各自许可见 [THEME-ASSETS.md](THEME-ASSETS.md) |
 | README 界面预览 | [`home.png`](screenshots/home.png) 与 [`home-scenarios.png`](screenshots/home-scenarios.png) 采集于 2026-10-27，[`home-explore.png`](screenshots/home-explore.png) 采集于 2026-11-12，[`tools.png`](screenshots/tools.png) 采集于 2026-11-20，[`events-hero.png`](screenshots/events-hero.png) 采集于 2026-11-21，均为本地生产构建截图 |
 
-代码使用 [MIT License](../LICENSE)。角色插画由维护者提供，复用请先联系维护组；第三方工具品牌图标的出处与使用说明见 [TOOL-LOGOS.md](TOOL-LOGOS.md)。主题图片、像素贴图与字体按 [THEME-ASSETS.md](THEME-ASSETS.md) 中记录的来源、署名及各自许可使用，其中奶鲸为维护者确认的 AI 创作图，鲸鱼娘沿用上游标注的 CC BY-NC-SA 4.0。
+代码使用 [MIT License](../LICENSE)。角色插画由维护者提供，复用请先联系维护组；第三方工具品牌图标的出处与使用说明见 [TOOL-LOGOS.md](TOOL-LOGOS.md)。主题图片、像素贴图与字体按 [THEME-ASSETS.md](THEME-ASSETS.md) 中记录的来源、署名及各自许可使用，其中奶鲸为维护者确认的 AI 创作图，鲸鱼娘沿用上游标注的 CC BY-NC-SA 4.0；文章配图 `namigpt-matrix-attention.gif` 沿用上游 NamiGPT 标注的 CC BY-NC 4.0（署名「纳米AI」并附 [namiai.tech](https://namiai.tech)，禁止商用）。
