@@ -58,9 +58,8 @@
 
 不需要先会编程。可以从一处错误、一条来源或一次真实使用经验开始：
 
-- **投稿文章**：使用 [文章投稿表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=article-submission.yml) 分享 AI 教程、使用感悟、工作流或踩坑经验，审核后发布到 `/guide/articles/`。
+- **投稿文章与实践**：使用 [文章投稿表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=article-submission.yml) 分享 AI 教程、工具心得、工作流、真实校园实践或踩坑经验（可先写提纲），审核后发布到 `/guide/articles/`。
 - **编辑文档**：使用 [文档编辑表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=doc-correction.yml) 提交纠错、更新、改写或补充建议。
-- **分享实践**：使用 [经验投稿表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=experience-submission.yml)，写清实际需求、做法、结果与遇到的问题。
 - **推荐或更新工具**：使用 [工具建议表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=tool-suggestion.yml)，由维护者核对后入库。
 - **改代码、样式或测试**：阅读 [贡献指南](CONTRIBUTING.md)，按 PR 模板说明修改与验证结果。
 

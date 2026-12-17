@@ -7,8 +7,8 @@
 | 我想做什么 | 先看哪里 |
 | --- | --- |
 | 查看 M0 结项依据、AI 核验范围和 M1 首批任务 | [M0 结项与 M1 启动](records/m0-closeout.md) |
-| 在 GitHub 网页改字、反馈错误或分享经验 | [贡献指南](../CONTRIBUTING.md) |
-| 新增指南、术语或作品示例 | [内容维护规范](CONTENT-GUIDE.md) |
+| 在 GitHub 网页改字、投稿文章或反馈错误 | [贡献指南](../CONTRIBUTING.md) |
+| 新增指南、文章、术语或作品示例 | [内容维护规范](CONTENT-GUIDE.md) |
 | 调整指南分组、阅读顺序或「可选读」标记 | [指南目录维护](CONTENT-GUIDE.md#目录归属srcdataguide-navts) |
 | 调整正文右侧「本页目录」 | [阅读布局与显示规则](DESIGN-SYSTEM.md#3-信息密度与布局) · [浏览器验证](MAINTAINING.md#浏览器回归) |
 | 核对来源、记录内容审核或真实经验 | [内容可信度与审校](CONTENT-REVIEW.md) |
@@ -31,7 +31,8 @@
 
 | 内容 | 源文件 | 维护要点 |
 | --- | --- | --- |
-| 学习指南 | [`src/content/guide/`](../src/content/guide/) | 复制模板后，在 [`guide-nav.ts`](../src/data/guide-nav.ts) 登记 slug 和分组 |
+| 学习指南（入门主线） | [`src/content/guide/`](../src/content/guide/) | 复制模板后，在 [`guide-nav.ts`](../src/data/guide-nav.ts) 登记 slug 和分组 |
+| 文章与投稿 | [`src/content/articles/`](../src/content/articles/) | 复制 `_TEMPLATE.md` 后直接放入，不设分类，按 `updated` 倒序展示于 `/guide/articles/` |
 | 指南配图 | [`src/assets/guide/`](../src/assets/guide/) | 正文用相对路径引用，alt 必填；示意图优先 SVG，位图用 WebP |
 | 术语 | [`src/content/glossary/`](../src/content/glossary/) | 分类取自 [`glossary.ts`](../src/data/glossary.ts)，审核结论按实际情况标注 |
 | 作品示例 | [`src/content/works/`](../src/content/works/) | 保留 `status: example`，不虚构真实投稿 |

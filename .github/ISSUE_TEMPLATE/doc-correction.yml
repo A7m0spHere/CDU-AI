@@ -1,20 +1,20 @@
 name: 文档编辑
-description: 为指南、术语、作品或仓库文档提交纠错、更新、改写和补充建议。
+description: 为指南、文章、术语、作品或仓库文档提交纠错、更新、改写和补充建议。
 title: "[文档编辑] "
 labels: ["documentation"]
 body:
   - type: markdown
     attributes:
       value: |
-        一条 Issue 尽量只提一项改动。请在标题里写清改动，例如「更新 Agent 权限示例」。从指南页进入时，标题和页面路径会自动带入，你可以在标题后补上改动摘要。
+        一条 Issue 尽量只提一项改动。请在标题里写清改动，例如「更新 Agent 权限示例」。从指南或文章页进入时，标题和页面路径会自动带入，你可以在标题后补上改动摘要。
 
-        写清位置和原因，就可以提交给维护者讨论。个人使用经历可用「经验投稿」，工具目录收录和维护可用「工具建议」。
+        写清位置和原因，就可以提交给维护者讨论。分享教程、心得或真实使用经历请用「文章投稿」，工具目录收录和维护可用「工具建议」。
   - type: input
     id: page
     attributes:
       label: 涉及的页面或文档
       description: 填写页面链接、站内路径或仓库文件路径。有多个相关页面时，先填主要页面，其余放在下方说明。
-      placeholder: /guide/ai-faq/ 或 docs/CONTENT-GUIDE.md
+      placeholder: /guide/ai-faq/、/guide/articles/remove-ai-tone/ 或 docs/CONTENT-GUIDE.md
     validations:
       required: true
   - type: dropdown

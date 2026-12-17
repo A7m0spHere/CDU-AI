@@ -11,7 +11,7 @@ export const site = {
     '面向成都大学全校学生的 AI 学习与交流社区。不要求先会编程，从真实问题、顺手工具和一个小作品开始。',
   organizer: '成都大学计算机协会 AI 方向',
   stage: 'M1 · 内容共建',
-  stageNote: 'M1 从校园实践指南、任务搜索和经验投稿做起。',
+  stageNote: 'M1 从校园实践指南、任务搜索和文章投稿做起。',
 } as const;
 
 export const repository = {

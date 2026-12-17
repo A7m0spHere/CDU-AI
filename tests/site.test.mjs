@@ -967,6 +967,9 @@ test('学习指南目录与文章区：入门分组、随时更新的文章列�
   const articlesIndex = await read('guide/articles/index.html');
   assert.match(articlesIndex, /data-articles-search/, '文章列表页缺少标题即时筛选输入框');
   assert.ok(articlesIndex.includes('template=article-submission.yml'), '文章列表页缺少投稿表单入口');
+  const aboutHtml = await read('about/index.html');
+  assert.ok(aboutHtml.includes('template=article-submission.yml'), '关于页缺少统一的文章投稿表单入口');
+  assert.ok(!aboutHtml.includes('template=experience-submission.yml'), '关于页不应保留已下线的经验投稿模板链接');
   const search = JSON.parse(await read('search-index.json'));
   assert.ok(search.some((item) => item.href === '/guide/articles/'), '站内搜索缺少文章列表页入口');
   for (const slug of articleSlugs) {

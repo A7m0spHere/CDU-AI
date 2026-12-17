@@ -1,19 +1,19 @@
 name: 文章投稿
-description: 投稿 AI 使用教程、实用技巧、工具心得、踩坑复盘或外文干货整理，审核后发布到「文章」区。
+description: 投稿 AI 使用教程、工具心得、工作流、踩坑复盘或真实校园实践，审核后发布到「文章」区。
 title: "[文章投稿] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        > 欢迎把任何觉得对同学有帮助的 AI 教程、使用感悟、工作流或踩坑经验投到「文章」区——**不设分类、无需会编程或 Git**，在这里填完表单即可。
+        > 欢迎把对同学有帮助的 AI 教程、使用感悟、工作流、外文干货整理或**真实校园/学习实践**投到「文章」区——**不设分类、无需会编程或 Git**，在这里填完表单即可（原「经验投稿」已合并到本表单）。
         >
-        > 维护者会核对来源、表述和署名方式，确认后整理入库。引用他人文章或推文请注明原始出处，不整段搬运；不虚构经历、数据或「同学评价」。
+        > 真实经历优先（包括失败、返工与不适用的边界）；维护者会核对来源、步骤和署名方式，确认后整理入库。引用他人文章或推文请注明原始出处，不整段搬运；不接受 AI 虚构的经历、访谈、数据或「同学评价」。
   - type: input
     id: title
     attributes:
       label: 文章标题
-      description: 尽量具体，让同学扫一眼标题就知道这篇文章讲什么。
+      description: 尽量具体，让同学扫一眼标题就知道这篇讲什么或解决了什么问题。
       placeholder: 例如：写课程报告怎么去掉「AI 味」？一份顺手的自查与改写方法
     validations:
       required: true
@@ -28,14 +28,14 @@ body:
   - type: textarea
     id: body
     attributes:
-      label: 文章正文（支持 Markdown，也可以先写提纲与要点）
-      description: 建议包含：遇到什么场景 → 具体怎么做的（可贴示例提示词）→ 容易踩的坑或适用边界。
+      label: 文章正文或实践要点（支持 Markdown，也可以先写提纲）
+      description: 建议写清：遇到什么场景/需求 → 具体怎么做的（工具、顺序、关键提示词）→ 实际结果、翻车踩坑与适用边界。
       placeholder: |
-        ## 场景
+        ## 场景或需求
 
-        ## 做法
+        ## 具体做法（含工具或关键提示词）
 
-        ## 踩坑与边界
+        ## 结果、踩坑与边界
     validations:
       required: true
   - type: textarea
@@ -64,17 +64,17 @@ body:
   - type: input
     id: environment
     attributes:
-      label: 亲测信息（如属于个人亲测经验，建议填写）
-      description: 例如使用日期、工具名称、平台或版本，方便注明核对条件。
+      label: 亲测与核对信息（个人真实经历建议填写）
+      description: 例如使用日期、工具名称、设备/平台或版本，方便维护者复核并注明核对条件。
       placeholder: 例如：2026-12，Windows 11 + WorkBuddy / NotebookLM
   - type: checkboxes
     id: confirm
     attributes:
       label: 投稿前确认
       options:
-        - label: 内容真实可核查，不包含编造的经历、数据或虚假评价；参考他人内容已注明出处。
+        - label: 内容真实可核查，不包含编造或 AI 虚构的经历、数据或虚假评价；参考他人内容已注明出处。
           required: true
         - label: 不包含他人隐私（姓名、学号、联系方式、私人聊天截图、未公开数据）。
           required: true
-        - label: 同意文章确认后按仓库 LICENSE（MIT）公开展示；署名方式可与维护者继续沟通。
+        - label: 同意文章确认后按仓库 LICENSE（MIT）公开展示；署名方式可与维护者继续沟通（可使用笔名）。
           required: true

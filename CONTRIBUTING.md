@@ -8,23 +8,23 @@
 
 | 我想…… | 从哪里开始 | 需要什么 |
 | --- | --- | --- |
-| 建议修改或补充指南 | 点击标题旁的「建议修改」或「补充本页」，打开预填页面路径的「文档编辑」Issue | GitHub 账号 |
+| 投稿文章或分享真实使用经验 | [文章投稿表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=article-submission.yml)（或点文章页「投稿文章」） | GitHub 账号 |
+| 建议修改或补充指南 / 文章 | 点击标题旁的「建议修改」或「补充本页」，打开预填页面路径的「文档编辑」Issue | GitHub 账号 |
 | 改术语或作品里的文字 | 对应页面底部的 GitHub 编辑链接 | GitHub 账号 |
 | 建议纠错、更新、改写或补充其他文档 | [文档编辑表单](https://github.com/A7m0spHere/CDU-AI/issues/new?template=doc-correction.yml) | GitHub 账号 |
-| 分享一次真实使用经验 | [经验投稿 issue](https://github.com/A7m0spHere/CDU-AI/issues/new?template=experience-submission.yml) | GitHub 账号、真实经历 |
 | 推荐或更新工具 | [工具建议 issue](https://github.com/A7m0spHere/CDU-AI/issues/new?template=tool-suggestion.yml) | GitHub 账号 |
 | 改代码、样式或测试 | 读第 6 节，按 PR 流程提交 | Node.js ≥ 22（可选） |
 | 想改名或撤下署名 | 见第 8 节；默认提交 PR 即署名，名单在 [CONTRIBUTORS.md](CONTRIBUTORS.md) | 一个 GitHub 账号 |
 
 所有贡献默认按仓库 [LICENSE](LICENSE)（MIT）发布。通过 GitHub 贡献需要账号，站内暂不开放匿名投稿。
 
-## 2. 提交指南修改
+## 2. 提交指南或文章修改
 
-欢迎页和已发布指南的标题旁有「建议修改」，待补充章节的标题旁有「补充本页」。两个入口都直接打开「文档编辑」表单，并带入页面标题和路径。填写修改类型、原因和 AI 辅助情况，确认公开提交后即可发布，也可附上建议文字和参考依据。维护者会在 Issue 里讨论并处理建议。
+欢迎页、已发布指南和文章的标题旁有「建议修改」，待补充章节的标题旁有「补充本页」。这些入口都会直接打开「文档编辑」表单，并带入页面标题和路径。填写修改类型、原因和 AI 辅助情况，确认公开提交后即可发布，也可附上建议文字和参考依据。维护者会在 Issue 里讨论并处理建议。
 
 如果已经准备好具体改动，可以提交 Pull Request：
 
-1. Fork 仓库，在自己的分支上修改 [`src/content/guide/`](src/content/guide/) 下对应的 Markdown。欢迎页对应 `_HOME.md`，普通文章字段见[内容维护规范](docs/CONTENT-GUIDE.md)。术语和作品页也可从页底进入 GitHub，使用分支提交改动。
+1. Fork 仓库，在自己的分支上修改 [`src/content/guide/`](src/content/guide/) 或 [`src/content/articles/`](src/content/articles/) 下对应的 Markdown。欢迎页对应 `_HOME.md`，各内容字段见[内容维护规范](docs/CONTENT-GUIDE.md)。术语和作品页也可从页底进入 GitHub，使用分支提交改动。
 2. 提交改动后，在 GitHub 原仓库选择 **Compare & pull request**。将合入目标设为原仓库的 `main`，比较分支设为包含改动的分支。跨 Fork 时使用 **compare across forks**。
 3. 按 PR 模板说明改了什么、如何验证，并提供事实来源、署名和 AI 辅助声明。维护者审阅并合并后，站点在下次构建时更新。
 
@@ -39,8 +39,8 @@
 
 Issue 表单用于向维护者反馈、建议具体修改或分享经验：
 
-- **文档编辑**：指出错误、更新信息、改写或补充内容。填写页面或文件路径、修改类型、原因及必填的 AI 辅助情况。有具体改法时可附原文位置、建议文字和参考依据。每条 Issue 尽量只提一项改动。从指南标题旁进入时会自动带入页面路径。
-- **经验投稿**：分享你亲自用 AI 解决校园/学习问题的过程。优先真实经历，包括失败和返工；AI 虚构的案例、访谈和「同学评价」不接受。
+- **文章投稿**：分享 AI 实用教程、工具心得、工作流、外文干货整理，或你亲自用 AI 解决校园/学习问题的真实实践（原「经验投稿」已合并到此入口）。优先真实经历，包括失败和返工，也可先交提纲；AI 虚构的案例、访谈和「同学评价」不接受。
+- **文档编辑**：指出错误、更新信息、改写或补充内容。填写页面或文件路径、修改类型、原因及必填的 AI 辅助情况。有具体改法时可附原文位置、建议文字和参考依据。每条 Issue 尽量只提一项改动。从指南或文章页进入时会自动带入页面路径。
 - **工具建议**：推荐收录或更新工具信息。只收官方入口，不收聚合站、网盘和邀请码；收录不等于推荐。
 - **其他问题**：可以开空白 Issue。能归入以上类型时优先使用对应表单。
 
@@ -50,7 +50,8 @@ Issue 表单用于向维护者反馈、建议具体修改或分享经验：
 
 | 要改什么 | 文件 |
 | --- | --- |
-| 学习指南正文 | [`src/content/guide/`](src/content/guide/)，一篇 Markdown = 一个模块 |
+| 学习指南正文（入门主线） | [`src/content/guide/`](src/content/guide/)，一篇 Markdown = 一个模块 |
+| 随时更新的文章与投稿 | [`src/content/articles/`](src/content/articles/)，不设分类，按 `updated` 倒序展示于 `/guide/articles/` |
 | 指南侧栏分组名称与说明 | [`src/data/guide-nav.ts`](src/data/guide-nav.ts) 中 `guideNavGroups` 的 `label` 与 `description` |
 | 指南阶段与排序 | frontmatter 的 `stage` 决定阶段归属，`order` 用于集合排序；章节翻页按 `guide-nav.ts` 的目录顺序 |
 | 指南目录条目与占位章节 | [`src/data/guide-nav.ts`](src/data/guide-nav.ts) 中各分组的 `items`；新增指南必须登记对应 slug |
@@ -65,7 +66,7 @@ Issue 表单用于向维护者反馈、建议具体修改或分享经验：
 | 内容状态与审校规范 | [`docs/CONTENT-REVIEW.md`](docs/CONTENT-REVIEW.md)：状态模型、审校清单、署名与迁移规则 |
 | 内容与页面测试 | [`tests/site.test.mjs`](tests/site.test.mjs) |
 | 内容一致性检查 | [`scripts/check-content.mjs`](scripts/check-content.mjs) 与 `tests/fixtures/content/`（合法 / 错误条目样例） |
-| 写作模板 | `src/content/{guide,works,glossary}/_TEMPLATE.md`，以 `_` 开头，不参与构建 |
+| 写作模板 | `src/content/{guide,articles,works,glossary}/_TEMPLATE.md`，以 `_` 开头，不参与构建 |
 | 协作模板与 CI | [`.github/`](.github/)：Issue 表单、PR 模板、CODEOWNERS、工作流 |
 
 ## 5. 各内容类型的字段与写法
@@ -75,6 +76,7 @@ Issue 表单用于向维护者反馈、建议具体修改或分享经验：
 | 内容 | 按哪份规范填写 |
 | --- | --- |
 | 学习指南 | [指南字段与新增流程](docs/CONTENT-GUIDE.md#3-学习指南-frontmatter)：登记目录 slug；`stage` 负责阶段归属，`order` 在指南集合内全局唯一 |
+| 文章与投稿 | [文章模板与规范](docs/CONTENT-GUIDE.md#0-从模板开始)：放进 `src/content/articles/`，无需登记目录或分类；字段参见 [`src/content/articles/_TEMPLATE.md`](src/content/articles/_TEMPLATE.md) |
 | 作品 | [作品示例规范](docs/CONTENT-GUIDE.md#4-作品示例-frontmatter)：仍保留 `status: example`，不写成真实学生投稿 |
 | 术语 | [术语写作规范](docs/CONTENT-GUIDE.md#5-术语表)：区分 AI 与延伸分支，正文由人规划起草；可选交互区块见模板 |
 | 工具 | [工具数据规范](docs/CONTENT-GUIDE.md#6-工具数据)：维护 TypeScript 数组，核对官方入口、来源与图标 |
@@ -138,8 +140,8 @@ npm run verify     # 类型检查、内容与文档校验、构建、测试、�
 | 位置 | 内容 | 谁维护 |
 | --- | --- | --- |
 | [CONTRIBUTORS.md](CONTRIBUTORS.md) | 站点级贡献名单与参考项目：记录参与方向、具体成果及来源 | 维护组，随贡献与资料更新 |
-| 指南 frontmatter `author` | 欢迎页与指南文章标题旁的公开作者署名，可用笔名 | 作者与维护者 |
-| 内容页 frontmatter `contributors` | 单篇指南 / 术语 / 作品的贡献者代称（≤ 5 个）；术语与作品在页面底部显示，指南保留在源码中 | 该内容的贡献者与审校人 |
+| 指南 / 文章 frontmatter `author` | 欢迎页、指南与文章标题旁的公开作者署名，可用笔名 | 作者与维护者 |
+| 内容页 frontmatter `contributors` | 单篇指南 / 文章 / 术语 / 作品的贡献者代称（≤ 5 个）；术语与作品在页面底部显示，指南与文章保留在源码中 | 该内容的贡献者与审校人 |
 
 字段规则见 [docs/CONTENT-REVIEW.md](docs/CONTENT-REVIEW.md) 第 3.4 节。
 
@@ -195,4 +197,4 @@ chore: 更新依赖
 
 参考项目与借鉴范围集中记录在 [贡献与致谢](CONTRIBUTORS.md#参考项目与资料)。内容的事实依据仍需逐篇写进 `sources`，不能用项目致谢代替引用。
 
-M1 先通过 GitHub 接收经验投稿，核对复现步骤和署名后再入库。站内尚未开放投稿、评论或成员工作台，不把生成文本冒充真实经验。
+M1 先通过 GitHub 文章投稿表单接收实用教程与真实实践，核对复现步骤和署名后再入库。站内尚未开放投稿、评论或成员工作台，不把生成文本冒充真实经验。
