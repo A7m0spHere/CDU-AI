@@ -44,8 +44,10 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 
 ```text
 /
-├── guide/                  欢迎页与学习指南入口
-│   └── [slug]/             指南文章与待补充章节，标题旁提供文档编辑 Issue 入口
+├── guide/                  欢迎页与学习指南入门主线
+│   ├── [slug]/             入门主线章节，标题旁提供文档编辑 Issue 入口
+│   └── articles/           不设分类、随时更新的文章与同学投稿列表（支持页内标题筛选与投稿入口）
+│       └── [slug]/         单篇文章阅读页（Notion 风格排版 + 本页目录 + 近期文章）
 ├── glossary/               术语表（分支树筛选 + 现代词典目录，条目由内容集合生成）
 │   └── [id]/               单个术语的极简维基详解（定义、机制、边界与词条互链）
 ├── tools/                  工具资源（桌面侧栏筛选 + 目录搜索；手机端 App 图标网格与底部详情抽屉）
@@ -102,7 +104,8 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 
 | 集合 | 路径 | 用途 | 关键字段 |
 | --- | --- | --- | --- |
-| `guide` | `src/content/guide/*.md` | 学习模块 | title, summary, stage, order, outcome, forWho, author, aiAssistant, updated, sources, tools, tags, reviewed, reviewedBy, needsUpdate, basis, aiUsage, testedOn, testedEnvironment, contributors |
+| `guide` | `src/content/guide/*.md` | 入门主线模块 | title, summary, stage, order, outcome, forWho, author, aiAssistant, updated, sources, tools, tags, reviewed, reviewedBy, needsUpdate, basis, aiUsage, testedOn, testedEnvironment, contributors |
+| `articles` | `src/content/articles/*.md` | 随时更新的文章与同学投稿 | title, summary, author, aiAssistant, community, updated, sources, tools, tags, 以及通用审校字段（无需登记目录与 order） |
 | `works` | `src/content/works/*.md` | 作品示例/未来投稿 | title, summary, category, format, tools, prompt, effort, status, updated, 以及通用审校字段 |
 | `glossary` | `src/content/glossary/*.md` | 术语词条 | term, en, category, definition, example, order, related, sources, updated, 以及通用审校字段 |
 
@@ -184,7 +187,7 @@ frontmatter 的字段定义、默认值与审校跨字段规则集中在 [`src/l
 
 1. 计划招募 3–5 名内容维护者，分批复审术语并记录事实依据。
 2. 先补课程学习指南，按真实任务改进搜索。跨专业示例保留 8–12 个的规划目标。
-3. 用 GitHub 经验投稿表单接收素材，复做步骤，核对署名与授权后通过 PR 入库。
+3. 用 GitHub 文章投稿表单接收实用教程与真实实践素材，复做步骤，核对署名与授权后通过 PR 入库。
 4. 社区功能继续关闭，后续根据内容和维护条件评估。
 
 ### M2：社区试运行

@@ -24,7 +24,11 @@ const groups = guideNavGroups.map((group) => ({
     return {
       label: entry?.data.title ?? item.label,
       hint: item.hint,
-      badge: planned ? '待补充' : item.optional ? '可选读' : undefined,
+      badge: planned
+        ? '待补充'
+        : item.optional
+          ? '可选'
+          : undefined,
       slug: item.slug,
       href: item.slug ? `/guide/${item.slug}/` : item.href,
       active: Boolean(item.slug && item.slug === currentId) || Boolean(item.href === '/guide/' && !currentId),
@@ -35,13 +39,12 @@ const groups = guideNavGroups.map((group) => ({
   }),
 }));
 
-// 当前文章所在分组默认展开；在目录首页则全部展开，方便一眼看完结构。
-const currentGroupId = groups.find((group) => group.items.some((item) => item.active))?.id;
-const shouldOpen = (groupId: string) => (currentGroupId ? groupId === currentGroupId : true);
+// 入门主线精简为两组共 7 篇，默认展开方便随时定位，仍可手动收起。
+const shouldOpen = (_groupId: string) => true;
 const publishedCount = modules.length;
 ---
 
-<nav class="guide-nav" aria-label="学习指南目录">
+<nav class="guide-nav" aria-label="入门指南目录">
   {groups.map((group) => (
     <details
       class="guide-nav__group"

@@ -57,7 +57,10 @@ const AUTO_HOSTS = [
   // 留给已经写完的章节。
   '.guide-nav__summary',
   '.guide-nav ul a:not([data-planned])',
+  '.guide-mode-switch__item',
   '.guide-sidebar__foot a',
+  '.articles-submit-btn',
+  '.article-row',
 ];
 
 const SELECTOR = ['[data-glow-host]', ...AUTO_HOSTS].join(',');

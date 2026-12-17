@@ -15,6 +15,15 @@ const guide = defineCollection({
 });
 
 /**
+ * 随时更新的文章与同学投稿：不设分类，也不需要登记目录或编排序号。
+ * 新增文章只需在 src/content/articles/ 下放一个 .md 文件，页面自动按更新时间倒序展示。
+ */
+const articles = defineCollection({
+  loader: glob({ pattern: '**/[!_]*.md', base: './src/content/articles' }),
+  schema: CONTENT_TYPES.articles.schema.superRefine(refineReview),
+});
+
+/**
  * 作品内容集合只收明确标注的「策划示例」。赛事模板与授权作品由 showcase.ts 维护。
  * 未来接入真实投稿时，把 status 改为 community，并补充作者与授权字段即可。
  */
@@ -34,4 +43,4 @@ const glossary = defineCollection({
     .superRefine(refineReview),
 });
 
-export const collections = { guide, works, glossary };
+export const collections = { guide, articles, works, glossary };

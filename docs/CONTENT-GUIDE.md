@@ -6,13 +6,14 @@
 
 新增指南、作品或术语时，从相应目录的 `_TEMPLATE.md` 写作模板开始：
 
-- `src/content/guide/_TEMPLATE.md`：学习指南模板
+- `src/content/guide/_TEMPLATE.md`：入门主线指南模板
+- `src/content/articles/_TEMPLATE.md`：随时更新的文章与同学投稿模板（不设分类、无需登记目录）
 - `src/content/works/_TEMPLATE.md`：作品示例模板
 - `src/content/glossary/_TEMPLATE.md`：术语模板
 
 复制模板 → 去掉文件名开头的下划线并改成正式文件名 → 按注释填写 frontmatter 与正文。**以 `_` 开头的文件不会作为内容集合条目加载**，可以作为草稿模板长期保留。指南首页正文是例外：[`src/content/guide/_HOME.md`](../src/content/guide/_HOME.md) 由 `/guide/` 页面直接导入，不生成独立文章路由，也不套用普通指南的 frontmatter。首页不新增审核信息栏，审核方式与记录保存在 GitHub，见[独立页面正文的审核规则](CONTENT-REVIEW.md#指南首页与独立页面正文)。
 
-新增指南时，还需在 [`src/data/guide-nav.ts`](../src/data/guide-nav.ts) 登记相同的 slug 与目录分组；只创建 Markdown 文件而未登记会被内容检查器拒绝。
+新增入门指南时，还需在 [`src/data/guide-nav.ts`](../src/data/guide-nav.ts) 登记相同的 slug 与目录分组；只创建 Markdown 文件而未登记会被内容检查器拒绝。**随时更新的文章或同学投稿**直接放在 `src/content/articles/`，不需要在 `guide-nav.ts` 登记，也不需要分配分类或 `order`，构建后自动按 `updated` 倒序展示于 `/guide/articles/`。
 
 ## 1. 三条底线
 

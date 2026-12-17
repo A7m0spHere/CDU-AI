@@ -13,18 +13,14 @@
 
 export type GuideNavGroupId =
   | 'start-here'
-  | 'getting-started'
-  | 'tasks'
-  | 'agent-advanced'
-  | 'cases'
-  | 'resources';
+  | 'getting-started';
 
 export interface GuideNavItem {
   /** 侧边栏显示名；文章存在时以文章 frontmatter 的 title 为准 */
   label: string;
   /** 文章 slug（对应 src/content/guide/<slug>.md）；与 href 二选一 */
   slug?: string;
-  /** 站内固定路由（非文章条目，如工具页、术语表） */
+  /** 站内固定路由（非文章条目，如指南首页） */
   href?: string;
   /** 可选备注，仅在规划条目上展示 */
   hint?: string;
@@ -47,12 +43,18 @@ export const guideHome = {
   description: '成都大学计算机协会 AI 方向发起的学习网站，分享面向同学的 AI 知识和实践经验。',
 } as const;
 
+export const guideArticlesHome = {
+  title: '文章',
+  href: '/guide/articles/',
+  description: '不设分类、随时更新的 AI 实用教程、使用感悟与同学投稿，按标题按需选读。',
+} as const;
+
 export const guideNavGroups: GuideNavGroup[] = [
   {
     id: 'start-here',
     index: '01',
-    label: '先从这里开始',
-    description: '了解 CDU AI，找到自己感兴趣的起点。',
+    label: '入门起点',
+    description: '了解 CDU AI 与基础认知，找到自己的学习起点。',
     items: [
       { label: guideHome.title, href: guideHome.href },
       { label: '这份指南适合谁', slug: 'who-is-this-for', hint: '写给谁、不写给谁' },
@@ -62,64 +64,13 @@ export const guideNavGroups: GuideNavGroup[] = [
   {
     id: 'getting-started',
     index: '02',
-    label: '认识并开始使用 Agent',
-    description: '先了解 Agent，再选择工具并完成第一次实践。',
+    label: '上手与核验',
+    description: '认识 Agent，完成第一次实践，并掌握任务描述、权限控制与资料核验。',
     items: [
       { label: '从 Chat AI 到 Agent', slug: 'chat-ai-to-agent' },
       { label: '第一次使用 Agent', slug: 'first-agent' },
       { label: '提示词撰写思路', slug: 'task-description' },
       { label: '权限与结果检查', slug: 'permissions-and-review' },
-    ],
-  },
-  {
-    id: 'tasks',
-    index: '03',
-    label: 'AI 能帮你做什么',
-    description: '按真实校园任务划分：查资料、学课程、写文档、做素材、整文件、做小工具。',
-    items: [
-      { label: '资料检索', slug: 'research-and-sources' },
-      { label: '课程学习', slug: 'coursework-study' },
-      { label: '文档与表格', slug: 'docs-and-sheets' },
-      { label: '多模态创作', slug: 'multimodal-creation' },
-      { label: '文件整理', slug: 'file-organizing' },
-      { label: '制作小工具', slug: 'build-small-tools' },
-    ],
-  },
-  {
-    id: 'agent-advanced',
-    index: '04',
-    label: '进一步了解 Agent',
-    description: '在入门认知和实践的基础上，深入运行机制与扩展能力。',
-    items: [
-      { label: '执行原理', slug: 'agent-how-it-works' },
-      { label: '工作流', slug: 'workflow' },
-      { label: 'Skill', slug: 'skill' },
-      { label: 'MCP', slug: 'mcp' },
-      { label: '自动化', slug: 'automation' },
-    ],
-  },
-  {
-    id: 'cases',
-    index: '05',
-    label: '跟着案例实践',
-    description: '完成多步骤的综合任务，经历协作、测试、迭代与复盘。',
-    items: [
-      { label: 'CDU 图书馆荐书 Skill', slug: 'case-library-book-skill' },
-      { label: '学习资料整理', slug: 'case-study-materials' },
-      { label: '小项目实践', slug: 'case-mini-project' },
-      { label: '失败与复盘', slug: 'case-retrospective' },
-    ],
-  },
-  {
-    id: 'resources',
-    index: '06',
-    label: '资源与交流',
-    description: '读完想继续找工具、查术语、看案例，或参与共建。',
-    items: [
-      { label: 'AI 工具', href: '/tools/' },
-      { label: '术语表', href: '/glossary/' },
-      { label: '作品案例', href: '/works/' },
-      { label: '内容共建', href: '/about/#contribute' },
     ],
   },
 ];

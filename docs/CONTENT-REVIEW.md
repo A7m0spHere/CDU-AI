@@ -191,7 +191,7 @@ reviewNote: "正文步骤已调整，等待重新审核"
 
 - 工具目录当前继续使用 TypeScript 数据，不以迁移 Markdown 作为接入前提。未来若统一展示审校状态，需先明确字段含义与迁移方案，避免与工具现有的 `basis: official | docs | community` 混用。
 - 内容与页面数量的回归检查已从内容目录推导；后续新增集合或字段时，同步维护 schema、内容检查器与测试。
-- GitHub 可接收经验投稿。将来如开放站内作品投稿，再补充作者授权与撤稿流程等字段，不提前收集个人信息。
+- GitHub 可通过文章投稿表单接收实用教程与真实实践投稿。将来如开放站内作品投稿，再补充作者授权与撤稿流程等字段，不提前收集个人信息。
 
 ## 10. 指南录入记录
 
@@ -232,7 +232,7 @@ reviewNote: "正文步骤已调整，等待重新审核"
 
 ### 2026-11-22 资料检索
 
-- [资料检索：从 AI 回答找到原始依据](../src/content/guide/research-and-sources.md) 上线于 `/guide/research-and-sources/`，归入 `make` 阶段，集合顺序为 7。正文署名为 `A7m0spHere`，AI 协作标注为 `GPT`。
+- [资料检索：从 AI 回答找到原始依据](../src/content/articles/research-and-sources.md) 原上线于 `/guide/research-and-sources/`（后迁入文章区 `/guide/articles/research-and-sources/`），原归入 `make` 阶段，集合顺序为 7。正文署名为 `A7m0spHere`，AI 协作标注为 `GPT`。
 - 文章以公开教学通知为检索练习，示范核对发布单位、日期和原文依据。正文链接到成都大学官网，`sources` 为空。元信息记录为 `basis: teaching-example`、`aiUsage: drafted`。
 - 以初稿入库。正文范围与示例待负责人核对后补签。
 
@@ -252,4 +252,4 @@ reviewNote: "正文步骤已调整，等待重新审核"
 | [第一次使用 Agent](../src/content/guide/first-agent.md) | 中性化工具比较与额度说明，补充 DSH 与 ZCode 安全确认来源及权限说明抽屉，A7m 确认现行正文与全部实操截图复核通过 | 未在目标环境重新逐一实机安装；工具额度与安装步骤以官方最新说明为准 |
 | [提示词撰写思路](../src/content/guide/task-description.md) | AI 辅助初审，更新 OpenAI 官方指南链接并收窄表述边界，A7m 确认复核通过 | 未逐一实测不同模型对示例提示词的执行成功率 |
 | [权限与结果检查](../src/content/guide/permissions-and-review.md) | AI 辅助初审，修正 Git 分支存档、`.gitignore` 与历史敏感数据检查说明并补充 Git / GitHub 官方来源，A7m 确认复核通过 | 未覆盖所有操作系统与工具版本的具体权限行为 |
-| [资料检索](../src/content/guide/research-and-sources.md) | AI 辅助初审并抽查成都大学官网公开入口，A7m 按教学练习范围确认复核通过 | 未覆盖需登录访问的课程材料，未做多模型检索对照 |
+| [资料检索](../src/content/articles/research-and-sources.md) | AI 辅助初审并抽查成都大学官网公开入口，A7m 按教学练习范围确认复核通过（后迁入文章区待复审） | 未覆盖需登录访问的课程材料，未做多模型检索对照 |

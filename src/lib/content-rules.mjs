@@ -154,6 +154,24 @@ export const CONTENT_TYPES = {
     tools: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
   }),
+  articles: defineContentType({
+    title: z.string(),
+    summary: z.string(),
+    author: z.string().trim().min(1).max(80).optional(),
+    aiAssistant: z.string().trim().min(1).max(80).optional(),
+    community: z.boolean().default(false),
+    updated: isoDate,
+    sources: z
+      .array(
+        z.object({
+          title: z.string(),
+          url: sourceUrl,
+        }),
+      )
+      .default([]),
+    tools: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+  }),
   works: defineContentType({
     title: z.string(),
     summary: z.string(),

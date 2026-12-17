@@ -15,7 +15,7 @@ import { archivedChallenges } from '../data/challenge-archive';
 import { challengeArchivePath, getChallengePhase } from '../lib/challenge-phase';
 
 interface SearchItem {
-  type: '指南' | '章节' | '工具' | '作品' | '术语' | '页面';
+  type: '指南' | '文章' | '章节' | '工具' | '作品' | '术语' | '页面';
   title: string;
   description: string;
   href: string;
@@ -62,6 +62,9 @@ function splitSections(body: string): { title: string; text: string }[] {
 
 export const GET: APIRoute = async () => {
   const guides = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
+  const articles = (await getCollection('articles')).sort((a, b) =>
+    b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id),
+  );
   const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
   const glossary = await getCollection('glossary');
   const categoryName = (id: string) => toolCategories.find((category) => category.id === id)?.name ?? '';
@@ -78,6 +81,13 @@ export const GET: APIRoute = async () => {
       type: '页面',
       ...guideHome,
       keywords: '欢迎 站点介绍 学习指南 入门 AI',
+    },
+    {
+      type: '页面',
+      title: '文章 · 随时更新与同学投稿',
+      description: '不设分类的 AI 实用教程、使用感悟与同学投稿，按标题按需选读。',
+      href: '/guide/articles/',
+      keywords: '文章 专栏 心得 感悟 教程 投稿 实践 随时更新',
     },
     {
       type: '页面',
@@ -223,6 +233,19 @@ export const GET: APIRoute = async () => {
       href: `/guide/${guide.id.replace(/\.md$/, '')}/`,
       keywords: [guide.data.stage, guide.data.level, ...guide.data.tags, ...guide.data.tools].join(' '),
     })),
+    ...articles.map((article) => ({
+      type: '文章' as const,
+      title: article.data.title,
+      description: article.data.summary,
+      aliases: scenarioQueries('article', article.id.replace(/\.md$/, '')),
+      href: `/guide/articles/${article.id.replace(/\.md$/, '')}/`,
+      keywords: [
+        article.data.author ?? '',
+        article.data.community ? '投稿 同学投稿' : '',
+        ...article.data.tags,
+        ...article.data.tools,
+      ].join(' ').trim(),
+    })),
     ...works.map((work) => ({
       type: '作品' as const,
       title: work.data.title,
@@ -276,7 +299,7 @@ export const GET: APIRoute = async () => {
     }
   }
 
-  async function appendSections<C extends 'guide' | 'works'>(entries: CollectionEntry<C>[], basePath: string) {
+  async function appendSections<C extends 'guide' | 'articles' | 'works'>(entries: CollectionEntry<C>[], basePath: string) {
     for (const entry of entries) {
       const { headings } = await render(entry);
       appendBodySections(entry.body ?? '', entry.data.title, basePath + '/' + entry.id.replace(/\.md$/, '') + '/', headings);
@@ -285,6 +308,7 @@ export const GET: APIRoute = async () => {
 
   appendBodySections(guideHomeBody, guideHome.title, guideHome.href, getGuideHomeHeadings());
   await appendSections(guides, '/guide');
+  await appendSections(articles, '/guide/articles');
   await appendSections(works, '/works');
 
   return new Response(JSON.stringify(items), {

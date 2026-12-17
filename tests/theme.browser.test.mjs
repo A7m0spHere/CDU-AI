@@ -465,12 +465,12 @@ test('全站搜索保护中文输入法，章节结果可用键盘打开并落�
   assert.equal(await page.evaluate(() => Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))), true);
 });
 
-test('首页继续学习只指向已有正文，忽略占位章节和失效记录', async t => {
+test('首页继续学习只指向已有入门正文，忽略文章列表页和失效记录', async t => {
   const page = await setup(t);
   const action = page.locator('[data-resume-guide]');
   assert.equal(await action.getAttribute('href'), '/guide/');
   await page.goto(origin + '/guide/task-description/');
-  await page.goto(origin + '/guide/coursework-study/');
+  await page.goto(origin + '/guide/articles/');
   await page.goto(origin);
   await ready(page);
   assert.equal(await action.getAttribute('href'), '/guide/task-description/');
@@ -1253,10 +1253,19 @@ test('指南首页正文和底色跟随浅色、深色及自定义主题，刷�
       probe.remove();
       return value;
     };
+    const proseStrong = () => {
+      const prose = document.querySelector('.guide-home-prose');
+      const probe = document.createElement('strong');
+      prose.append(probe);
+      const value = getComputedStyle(probe).color;
+      probe.remove();
+      return value;
+    };
     return {
       body: color('.guide-home-prose'),
       heading: color('.guide-home-paper h1'),
-      strong: color('.guide-home-prose strong'),
+      subheading: color('.guide-home-prose h2'),
+      strong: proseStrong(),
       paper: getComputedStyle(document.querySelector('.guide-home-paper')).backgroundColor,
       expectedBody: resolve('--ink-soft'),
       expectedHeading: resolve('--ink'),
@@ -1267,6 +1276,7 @@ test('指南首页正文和底色跟随浅色、深色及自定义主题，刷�
     const colors = await palette();
     assert.equal(colors.body, colors.expectedBody);
     assert.equal(colors.heading, colors.expectedHeading);
+    assert.equal(colors.subheading, colors.expectedHeading);
     assert.equal(colors.strong, colors.expectedHeading);
     assert.equal(colors.paper, colors.expectedPaper);
     return colors;
@@ -1345,9 +1355,9 @@ test('正文目录只在符合指针和宽度条件的桌面端显示', async t 
     await page.goto(origin + route);
     assert.equal(await toc.count(), 0, route + ' 不应渲染空目录');
   }
-  // 「资料检索」已从规划占位页变为正式正文，应渲染目录。
-  await page.goto(origin + '/guide/research-and-sources/');
-  assert.equal(await toc.count(), 1, '已发布的资料检索指南应显示正文目录');
+  // 迁入文章区的资料查证文章同样应渲染右侧目录。
+  await page.goto(origin + '/guide/articles/research-and-sources/');
+  assert.equal(await toc.count(), 1, '已发布的文章应显示正文目录');
 });
 
 test('指南样式中代码底色、文字和注释色实际生效，切回内置主题恢复高亮', async t => {
@@ -1377,7 +1387,7 @@ test('首页五张场景循环独立换卡，键盘与拖动可用，短拖动�
   const titles = () => page.locator('[data-scenario-card]:not([inert]) h3').allTextContents();
   assert.deepEqual(await titles(), ['查资料', '做 PPT', '写代码']);
   assert.equal(await groups.first().getByRole('link').count(), 2);
-  assert.equal(await groups.first().getByRole('link', { name: /学资料检索/ }).getAttribute('href'), '/guide/research-and-sources/');
+  assert.equal(await groups.first().getByRole('link', { name: /学资料检索/ }).getAttribute('href'), '/guide/articles/research-and-sources/');
   assert.equal(await groups.nth(1).getByRole('link').getAttribute('href'), '/tools/?q=' + encodeURIComponent('做 PPT'));
 
   const first = groups.first();
@@ -2948,7 +2958,7 @@ test('学习指南侧栏的分组标题与条目也接上同一束光', async t 
 
   const summaries = page.locator('.guide-nav__summary');
   const summaryCount = await summaries.count();
-  assert.ok(summaryCount >= 4, '侧栏分组标题应成排出现');
+  assert.ok(summaryCount >= 2, '侧栏分组标题应成排出现');
   const coveredSummaries = await summaries.evaluateAll(els => els.filter(el => el.hasAttribute('data-glow-host') && el.querySelectorAll(':scope > .hover-glow').length === 1).length);
   assert.equal(coveredSummaries, summaryCount, '每个分组标题都要有光层');
 
@@ -2977,15 +2987,15 @@ test('学习指南侧栏的分组标题与条目也接上同一束光', async t 
   const footLink = page.locator('.guide-sidebar__foot a').first();
   assert.equal(await footLink.evaluate(el => el.querySelectorAll(':scope > .hover-glow').length), 1, '侧栏底部链接也要有光层');
 
-  // 只有占位页的「待补充」章节不接管光效：光读起来像「这里有内容」，
-  // 留给已经写完的章节。它们现在是可点的链接（data-planned="true"），但保持无光。
+  // 如果未来新增了「待补充」占位章节，占位页链接不应接管光效。
   const planned = page.locator('.guide-nav ul a[data-planned="true"]');
-  assert.ok(await planned.count() > 0, '目录里应仍有待补充章节');
-  assert.equal(
-    await planned.evaluateAll(els => els.filter(el => el.hasAttribute('data-glow-host')).length),
-    0,
-    '待补充章节是占位页，不应接光',
-  );
+  if (await planned.count() > 0) {
+    assert.equal(
+      await planned.evaluateAll(els => els.filter(el => el.hasAttribute('data-glow-host')).length),
+      0,
+      '待补充章节是占位页，不应接光',
+    );
+  }
 });
 
 
@@ -3535,4 +3545,48 @@ test('参考资料超过 2 条时默认折叠为下拉框并支持键盘与无 J
   await noJsDetails.locator('> summary').click();
   assert.equal(await noJsDetails.evaluate(el => el.open), true);
   assert.equal(await noJsDetails.locator('.page-sources__link').first().isVisible(), true);
+});
+
+test('文章区支持标题即时筛选、空结果恢复、手机无溢出并可进入正文返回列表', async t => {
+  const page = await setup(t);
+  await page.goto(origin + '/guide/articles/');
+  await ready(page);
+
+  assert.equal(await page.locator('.guide-sidebar, .guide-mobile-nav').count(), 0, '文章页不应出现入门目录');
+  const submitNote = page.locator('[data-articles-submit-note]');
+  assert.equal(await submitNote.evaluate(el => el.open), false, '投稿说明应默认折叠');
+  await submitNote.locator('> summary').click();
+  assert.equal(await submitNote.evaluate(el => el.open), true, '投稿说明应可展开');
+
+  const items = page.locator('[data-article-item]');
+  const total = await items.count();
+  assert.ok(total >= 3, '文章区应展示已发布文章');
+
+  const input = page.locator('[data-articles-search]');
+  await input.fill('AI 味');
+  assert.equal(await page.locator('[data-article-item]:not([hidden])').count(), 1, '按标题关键词应筛出对应文章');
+  assert.match(await page.locator('[data-articles-count]').innerText(), /匹配 1/);
+
+  await input.fill('不存在的测试词xyz');
+  assert.equal(await page.locator('[data-article-item]:not([hidden])').count(), 0);
+  assert.equal(await page.locator('[data-articles-empty]').isVisible(), true);
+  await page.locator('[data-articles-reset]').click();
+  assert.equal(await page.locator('[data-article-item]:not([hidden])').count(), total);
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px 不应横向溢出`);
+  }
+
+  await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
+  await page.locator('.article-row').first().click();
+  await page.waitForURL(url => url.pathname.startsWith('/guide/articles/') && url.pathname !== '/guide/articles/');
+  await page.waitForLoadState('load');
+  await ready(page);
+  assert.equal(await page.locator('.article-back-link').isVisible(), true);
+  await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
+  await page.locator('.article-back-link').click();
+  await page.waitForURL(url => url.pathname === '/guide/articles/');
+  await page.waitForLoadState('load');
+  await ready(page);
 });

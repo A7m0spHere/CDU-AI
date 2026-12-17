@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import { guideArticlesHome } from '../data/guide-nav';
+
+interface Props {
+  section?: 'guide' | 'articles';
+  standalone?: boolean;
+  isGuideHome?: boolean;
+  isArticlesHome?: boolean;
+}
+
+const {
+  section = 'guide',
+  standalone = false,
+  isGuideHome = false,
+  isArticlesHome = false,
+} = Astro.props;
+
+const articleCount = (await getCollection('articles')).length;
+---
+
+<div
+  class:list={['guide-mode-switch', { 'guide-mode-switch--standalone': standalone }]}
+  role="group"
+  aria-label="阅读分区切换"
+>
+  <a
+    class:list={['guide-mode-switch__item', { 'is-active': section === 'guide' }]}
+    href="/guide/"
+    aria-current={isGuideHome ? 'page' : undefined}
+  >
+    <span>入门</span>
+  </a>
+  <a
+    class:list={['guide-mode-switch__item', { 'is-active': section === 'articles' }]}
+    href={guideArticlesHome.href}
+    aria-current={isArticlesHome ? 'page' : undefined}
+  >
+    <span>文章</span>
+    {articleCount > 0 && <span class="guide-mode-switch__count mono">{articleCount}</span>}
+  </a>
+</div>

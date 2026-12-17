@@ -61,12 +61,13 @@ interface ScenarioDestination {
   aliases: string[];
   tools: string[];
   guide?: { slug: string; label: string };
+  article?: { slug: string; label: string };
 }
 
 const destinations: Record<ScenarioArt, ScenarioDestination> = {
   research: {
     aliases: ['资料检索', '找资料', '搜资料'], tools: ['metaso', 'perplexity'],
-    guide: { slug: 'research-and-sources', label: '学资料检索' },
+    article: { slug: 'research-and-sources', label: '学资料检索' },
   },
   reading: { aliases: ['阅读论文', '论文阅读', '看论文'], tools: ['notebooklm', 'immersive-translate', 'zotero', 'mineru'] },
   science: { aliases: ['查文献', '找论文', '论文检索'], tools: ['elicit', 'consensus', 'zotero'] },
@@ -94,16 +95,23 @@ const scenarios = homeScenarioStacks.flatMap(stack => stack.cards.map(card => ({
   ...card, ...destinations[card.art],
 })));
 
-export function scenarioQueries(kind: 'tool' | 'guide', id: string) {
+export function scenarioQueries(kind: 'tool' | 'guide' | 'article', id: string) {
   return scenarios
-    .filter(item => kind === 'tool' ? item.tools.includes(id) : item.guide?.slug === id)
+    .filter(item =>
+      kind === 'tool'
+        ? item.tools.includes(id)
+        : kind === 'article'
+          ? item.article?.slug === id
+          : item.guide?.slug === id,
+    )
     .flatMap(item => [item.title, ...item.aliases]);
 }
 
 export function scenarioLinks(card: Scenario) {
-  const { guide, tools } = destinations[card.art];
+  const { guide, article, tools } = destinations[card.art];
   return [
     ...(guide ? [{ href: '/guide/' + guide.slug + '/', label: guide.label }] : []),
+    ...(article ? [{ href: '/guide/articles/' + article.slug + '/', label: article.label }] : []),
     ...(tools.length ? [{ href: '/tools/?q=' + encodeURIComponent(card.title), label: '查看工具' }] : []),
   ];
 }

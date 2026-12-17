@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+import GuideModeSwitch from './GuideModeSwitch.astro';
 import GuideNav from './GuideNav.astro';
 import Icon from './Icon.astro';
 
@@ -7,13 +9,17 @@ interface Props {
 }
 
 const { currentId } = Astro.props;
+const guideCount = (await getCollection('guide')).length + 1;
 ---
 
-<details class="guide-mobile-nav" id="guide-mobile-nav" data-guide-mobile-nav>
-  <summary>
-    <span>目录</span>
-    <span class="guide-mobile-nav__hint">6 个分组</span>
-    <Icon name="chevron-down" size={16} />
-  </summary>
-  <GuideNav currentId={currentId} />
-</details>
+<div class="guide-mobile-bar">
+  <GuideModeSwitch section="guide" isGuideHome={!currentId} />
+  <details class="guide-mobile-nav" id="guide-mobile-nav" data-guide-mobile-nav>
+    <summary>
+      <span>入门目录</span>
+      <span class="guide-mobile-nav__hint">共 {guideCount} 篇</span>
+      <Icon name="chevron-down" size={16} />
+    </summary>
+    <GuideNav currentId={currentId} />
+  </details>
+</div>
