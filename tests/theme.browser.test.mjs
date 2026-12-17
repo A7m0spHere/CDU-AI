@@ -2948,7 +2948,7 @@ test('学习指南侧栏的分组标题与条目也接上同一束光', async t 
 
   const summaries = page.locator('.guide-nav__summary');
   const summaryCount = await summaries.count();
-  assert.ok(summaryCount >= 3, '侧栏分组标题应成排出现');
+  assert.ok(summaryCount >= 2, '侧栏分组标题应成排出现');
   const coveredSummaries = await summaries.evaluateAll(els => els.filter(el => el.hasAttribute('data-glow-host') && el.querySelectorAll(':scope > .hover-glow').length === 1).length);
   assert.equal(coveredSummaries, summaryCount, '每个分组标题都要有光层');
 

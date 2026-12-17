@@ -1,5 +1,6 @@
 ---
 import GuideNav from './GuideNav.astro';
+import Icon from './Icon.astro';
 import { repository } from '../data/site';
 
 interface Props {
@@ -13,15 +14,23 @@ const { currentId, section = 'guide' } = Astro.props;
 <aside class="guide-sidebar" aria-label="学习指南目录">
   <div class="guide-sidebar__head">
     <span class="mono">学习指南</span>
-    <p class="guide-sidebar__title">入门与文章</p>
   </div>
   <GuideNav currentId={currentId} section={section} />
   <div class="guide-sidebar__foot">
-    <a href={`${repository.url}/issues/new?template=article-submission.yml`} target="_blank" rel="noopener noreferrer">
-      投稿文章
+    <a
+      class="guide-sidebar__submit"
+      href={`${repository.url}/issues/new?template=article-submission.yml`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Icon name="pen" size={13} />
+      <span>投稿文章</span>
+      <Icon name="arrow-up-right" size={12} />
     </a>
-    <a href={`${repository.url}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">
-      贡献指南
-    </a>
+    <div class="guide-sidebar__links">
+      <a href="/tools/">AI 工具</a>
+      <a href="/glossary/">术语表</a>
+      <a href={`${repository.url}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">贡献指南</a>
+    </div>
   </div>
 </aside>

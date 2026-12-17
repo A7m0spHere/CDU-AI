@@ -936,15 +936,15 @@ test('学习指南目录与文章区：入门分组、随时更新的文章列�
   assert.ok(sidebarHtml.includes('class="guide-mode-switch"'), '侧边栏缺少入门与文章切换');
   assert.ok(sidebarHtml.includes('href="/guide/articles/"'), '侧边栏缺少文章区入口');
 
-  // 三个精简分组按规划顺序出现
-  const groupLabels = ['先从这里开始', '上手与核验', '扩展阅读与资源'];
+  // 两个精简入门分组按规划顺序出现（去除冗余的第三组折叠盒）
+  const groupLabels = ['入门起点', '上手与核验'];
   let cursor = -1;
   for (const label of groupLabels) {
     const at = sidebarHtml.indexOf(label);
     assert.ok(at > cursor, '侧边栏缺少分组或顺序不对：' + label);
     cursor = at;
   }
-  assert.equal((sidebarHtml.match(/class="guide-nav__group"/g) || []).length, 3, '侧边栏分组数量应为 3');
+  assert.equal((sidebarHtml.match(/class="guide-nav__group"/g) || []).length, 2, '侧边栏分组数量应为 2');
 
   // 已登记的入门章节与实际正文一致，不再堆积空占位页；如后续新增占位仍保持 noindex
   const registeredSlugs = loadGuideNavSlugsFromSource(navSource);

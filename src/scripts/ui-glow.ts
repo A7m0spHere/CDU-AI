@@ -59,6 +59,7 @@ const AUTO_HOSTS = [
   '.guide-nav ul a:not([data-planned])',
   '.guide-mode-switch__item',
   '.guide-sidebar__foot a',
+  '.articles-submit-btn',
   '.article-row',
 ];
 

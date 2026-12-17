@@ -13,15 +13,14 @@
 
 export type GuideNavGroupId =
   | 'start-here'
-  | 'getting-started'
-  | 'resources';
+  | 'getting-started';
 
 export interface GuideNavItem {
   /** 侧边栏显示名；文章存在时以文章 frontmatter 的 title 为准 */
   label: string;
   /** 文章 slug（对应 src/content/guide/<slug>.md）；与 href 二选一 */
   slug?: string;
-  /** 站内固定路由（非文章条目，如文章列表、工具页、术语表） */
+  /** 站内固定路由（非文章条目，如指南首页） */
   href?: string;
   /** 可选备注，仅在规划条目上展示 */
   hint?: string;
@@ -54,7 +53,7 @@ export const guideNavGroups: GuideNavGroup[] = [
   {
     id: 'start-here',
     index: '01',
-    label: '先从这里开始',
+    label: '入门起点',
     description: '了解 CDU AI 与基础认知，找到自己的学习起点。',
     items: [
       { label: guideHome.title, href: guideHome.href },
@@ -73,19 +72,6 @@ export const guideNavGroups: GuideNavGroup[] = [
       { label: '提示词撰写思路', slug: 'task-description' },
       { label: '权限与结果检查', slug: 'permissions-and-review' },
       { label: '资料检索', slug: 'research-and-sources' },
-    ],
-  },
-  {
-    id: 'resources',
-    index: '03',
-    label: '扩展阅读与资源',
-    description: '随时更新的实践文章与同学投稿，以及工具、术语、作品与共建入口。',
-    items: [
-      { label: '全部文章与投稿', href: guideArticlesHome.href },
-      { label: 'AI 工具', href: '/tools/' },
-      { label: '术语表', href: '/glossary/' },
-      { label: '作品案例', href: '/works/' },
-      { label: '内容共建', href: '/about/#contribute' },
     ],
   },
 ];
