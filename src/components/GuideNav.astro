@@ -1,18 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import { guideArticlesHome, guideNavGroups } from '../data/guide-nav';
+import { guideNavGroups } from '../data/guide-nav';
 import Icon from './Icon.astro';
 
 interface Props {
   currentId?: string;
-  section?: 'guide' | 'articles';
 }
 
-const { currentId, section = 'guide' } = Astro.props;
+const { currentId } = Astro.props;
 
 // 文章标题以 frontmatter 为准；没有对应文件的章节也可进入占位页。
 const modules = await getCollection('guide');
-const articles = await getCollection('articles');
 const slugOf = (id: string) => id.replace(/\.md$/, '');
 const bySlug = new Map(modules.map((module) => [slugOf(module.id), module]));
 
@@ -33,39 +31,20 @@ const groups = guideNavGroups.map((group) => ({
           : undefined,
       slug: item.slug,
       href: item.slug ? `/guide/${item.slug}/` : item.href,
-      active: section === 'guide'
-        && (Boolean(item.slug && item.slug === currentId) || Boolean(item.href === '/guide/' && !currentId)),
+      active: Boolean(item.slug && item.slug === currentId) || Boolean(item.href === '/guide/' && !currentId),
       planned,
-      // 只有指向指南之外的入口才标外链图标（指南首页与文章区都属于指南内部）
+      // 只有指向指南之外的入口才标外链图标（指南首页属于指南内部）
       external: Boolean(item.href && !item.slug && !item.href.startsWith('/guide/')),
     };
   }),
 }));
 
-// 入门主线精简为两组共 8 篇，默认展开方便随时定位，仍可手动收起。
+// 入门主线精简为两组共 7 篇，默认展开方便随时定位，仍可手动收起。
 const shouldOpen = (_groupId: string) => true;
 const publishedCount = modules.length;
 ---
 
-<nav class="guide-nav" aria-label="学习指南目录">
-  <div class="guide-mode-switch" role="group" aria-label="阅读分区切换">
-    <a
-      class:list={['guide-mode-switch__item', { 'is-active': section === 'guide' }]}
-      href="/guide/"
-      aria-current={section === 'guide' && !currentId ? 'page' : undefined}
-    >
-      <span>入门</span>
-    </a>
-    <a
-      class:list={['guide-mode-switch__item', { 'is-active': section === 'articles' }]}
-      href={guideArticlesHome.href}
-      aria-current={section === 'articles' ? 'page' : undefined}
-    >
-      <span>文章</span>
-      {articles.length > 0 && <span class="guide-mode-switch__count mono">{articles.length}</span>}
-    </a>
-  </div>
-
+<nav class="guide-nav" aria-label="入门指南目录">
   {groups.map((group) => (
     <details
       class="guide-nav__group"

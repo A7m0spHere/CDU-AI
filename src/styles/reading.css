@@ -272,10 +272,17 @@
   color: var(--brand);
 }
 
-/* Mobile directory */
-.guide-mobile-nav {
+/* Mobile directory + standalone mode switcher */
+.guide-mobile-bar {
   display: none;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.guide-mobile-bar .guide-mode-switch {
+  margin-bottom: 0.65rem;
+}
+
+.guide-mobile-nav {
   scroll-margin-top: calc(var(--header-h) + 0.75rem);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1535,13 +1542,13 @@
     transition: none;
   }
 }
-/* 学习指南：≤900px 隐藏桌面侧边栏，改用抽屉式目录 */
+/* 学习指南：≤900px 隐藏桌面侧边栏，改用顶置切换条 + 入门抽屉目录 */
 @media (max-width: 900px) {
   .guide-doc-layout .guide-sidebar {
     display: none;
   }
 
-  .guide-mobile-nav {
+  .guide-mobile-bar {
     display: block;
   }
 }
@@ -1647,8 +1654,22 @@
   color: var(--brand);
 }
 
+.guide-mode-switch--standalone {
+  max-width: 15.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.articles-shell {
+  max-width: 820px;
+}
+
+.articles-shell--detail {
+  max-width: 1020px;
+}
+
 .articles-page .wiki-main {
   max-width: 740px;
+  margin-inline: auto;
 }
 
 .articles-head {
@@ -1715,42 +1736,84 @@
   outline-offset: 2px;
 }
 
-/* 轻对比投稿引导带：用极淡主题柔底与细边呼应主按钮，不喧宾夺主 */
-.articles-submit-bar {
+/* 默认折叠的投稿说明：中性色边框与柔底，不使用强调色 */
+.articles-submit-note {
+  margin-bottom: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.articles-submit-note__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.45rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 540;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.articles-submit-note__summary::-webkit-details-marker {
+  display: none;
+}
+
+.articles-submit-note__summary:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.articles-submit-note__chevron {
+  margin-left: auto;
+  color: var(--faint);
+  transition: transform var(--dur-fast) ease;
+}
+
+.articles-submit-note[open] .articles-submit-note__chevron {
+  transform: rotate(180deg);
+}
+
+.articles-submit-note__body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem 1rem;
-  margin-bottom: 1.35rem;
-  padding: 0.7rem 0.95rem;
-  border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line));
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--brand-soft) 72%, var(--surface));
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0.85rem 0.8rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface-muted);
+  border-radius: 0 0 8px 8px;
 }
 
-.articles-submit-bar__text {
+.articles-submit-note__body p {
   margin: 0;
-  color: var(--ink-soft);
+  flex: 1 1 20rem;
+  color: var(--muted);
   font-size: 0.8rem;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
-.articles-submit-bar__link {
+.articles-submit-note__link {
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
   flex: none;
-  color: var(--brand);
+  color: var(--ink-soft);
   font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.22em;
   white-space: nowrap;
 }
 
-.articles-submit-bar__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.articles-submit-note__link:hover {
+  color: var(--ink);
 }
 
 /* 通透单行筛选栏 */
@@ -2154,6 +2217,11 @@
 }
 
 @media (max-width: 600px) {
+  .guide-mode-switch--standalone {
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
   .articles-head {
     align-items: flex-start;
   }
@@ -2182,6 +2250,8 @@
   .guide-mode-switch__item,
   .guide-sidebar__submit,
   .articles-submit-btn,
+  .articles-submit-note__summary,
+  .articles-submit-note__chevron,
   .article-row,
   .article-row__title,
   .article-row__arrow,

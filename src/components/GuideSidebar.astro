@@ -1,21 +1,22 @@
 ---
+import GuideModeSwitch from './GuideModeSwitch.astro';
 import GuideNav from './GuideNav.astro';
 import Icon from './Icon.astro';
 import { repository } from '../data/site';
 
 interface Props {
   currentId?: string;
-  section?: 'guide' | 'articles';
 }
 
-const { currentId, section = 'guide' } = Astro.props;
+const { currentId } = Astro.props;
 ---
 
 <aside class="guide-sidebar" aria-label="学习指南目录">
   <div class="guide-sidebar__head">
     <span class="mono">学习指南/文章</span>
   </div>
-  <GuideNav currentId={currentId} section={section} />
+  <GuideModeSwitch section="guide" isGuideHome={!currentId} />
+  <GuideNav currentId={currentId} />
   <div class="guide-sidebar__foot">
     <a
       class="guide-sidebar__submit"

@@ -4,8 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageSources from '../../../components/PageSources.astro';
 import ArticleToc from '../../../components/ArticleToc.astro';
-import GuideSidebar from '../../../components/GuideSidebar.astro';
-import GuideMobileNav from '../../../components/GuideMobileNav.astro';
+import GuideModeSwitch from '../../../components/GuideModeSwitch.astro';
 import Icon from '../../../components/Icon.astro';
 import { guideArticlesHome } from '../../../data/guide-nav';
 import { repository } from '../../../data/site';
@@ -60,12 +59,10 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
 
 <BaseLayout title={entry.data.title} description={entry.data.summary}>
   <div class="wiki-shell guide-doc-shell">
-    <div class="container guide-doc-layout">
-      <GuideSidebar section="articles" />
-
+    <div class="container articles-shell articles-shell--detail">
       <div class="guide-paper article-toc-layout notion-page">
         <div class="wiki-main">
-          <GuideMobileNav section="articles" />
+          <GuideModeSwitch section="articles" standalone />
 
           <article aria-labelledby="article-title">
             <header class="article-header">

@@ -1,8 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import GuideSidebar from '../../../components/GuideSidebar.astro';
-import GuideMobileNav from '../../../components/GuideMobileNav.astro';
+import GuideModeSwitch from '../../../components/GuideModeSwitch.astro';
 import Icon from '../../../components/Icon.astro';
 import { guideArticlesHome } from '../../../data/guide-nav';
 import { repository } from '../../../data/site';
@@ -18,12 +17,10 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
 
 <BaseLayout title={guideArticlesHome.title} description={guideArticlesHome.description}>
   <div class="wiki-shell guide-doc-shell">
-    <div class="container guide-doc-layout">
-      <GuideSidebar section="articles" />
-
+    <div class="container articles-shell">
       <div class="guide-paper notion-page articles-page">
         <div class="wiki-main">
-          <GuideMobileNav section="articles" />
+          <GuideModeSwitch section="articles" standalone isArticlesHome />
 
           <header class="articles-head">
             <div class="articles-head__copy">
@@ -37,15 +34,22 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
             </a>
           </header>
 
-          <section class="articles-submit-bar" aria-label="投稿说明">
-            <p class="articles-submit-bar__text">
-              有好用的 AI 玩法、踩坑复盘或想分享的干货？不需要会编程或 Git，点「投稿文章」在网页填表就能提交。
-            </p>
-            <a class="articles-submit-bar__link" href="/about/#contribute">
-              <span>共建与署名说明</span>
-              <Icon name="arrow-right" size={13} />
-            </a>
-          </section>
+          <details class="articles-submit-note" data-articles-submit-note>
+            <summary class="articles-submit-note__summary">
+              <Icon name="info" size={14} />
+              <span>投稿说明</span>
+              <Icon name="chevron-down" size={14} class="articles-submit-note__chevron" />
+            </summary>
+            <div class="articles-submit-note__body">
+              <p>
+                有好用的 AI 玩法、踩坑复盘或想分享的干货？不需要会编程或 Git，点上方「投稿文章」在网页填表即可，维护者核对来源后整理上线。
+              </p>
+              <a class="articles-submit-note__link" href="/about/#contribute">
+                <span>查看共建与署名说明</span>
+                <Icon name="arrow-right" size={13} />
+              </a>
+            </div>
+          </details>
 
           {articles.length > 0 ? (
             <section class="articles-stream" aria-label="全部文章" data-articles-root>

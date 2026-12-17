@@ -3542,6 +3542,12 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   await page.goto(origin + '/guide/articles/');
   await ready(page);
 
+  assert.equal(await page.locator('.guide-sidebar, .guide-mobile-nav').count(), 0, '文章页不应出现入门目录');
+  const submitNote = page.locator('[data-articles-submit-note]');
+  assert.equal(await submitNote.evaluate(el => el.open), false, '投稿说明应默认折叠');
+  await submitNote.locator('> summary').click();
+  assert.equal(await submitNote.evaluate(el => el.open), true, '投稿说明应可展开');
+
   const items = page.locator('[data-article-item]');
   const total = await items.count();
   assert.ok(total >= 3, '文章区应展示已发布文章');
