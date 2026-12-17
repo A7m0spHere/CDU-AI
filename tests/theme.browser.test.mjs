@@ -1253,10 +1253,19 @@ test('指南首页正文和底色跟随浅色、深色及自定义主题，刷�
       probe.remove();
       return value;
     };
+    const proseStrong = () => {
+      const prose = document.querySelector('.guide-home-prose');
+      const probe = document.createElement('strong');
+      prose.append(probe);
+      const value = getComputedStyle(probe).color;
+      probe.remove();
+      return value;
+    };
     return {
       body: color('.guide-home-prose'),
       heading: color('.guide-home-paper h1'),
-      strong: color('.guide-home-prose strong'),
+      subheading: color('.guide-home-prose h2'),
+      strong: proseStrong(),
       paper: getComputedStyle(document.querySelector('.guide-home-paper')).backgroundColor,
       expectedBody: resolve('--ink-soft'),
       expectedHeading: resolve('--ink'),
@@ -1267,6 +1276,7 @@ test('指南首页正文和底色跟随浅色、深色及自定义主题，刷�
     const colors = await palette();
     assert.equal(colors.body, colors.expectedBody);
     assert.equal(colors.heading, colors.expectedHeading);
+    assert.equal(colors.subheading, colors.expectedHeading);
     assert.equal(colors.strong, colors.expectedHeading);
     assert.equal(colors.paper, colors.expectedPaper);
     return colors;

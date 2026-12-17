@@ -12,8 +12,6 @@ sources:
     url: "https://github.com/deepseek-ai/deepseek-harness"
   - title: "X 讨论：DeepSeek 官方仓库里的去写作 AI 味 Skill"
     url: "https://x.com/bei351009016/status/2133252214999093594"
-  - title: "Simon Willison · AI 辅助写作的观点边界"
-    url: "https://simonwillison.net/"
 basis: "desk-research"
 aiUsage: "drafted"
 reviewNote: "2026-12-17 结合 DeepSeek 开源写作规范与社区实践整理初稿，待负责人复审。"
