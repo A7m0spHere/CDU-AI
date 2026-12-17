@@ -779,7 +779,7 @@ test('品牌图标与 PWA 资源完整，并由页面与 manifest 引用', async
   assert.ok(home.includes('/brand/mascot.webp'), '首页缺少看板娘图片引用');
   assert.ok(existsSync(path.join(dist, 'brand/mascot.webp')), '缺少构建资源：/brand/mascot.webp');
   const networkLinks = [
-    ['学习指南', '/guide/'],
+    ['学习指南/文章', '/guide/'],
     ['AI 术语', '/glossary/'],
     ['工具资源', '/tools/'],
     ['作品广场', '/works/'],

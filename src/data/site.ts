@@ -26,7 +26,7 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: '学习指南', href: '/guide/', description: '先判断，再动手的学习路线' },
+  { label: '学习指南/文章', href: '/guide/', description: '先判断再动手的入门路线，以及随时更新的实践文章' },
   { label: '术语表', href: '/glossary/', description: 'AI 术语速查' },
   { label: '工具资源', href: '/tools/', description: '按真实场景整理的工具索引' },
   { label: '作品广场', href: '/works/', description: '按赛事浏览作品与创作手记' },
@@ -37,7 +37,7 @@ export const footerGroups = [
   {
     title: '探索',
     links: [
-      { label: '学习指南', href: '/guide/' },
+      { label: '学习指南/文章', href: '/guide/' },
       { label: '术语表', href: '/glossary/' },
       { label: '工具资源', href: '/tools/' },
       { label: '作品广场', href: '/works/' },

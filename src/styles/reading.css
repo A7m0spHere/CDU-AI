@@ -1566,6 +1566,35 @@
 }
 
 /* =========================================================
+   学习指南/文章区局部柔和灰蓝强调色（仅作用于默认浅色/深色主题，
+   预设与自定义主题会在 <html> 上写入内联 --brand，此处自动让位）
+   ========================================================= */
+:root:not([data-theme]):not([style*='--brand']) .guide-doc-shell,
+:root[data-theme='light']:not([style*='--brand']) .guide-doc-shell {
+  --brand: #4a6684;
+  --brand-rgb: 74, 102, 132;
+  --brand-strong: #3b536e;
+  --brand-soft: #eef2f6;
+  --brand-tint: #f5f7fa;
+  --on-brand: #ffffff;
+  --accent: #4a6684;
+  --accent-soft: #eef2f6;
+  --focus: #4a6684;
+}
+
+:root[data-theme='dark']:not([style*='--brand']) .guide-doc-shell {
+  --brand: #8ca8c7;
+  --brand-rgb: 140, 168, 199;
+  --brand-strong: #a6bed8;
+  --brand-soft: #1b2430;
+  --brand-tint: #121821;
+  --on-brand: #0c1219;
+  --accent: #8ca8c7;
+  --accent-soft: #1b2430;
+  --focus: #a6bed8;
+}
+
+/* =========================================================
    学习指南双轨切换（入门 / 文章）与方案 A（Notion 极简）文章区
    ========================================================= */
 .guide-mode-switch {

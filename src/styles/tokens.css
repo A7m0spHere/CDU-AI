@@ -25,18 +25,18 @@
   --line: #e4e4e7;
   --line-strong: #d4d4d8;
 
-  /* brand（柔和灰蓝，克制耐看且满足 AA 对比） */
-  --brand: #4a6684;
-  --brand-rgb: 74, 102, 132;
-  --brand-strong: #3b536e;
-  --brand-soft: #eef2f6;
-  --brand-tint: #f5f7fa;
+  /* brand */
+  --brand: #2563eb;
+  --brand-rgb: 37, 99, 235;
+  --brand-strong: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --brand-tint: #f7faff;
   --on-brand: #ffffff;
 
   /* accents */
-  --accent: #4a6684;
-  --accent-vivid: #7b98b8;
-  --accent-soft: #eef2f6;
+  --accent: #2563eb;
+  --accent-vivid: #60a5fa;
+  --accent-soft: #eff6ff;
   --sky: #0e7490;
   --sky-soft: #ecfeff;
   --sun: #a16207;
@@ -49,7 +49,7 @@
   --vibe-soft: #f1ebff;
 
   /* states */
-  --focus: #4a6684;
+  --focus: #2563eb;
   --backdrop: rgba(9, 9, 11, 0.48);
   --header-bg: rgba(255, 255, 255, 0.86);
   --footer-bg: var(--bg);
@@ -130,16 +130,16 @@
   --line: #27272a;
   --line-strong: #3f3f46;
 
-  --brand: #8ca8c7;
-  --brand-rgb: 140, 168, 199;
-  --brand-strong: #a6bed8;
-  --brand-soft: #1b2430;
-  --brand-tint: #121821;
-  --on-brand: #0c1219;
+  --brand: #60a5fa;
+  --brand-rgb: 96, 165, 250;
+  --brand-strong: #93c5fd;
+  --brand-soft: #172554;
+  --brand-tint: #0f172a;
+  --on-brand: #0b1220;
 
-  --accent: #8ca8c7;
-  --accent-vivid: #6f8dad;
-  --accent-soft: #1b2430;
+  --accent: #60a5fa;
+  --accent-vivid: #3b82f6;
+  --accent-soft: #172554;
   --sky: #7dd3fc;
   --sky-soft: #082f49;
   --sun: #fde047;
@@ -150,7 +150,7 @@
   --vibe: #a78bfa;
   --vibe-soft: #2a1a4d;
 
-  --focus: #a6bed8;
+  --focus: #93c5fd;
   --backdrop: rgba(0, 0, 0, 0.7);
   --header-bg: rgba(9, 9, 11, 0.86);
 
