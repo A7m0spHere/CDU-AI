@@ -1686,7 +1686,7 @@
   outline-offset: 2px;
 }
 
-/* 轻对比投稿引导带：用主题柔色底与细边呼应主按钮，不喧宾夺主 */
+/* 轻对比投稿引导带：用极淡主题柔底与细边呼应主按钮，不喧宾夺主 */
 .articles-submit-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1695,9 +1695,9 @@
   gap: 0.45rem 1rem;
   margin-bottom: 1.35rem;
   padding: 0.7rem 0.95rem;
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line));
   border-radius: 10px;
-  background: var(--brand-soft);
+  background: color-mix(in srgb, var(--brand-soft) 72%, var(--surface));
 }
 
 .articles-submit-bar__text {

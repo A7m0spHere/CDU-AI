@@ -387,7 +387,7 @@ export function defaultParams(): ThemeParams {
     bg: '#f5f6fa',
     ink: '#1c1d24',
     muted: '#55565f',
-    accent: '#2563eb',
+    accent: '#4a6684',
     pageGradient: { enabled: false, angle: 160, stops: ['#e8ecf7', '#f7f4ef'] },
     headerGradient: { enabled: false, angle: 120, stops: ['#ffffff', '#eef1f8'] },
     footerGradient: { enabled: false, angle: 180, stops: ['#f2f3f7', '#e9ebf2'] },

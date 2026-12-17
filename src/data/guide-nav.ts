@@ -71,7 +71,6 @@ export const guideNavGroups: GuideNavGroup[] = [
       { label: '第一次使用 Agent', slug: 'first-agent' },
       { label: '提示词撰写思路', slug: 'task-description' },
       { label: '权限与结果检查', slug: 'permissions-and-review' },
-      { label: '资料检索', slug: 'research-and-sources' },
     ],
   },
 ];

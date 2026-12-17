@@ -486,7 +486,7 @@ export async function initThemeEditor(host: ThemeEditorHost) {
   function draftFromCurrentTheme(): ThemeParams {
     return draftParams(
       currentVar('--bg', '#ffffff'),
-      currentVar('--brand', '#2563eb'),
+      currentVar('--brand', '#4a6684'),
       root.dataset.theme === 'dark' ? 'dark' : 'light',
     );
   }

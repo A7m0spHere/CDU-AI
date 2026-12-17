@@ -237,6 +237,7 @@ export const GET: APIRoute = async () => {
       type: '文章' as const,
       title: article.data.title,
       description: article.data.summary,
+      aliases: scenarioQueries('article', article.id.replace(/\.md$/, '')),
       href: `/guide/articles/${article.id.replace(/\.md$/, '')}/`,
       keywords: [
         article.data.author ?? '',

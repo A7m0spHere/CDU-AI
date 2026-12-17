@@ -198,7 +198,7 @@ test('指南入门路径在桌面和手机目录中衔接首次实践', async t 
     const group = nav.locator('[data-group="getting-started"]');
     const links = group.locator('a');
     assert.deepEqual(await links.evaluateAll(els => els.map(el => el.getAttribute('href'))), [
-      '/guide/chat-ai-to-agent/', '/guide/first-agent/', '/guide/task-description/', '/guide/permissions-and-review/', '/guide/research-and-sources/',
+      '/guide/chat-ai-to-agent/', '/guide/first-agent/', '/guide/task-description/', '/guide/permissions-and-review/',
     ]);
     assert.equal(await group.locator('a[href="/guide/first-agent/"]').isVisible(), true);
     assert.equal(await page.locator('.guide-pager [rel="next"]').getAttribute('href'), '/guide/first-agent/');
@@ -1345,9 +1345,9 @@ test('正文目录只在符合指针和宽度条件的桌面端显示', async t 
     await page.goto(origin + route);
     assert.equal(await toc.count(), 0, route + ' 不应渲染空目录');
   }
-  // 「资料检索」已从规划占位页变为正式正文，应渲染目录。
-  await page.goto(origin + '/guide/research-and-sources/');
-  assert.equal(await toc.count(), 1, '已发布的资料检索指南应显示正文目录');
+  // 迁入文章区的资料查证文章同样应渲染右侧目录。
+  await page.goto(origin + '/guide/articles/research-and-sources/');
+  assert.equal(await toc.count(), 1, '已发布的文章应显示正文目录');
 });
 
 test('指南样式中代码底色、文字和注释色实际生效，切回内置主题恢复高亮', async t => {
@@ -1377,7 +1377,7 @@ test('首页五张场景循环独立换卡，键盘与拖动可用，短拖动�
   const titles = () => page.locator('[data-scenario-card]:not([inert]) h3').allTextContents();
   assert.deepEqual(await titles(), ['查资料', '做 PPT', '写代码']);
   assert.equal(await groups.first().getByRole('link').count(), 2);
-  assert.equal(await groups.first().getByRole('link', { name: /学资料检索/ }).getAttribute('href'), '/guide/research-and-sources/');
+  assert.equal(await groups.first().getByRole('link', { name: /学资料检索/ }).getAttribute('href'), '/guide/articles/research-and-sources/');
   assert.equal(await groups.nth(1).getByRole('link').getAttribute('href'), '/tools/?q=' + encodeURIComponent('做 PPT'));
 
   const first = groups.first();
