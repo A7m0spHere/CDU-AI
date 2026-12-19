@@ -25,7 +25,8 @@ html[data-image-bg='true'] .empty-state--v2 {
 /* —— 内容卡片：平时透明，悬浮 / 聚焦出现磨砂底 —— */
 html[data-image-bg='true'] .card,
 html[data-image-bg='true'] .aside-card,
-html[data-image-bg='true'] .glossary-term {
+html[data-image-bg='true'] .glossary-term,
+html[data-image-bg='true'] .article-featured-card {
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -37,7 +38,9 @@ html[data-image-bg='true'] .card:focus-within,
 html[data-image-bg='true'] .aside-card:hover,
 html[data-image-bg='true'] .aside-card:focus-within,
 html[data-image-bg='true'] .glossary-term:hover,
-html[data-image-bg='true'] .glossary-term:focus-within {
+html[data-image-bg='true'] .glossary-term:focus-within,
+html[data-image-bg='true'] .article-featured-card:hover,
+html[data-image-bg='true'] .article-featured-card:focus-within {
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.1);
   backdrop-filter: blur(14px) saturate(1.1);

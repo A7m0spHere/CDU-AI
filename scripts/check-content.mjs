@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import {
   AI_USAGE_VALUES,
+  ARTICLE_KINDS,
   CONTENT_TYPES,
   GUIDE_STAGES,
   ISO_DATE_RE,
@@ -457,6 +458,43 @@ export async function validateCollection({ collection, dir, context }) {
       }
       if (data.community !== undefined && typeof data.community !== 'boolean') {
         errors.push({ file: label(file), message: 'community 必须是布尔值 true / false' });
+      }
+      if (data.featured !== undefined && typeof data.featured !== 'boolean') {
+        errors.push({ file: label(file), message: 'featured 必须是布尔值 true / false' });
+      }
+      if (data.featuredOrder !== undefined && !checkPositiveInteger(data.featuredOrder)) {
+        errors.push({ file: label(file), message: 'featuredOrder 必须是大于 0 的整数' });
+      }
+      if (data.kind !== undefined && !ARTICLE_KINDS.includes(data.kind)) {
+        errors.push({ file: label(file), message: `kind 只能是 ${ARTICLE_KINDS.join(' / ')}（当前：${data.kind}）` });
+      }
+      if (data.interactive !== undefined) {
+        const inter = data.interactive;
+        if (!inter || typeof inter !== 'object' || Array.isArray(inter)) {
+          errors.push({ file: label(file), message: 'interactive 必须是包含 src 与 title 的对象' });
+        } else {
+          if (typeof inter.src !== 'string' || !/^\/interactives\/[a-z0-9][a-z0-9/-]*\/?$/.test(inter.src.trim())) {
+            errors.push({ file: label(file), message: 'interactive.src 须为 /interactives/ 下的站内路径' });
+          } else {
+            const rel = inter.src.trim().replace(/^\/+/, '');
+            const publicBase = path.join(path.dirname(path.dirname(contentRoot)), 'public');
+            const targetFile = rel.endsWith('.html')
+              ? path.join(publicBase, rel)
+              : path.join(publicBase, rel, 'index.html');
+            if (!existsSync(targetFile)) {
+              errors.push({ file: label(file), message: `interactive.src 指向的静态页面不存在：${inter.src}` });
+            }
+          }
+          if (!isNonEmptyString(inter.title) || inter.title.trim().length > 80) {
+            errors.push({ file: label(file), message: 'interactive.title 须为 1 至 80 字的标题' });
+          }
+          if (inter.description !== undefined && (!isNonEmptyString(inter.description) || inter.description.trim().length > 200)) {
+            errors.push({ file: label(file), message: 'interactive.description 须为 1 至 200 字的说明' });
+          }
+          if (inter.height !== undefined && (!Number.isInteger(inter.height) || inter.height < 320 || inter.height > 1200)) {
+            errors.push({ file: label(file), message: 'interactive.height 须为 320 至 1200 之间的整数' });
+          }
+        }
       }
       if (Array.isArray(data.tools)) {
         for (const tool of data.tools) {

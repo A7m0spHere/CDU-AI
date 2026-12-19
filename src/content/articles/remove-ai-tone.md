@@ -4,6 +4,7 @@ summary: "AI 写的课程总结和报告容易空洞生硬，关键在于自己�
 author: "A7m0spHere"
 aiAssistant: "Gemini"
 community: false
+kind: "学习方法"
 updated: "2026-12-17"
 tools: ["DeepSeek", "DeepSeek Harness"]
 tags: ["写作", "去AI味", "Skill", "文档", "课程作业"]

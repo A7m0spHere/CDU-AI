@@ -4,6 +4,7 @@ summary: "现在的 AI 搜索已经很好用，日常查资料不用套复杂模
 author: "A7m0spHere"
 aiAssistant: "GPT、Gemini"
 community: false
+kind: "学习方法"
 updated: "2026-12-17"
 tools: ["Perplexity", "秘塔 AI 搜索", "NotebookLM"]
 tags: ["资料检索", "AI 搜索", "核验", "AI 素养", "NotebookLM"]

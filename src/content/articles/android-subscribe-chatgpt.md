@@ -4,6 +4,7 @@ summary: "介绍如何通过安卓端 Google Play 内购，使用国内双币或
 author: "A7m0spHere"
 aiAssistant: "Gemini"
 community: false
+kind: "实操教程"
 updated: "2026-12-19"
 tools: ["ChatGPT"]
 tags: ["ChatGPT", "Google Play", "安卓", "外币卡", "订阅"]

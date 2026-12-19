@@ -5,6 +5,7 @@ export const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const REVIEW_BASIS_VALUES = /** @type {const} */ (['first-hand', 'desk-research', 'teaching-example']);
 export const AI_USAGE_VALUES = /** @type {const} */ (['none', 'assisted', 'drafted']);
 export const GUIDE_STAGES = /** @type {const} */ (['start', 'make', 'share']);
+export const ARTICLE_KINDS = /** @type {const} */ (['学习方法', '实操教程', '原理辨析', '互动学习']);
 export const WORK_CATEGORIES = /** @type {const} */ (['校园生活', '学习效率', '创意表达', '跨专业实验']);
 export const WORK_STATUSES = /** @type {const} */ (['example', 'community']);
 
@@ -160,6 +161,20 @@ export const CONTENT_TYPES = {
     author: z.string().trim().min(1).max(80).optional(),
     aiAssistant: z.string().trim().min(1).max(80).optional(),
     community: z.boolean().default(false),
+    featured: z.boolean().default(false),
+    featuredOrder: z.number().int().positive().optional(),
+    kind: z.enum(ARTICLE_KINDS).optional(),
+    interactive: z
+      .object({
+        src: z
+          .string()
+          .trim()
+          .regex(/^\/interactives\/[a-z0-9][a-z0-9/-]*\/?$/, 'interactive.src 须为 /interactives/ 下的站内路径'),
+        title: z.string().trim().min(1).max(80),
+        description: z.string().trim().min(1).max(200).optional(),
+        height: z.number().int().min(320).max(1200).default(580),
+      })
+      .optional(),
     updated: isoDate,
     sources: z
       .array(

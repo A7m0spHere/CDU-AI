@@ -3558,12 +3558,35 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   await submitNote.locator('> summary').click();
   assert.equal(await submitNote.evaluate(el => el.open), true, '投稿说明应可展开');
 
+  const featured = page.locator('[data-articles-featured]');
+  const hasFeatured = (await featured.count()) > 0;
+  if (hasFeatured) {
+    assert.equal(await featured.isVisible(), true, '存在精选文章时应展示紧凑精选常读区');
+  }
+
   const items = page.locator('[data-article-item]');
   const total = await items.count();
   assert.ok(total >= 3, '文章区应展示已发布文章');
 
+  const practicalFilter = page.locator('[data-filter-kind="实操教程"]');
+  await practicalFilter.click();
+  assert.equal(await practicalFilter.getAttribute('aria-pressed'), 'true', '点击形态胶囊应更新 aria-pressed');
+  if (hasFeatured) {
+    assert.equal(await featured.isVisible(), false, '启用形态筛选时应自动收起精选区');
+  }
+  assert.ok(new URL(page.url()).searchParams.get('kind') === '实操教程', '形态筛选应同步到 URL');
+  const practicalCount = await page.locator('[data-article-item]:not([hidden])').count();
+  assert.ok(practicalCount >= 1 && practicalCount < total, '形态胶囊应只保留匹配形态的文章');
+  await page.locator('[data-filter-kind="all"]').click();
+  if (hasFeatured) {
+    assert.equal(await featured.isVisible(), true, '切回全部后应恢复显示精选区');
+  }
+
   const input = page.locator('[data-articles-search]');
   await input.fill('AI 味');
+  if (hasFeatured) {
+    assert.equal(await featured.isVisible(), false, '输入搜索词时应自动收起精选区');
+  }
   assert.equal(await page.locator('[data-article-item]:not([hidden])').count(), 1, '按标题关键词应筛出对应文章');
   assert.match(await page.locator('[data-articles-count]').innerText(), /匹配 1/);
 
@@ -3572,6 +3595,9 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   assert.equal(await page.locator('[data-articles-empty]').isVisible(), true);
   await page.locator('[data-articles-reset]').click();
   assert.equal(await page.locator('[data-article-item]:not([hidden])').count(), total);
+  if (hasFeatured) {
+    assert.equal(await featured.isVisible(), true, '重置筛选后应恢复精选区');
+  }
 
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 844 });
@@ -3584,6 +3610,8 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   await page.waitForLoadState('load');
   await ready(page);
   assert.equal(await page.locator('.article-back-link').isVisible(), true);
+  assert.equal(await page.locator('[data-article-related]').isVisible(), true, '详情页底部应展示相关文章推荐');
+  assert.ok((await page.locator('.article-tool-pill').count()) >= 1, '详情页应展示涉及工具直达标签');
   await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
   await page.locator('.article-back-link').click();
   await page.waitForURL(url => url.pathname === '/guide/articles/');

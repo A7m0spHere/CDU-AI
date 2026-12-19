@@ -10,44 +10,68 @@ import { guideArticlesHome } from '../../../data/guide-nav';
 import { repository } from '../../../data/site';
 import '../../../styles/notion.css';
 
-export const getStaticPaths = (async () => {
-  const entries = (await getCollection('articles')).sort((a, b) =>
-    b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id),
-  );
-  return entries.map((entry) => ({
-    params: { slug: entry.id.replace(/\.md$/, '') },
-    props: {
-      entry,
-      recent: entries
-        .filter((other) => other.id !== entry.id)
-        .slice(0, 3)
-        .map((other) => ({
-          slug: other.id.replace(/\.md$/, ''),
-          title: other.data.title,
-          updated: other.data.updated,
-          community: other.data.community,
-        })),
-    },
-  }));
-}) satisfies GetStaticPaths;
-
-interface RecentArticle {
+interface RelatedArticle {
   slug: string;
   title: string;
   updated: string;
   community: boolean;
+  kind?: string;
+  score: number;
 }
+
+export const getStaticPaths = (async () => {
+  const entries = (await getCollection('articles')).sort((a, b) =>
+    b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id),
+  );
+
+  const overlapCount = (left: string[], right: string[]) => {
+    const rightSet = new Set(right);
+    return left.filter((item) => rightSet.has(item)).length;
+  };
+
+  return entries.map((entry) => {
+    const related = entries
+      .filter((other) => other.id !== entry.id)
+      .map((other) => {
+        const sharedTools = overlapCount(entry.data.tools, other.data.tools);
+        const sharedTags = overlapCount(entry.data.tags, other.data.tags);
+        const sameKind = entry.data.kind && other.data.kind && entry.data.kind === other.data.kind ? 1 : 0;
+        const score = sharedTools * 3 + sharedTags * 2 + sameKind * 2 + (other.data.featured ? 1 : 0);
+        return {
+          slug: other.id.replace(/\.md$/, ''),
+          title: other.data.title,
+          updated: other.data.updated,
+          community: other.data.community,
+          kind: other.data.kind,
+          score,
+        } satisfies RelatedArticle;
+      })
+      .sort((a, b) => b.score - a.score || b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug))
+      .slice(0, 3);
+
+    return {
+      params: { slug: entry.id.replace(/\.md$/, '') },
+      props: {
+        entry,
+        related,
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
 
 interface Props {
   entry: CollectionEntry<'articles'>;
-  recent: RecentArticle[];
+  related: RelatedArticle[];
 }
 
-const { entry, recent } = Astro.props;
+const { entry, related } = Astro.props;
 const slug = entry.id.replace(/\.md$/, '');
 const pageHref = `/guide/articles/${slug}/`;
 const { Content, headings } = await render(entry);
 const sources = entry.data.sources ?? [];
+const tools = entry.data.tools ?? [];
+const interactive = entry.data.interactive;
+const hasTopicOverlap = related.some((item) => item.score >= 2);
 const submitUrl = `${repository.url}/issues/new?template=article-submission.yml`;
 const suggestParams = new URLSearchParams({
   template: 'doc-correction.yml',
@@ -74,6 +98,8 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
                   </a>
                   <span class="article-header__sep" aria-hidden="true">/</span>
                   <span class="article-header__here">正文</span>
+                  {entry.data.featured && <span class="article-badge article-badge--featured">精选</span>}
+                  {entry.data.kind && <span class="article-kind-pill">{entry.data.kind}</span>}
                   {entry.data.community && <span class="article-badge">同学投稿</span>}
                 </div>
                 <a class="article-header__edit" href={suggestUrl} target="_blank" rel="noopener noreferrer">
@@ -96,7 +122,55 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
                 {(entry.data.author || entry.data.aiAssistant) && <span aria-hidden="true">·</span>}
                 <span>更新于 <time class="mono" datetime={entry.data.updated}>{entry.data.updated}</time></span>
               </div>
+
+              {tools.length > 0 && (
+                <div class="article-header__tools" aria-label="本文涉及工具">
+                  <span class="article-header__tools-label">涉及工具</span>
+                  <div class="article-header__tools-list">
+                    {tools.map((tool) => (
+                      <a class="article-tool-pill" href={`/tools/?q=${encodeURIComponent(tool)}`}>
+                        <span>{tool}</span>
+                        <Icon name="arrow-up-right" size={11} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </header>
+
+            {interactive && (
+              <section class="article-interactive" aria-labelledby="article-interactive-title">
+                <div class="article-interactive__bar">
+                  <div class="article-interactive__copy">
+                    <h2 id="article-interactive-title" class="article-interactive__title">
+                      <Icon name="spark" size={14} />
+                      <span>{interactive.title}</span>
+                    </h2>
+                    {interactive.description && (
+                      <p class="article-interactive__desc">{interactive.description}</p>
+                    )}
+                  </div>
+                  <a
+                    class="article-interactive__open"
+                    href={interactive.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>全屏打开</span>
+                    <Icon name="external-link" size={13} />
+                  </a>
+                </div>
+                <div class="article-interactive__stage">
+                  <iframe
+                    class="article-interactive__frame"
+                    src={interactive.src}
+                    title={interactive.title}
+                    loading="lazy"
+                    style={`height: ${interactive.height}px;`}
+                  />
+                </div>
+              </section>
+            )}
 
             <div class="prose wiki-prose notion-prose guide-reading-prose">
               <Content />
@@ -117,15 +191,16 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
               </a>
             </div>
 
-            {recent.length > 0 && (
-              <div class="article-footer__recent">
-                <p class="article-footer__label">近期其他文章</p>
-                <ul>
-                  {recent.map((item) => (
+            {related.length > 0 && (
+              <div class="article-footer__recent" data-article-related>
+                <p class="article-footer__label">{hasTopicOverlap ? '相关文章' : '更多推荐文章'}</p>
+                <ul role="list">
+                  {related.map((item) => (
                     <li>
                       <a href={`/guide/articles/${item.slug}/`}>
                         <span class="article-footer__recent-title">{item.title}</span>
                         <span class="article-footer__recent-meta">
+                          {item.kind && <span class="article-kind-pill">{item.kind}</span>}
                           {item.community && <span class="article-badge">投稿</span>}
                           <time class="mono" datetime={item.updated}>{item.updated}</time>
                         </span>

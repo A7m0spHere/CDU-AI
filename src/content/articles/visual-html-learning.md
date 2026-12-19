@@ -4,6 +4,7 @@ summary: "看教材文字和静态配图觉得抽象时，可以让 AI 把知识
 author: "A7m0spHere"
 aiAssistant: "Gemini"
 community: false
+kind: "学习方法"
 updated: "2026-12-17"
 tools: ["DeepSeek", "Kimi", "豆包"]
 tags: ["课程学习", "可视化", "HTML", "学习方法"]

@@ -5,11 +5,30 @@ import GuideModeSwitch from '../../../components/GuideModeSwitch.astro';
 import Icon from '../../../components/Icon.astro';
 import { guideArticlesHome } from '../../../data/guide-nav';
 import { repository } from '../../../data/site';
+import { ARTICLE_KINDS } from '../../../lib/content-rules.mjs';
 import '../../../styles/notion.css';
 
 const articles = (await getCollection('articles')).sort((a, b) =>
   b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id),
 );
+
+const featuredArticles = articles
+  .filter((entry) => entry.data.featured)
+  .sort(
+    (a, b) =>
+      (a.data.featuredOrder ?? 9999) - (b.data.featuredOrder ?? 9999) ||
+      b.data.updated.localeCompare(a.data.updated) ||
+      a.id.localeCompare(b.id),
+  )
+  .slice(0, 4);
+
+const kindFilters = ARTICLE_KINDS.map((kind) => ({
+  id: kind,
+  label: kind,
+  count: articles.filter((entry) => entry.data.kind === kind || (kind === '互动学习' && Boolean(entry.data.interactive))).length,
+})).filter((item) => item.count > 0);
+
+const communityCount = articles.filter((entry) => entry.data.community).length;
 
 const submitUrl = `${repository.url}/issues/new?template=article-submission.yml`;
 const slugOf = (id: string) => id.replace(/\.md$/, '');
@@ -24,7 +43,9 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
 
           <header class="articles-head">
             <div class="articles-head__copy">
-              <p class="articles-head__eyebrow">随时更新 · 不设分类 · 按标题按需选读</p>
+              <p class="articles-head__eyebrow">
+                {featuredArticles.length > 0 ? '随时更新 · 精选常读 · 按需筛选' : '随时更新 · 按形态与关键词筛选'}
+              </p>
               <h1>{guideArticlesHome.title}</h1>
             </div>
             <a class="articles-submit-btn" href={submitUrl} target="_blank" rel="noopener noreferrer">
@@ -52,75 +73,172 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
           </details>
 
           {articles.length > 0 ? (
-            <section class="articles-stream" aria-label="全部文章" data-articles-root>
-              <div class="articles-toolbar">
-                <label class="articles-search" for="articles-search-input">
-                  <Icon name="search" size={15} />
-                  <input
-                    id="articles-search-input"
-                    type="search"
-                    placeholder="筛选标题、简介或关键词…"
-                    autocomplete="off"
-                    data-articles-search
-                  />
-                  <button
-                    class="articles-search__clear"
-                    type="button"
-                    aria-label="清空筛选"
-                    data-articles-clear
-                    hidden
-                  >
-                    <Icon name="close" size={14} />
-                  </button>
-                </label>
-                <p class="articles-toolbar__count mono" data-articles-count aria-live="polite">
-                  共 {articles.length} 篇
-                </p>
-              </div>
+            <div class="articles-workspace" data-articles-root>
+              {featuredArticles.length > 0 && (
+                <section class="articles-featured" aria-labelledby="articles-featured-heading" data-articles-featured>
+                  <div class="articles-featured__head">
+                    <h2 id="articles-featured-heading" class="articles-featured__title">
+                      <Icon name="spark" size={14} />
+                      <span>精选常读</span>
+                    </h2>
+                    <span class="articles-featured__hint">维护者精选 · 优先推荐</span>
+                  </div>
+                  <ul class="articles-featured__grid" role="list">
+                    {featuredArticles.map((entry) => {
+                      const slug = slugOf(entry.id);
+                      return (
+                        <li class="articles-featured__item">
+                          <a class="article-featured-card" href={`/guide/articles/${slug}/`}>
+                            <div class="article-featured-card__top">
+                              <div class="article-featured-card__badges">
+                                {entry.data.interactive && <span class="article-badge">互动</span>}
+                                {entry.data.kind && <span class="article-kind-pill">{entry.data.kind}</span>}
+                              </div>
+                              <span class="article-featured-card__arrow" aria-hidden="true">
+                                <Icon name="arrow-up-right" size={13} />
+                              </span>
+                            </div>
+                            <h3 class="article-featured-card__title">{entry.data.title}</h3>
+                            <p class="article-featured-card__summary">{entry.data.summary}</p>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
 
-              <ul class="articles-list" data-articles-list>
-                {articles.map((entry) => {
-                  const slug = slugOf(entry.id);
-                  const searchText = [
-                    entry.data.title,
-                    entry.data.summary,
-                    entry.data.author ?? '',
-                    entry.data.community ? '投稿 同学投稿' : '',
-                    ...entry.data.tags,
-                    ...entry.data.tools,
-                  ]
-                    .join(' ')
-                    .toLowerCase();
+              <section class="articles-stream" aria-labelledby="articles-all-heading">
+                <div class="articles-stream__head">
+                  <h2 id="articles-all-heading" class="articles-stream__title">全部文章</h2>
+                  <p class="articles-toolbar__count mono" data-articles-count aria-live="polite">
+                    共 {articles.length} 篇
+                  </p>
+                </div>
 
-                  return (
-                    <li class="articles-list__item" data-article-item data-search={searchText}>
-                      <a class="article-row" href={`/guide/articles/${slug}/`}>
-                        <div class="article-row__body">
-                          <div class="article-row__head">
-                            <h2 class="article-row__title">{entry.data.title}</h2>
-                            {entry.data.community && <span class="article-badge">投稿</span>}
+                <div class="articles-toolbar">
+                  <label class="articles-search" for="articles-search-input">
+                    <Icon name="search" size={15} />
+                    <input
+                      id="articles-search-input"
+                      type="search"
+                      placeholder="筛选标题、简介、工具或关键词…"
+                      autocomplete="off"
+                      data-articles-search
+                    />
+                    <button
+                      class="articles-search__clear"
+                      type="button"
+                      aria-label="清空筛选"
+                      data-articles-clear
+                      hidden
+                    >
+                      <Icon name="close" size={14} />
+                    </button>
+                  </label>
+                </div>
+
+                {(kindFilters.length > 0 || communityCount > 0) && (
+                  <div class="articles-filters" role="group" aria-label="按内容形态筛选" data-articles-filters>
+                    <button
+                      class="articles-filter-pill"
+                      type="button"
+                      data-filter-kind="all"
+                      aria-pressed="true"
+                    >
+                      <span>全部</span>
+                      <span class="articles-filter-pill__count mono">{articles.length}</span>
+                    </button>
+                    {kindFilters.map((filter) => (
+                      <button
+                        class="articles-filter-pill"
+                        type="button"
+                        data-filter-kind={filter.id}
+                        aria-pressed="false"
+                      >
+                        <span>{filter.label}</span>
+                        <span class="articles-filter-pill__count mono">{filter.count}</span>
+                      </button>
+                    ))}
+                    {communityCount > 0 && (
+                      <button
+                        class="articles-filter-pill"
+                        type="button"
+                        data-filter-kind="community"
+                        aria-pressed="false"
+                      >
+                        <span>同学投稿</span>
+                        <span class="articles-filter-pill__count mono">{communityCount}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                <ul class="articles-list" role="list" data-articles-list>
+                  {articles.map((entry) => {
+                    const slug = slugOf(entry.id);
+                    const previewTags = entry.data.tags.slice(0, 3);
+                    const searchText = [
+                      entry.data.title,
+                      entry.data.summary,
+                      entry.data.author ?? '',
+                      entry.data.kind ?? '',
+                      entry.data.featured ? '精选' : '',
+                      entry.data.interactive ? '互动 互动学习' : '',
+                      entry.data.community ? '投稿 同学投稿' : '',
+                      ...entry.data.tags,
+                      ...entry.data.tools,
+                    ]
+                      .join(' ')
+                      .toLowerCase();
+
+                    return (
+                      <li
+                        class="articles-list__item"
+                        data-article-item
+                        data-kind={entry.data.kind ?? ''}
+                        data-community={entry.data.community ? 'true' : 'false'}
+                        data-interactive={entry.data.interactive ? 'true' : 'false'}
+                        data-search={searchText}
+                      >
+                        <a class="article-row" href={`/guide/articles/${slug}/`}>
+                          <div class="article-row__body">
+                            <div class="article-row__head">
+                              <h3 class="article-row__title">{entry.data.title}</h3>
+                              {entry.data.featured && <span class="article-badge article-badge--featured">精选</span>}
+                              {entry.data.interactive && <span class="article-badge">互动</span>}
+                              {entry.data.community && <span class="article-badge">投稿</span>}
+                              {entry.data.kind && <span class="article-kind-pill">{entry.data.kind}</span>}
+                            </div>
+                            <p class="article-row__summary">{entry.data.summary}</p>
+                            <div class="article-row__meta">
+                              {entry.data.author && <span>{entry.data.author}</span>}
+                              {entry.data.author && <span aria-hidden="true">·</span>}
+                              <time class="mono" datetime={entry.data.updated}>{entry.data.updated}</time>
+                              {previewTags.length > 0 && (
+                                <span class="article-row__tags" aria-label="文章关键词">
+                                  {previewTags.map((tag) => (
+                                    <span class="article-row__tag">#{tag}</span>
+                                  ))}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <p class="article-row__summary">{entry.data.summary}</p>
-                          <p class="article-row__meta">
-                            {entry.data.author && <span>{entry.data.author}</span>}
-                            {entry.data.author && <span aria-hidden="true">·</span>}
-                            <time class="mono" datetime={entry.data.updated}>{entry.data.updated}</time>
-                          </p>
-                        </div>
-                        <span class="article-row__arrow" aria-hidden="true">
-                          <Icon name="arrow-right" size={15} />
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+                          <span class="article-row__arrow" aria-hidden="true">
+                            <Icon name="arrow-right" size={15} />
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
 
-              <div class="articles-empty" data-articles-empty hidden>
-                <p>没有找到包含该关键词的文章。</p>
-                <button class="clear-filters" type="button" data-articles-reset>显示全部文章</button>
-              </div>
-            </section>
+                <div class="articles-empty" data-articles-empty hidden>
+                  <p>没有找到符合当前筛选条件的文章。</p>
+                  <button class="clear-filters" type="button" data-articles-reset>显示全部文章</button>
+                </div>
+              </section>
+            </div>
           ) : (
             <div class="articles-empty">
               <p>这里暂时还没有发布文章，欢迎点击上方「投稿文章」投出第一篇。</p>
@@ -135,43 +253,97 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
 <script>
   const root = document.querySelector<HTMLElement>('[data-articles-root]');
   if (root) {
+    const featuredEl = root.querySelector<HTMLElement>('[data-articles-featured]');
     const input = root.querySelector<HTMLInputElement>('[data-articles-search]');
     const clearBtn = root.querySelector<HTMLButtonElement>('[data-articles-clear]');
     const resetBtn = root.querySelector<HTMLButtonElement>('[data-articles-reset]');
     const countEl = root.querySelector<HTMLElement>('[data-articles-count]');
     const emptyEl = root.querySelector<HTMLElement>('[data-articles-empty]');
+    const filterButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-kind]')];
     const items = [...root.querySelectorAll<HTMLElement>('[data-article-item]')];
     const total = items.length;
+    const validKinds = new Set(filterButtons.map((btn) => btn.dataset.filterKind ?? 'all'));
 
-    const applyFilter = () => {
-      if (!input) return;
-      const raw = input.value.trim();
+    let activeKind = 'all';
+
+    const syncUrl = () => {
+      const url = new URL(window.location.href);
+      const query = input?.value.trim() ?? '';
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+
+      if (activeKind !== 'all') url.searchParams.set('kind', activeKind);
+      else url.searchParams.delete('kind');
+
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    };
+
+    const matchesKind = (item: HTMLElement) => {
+      if (activeKind === 'all') return true;
+      if (activeKind === 'community') return item.dataset.community === 'true';
+      if (activeKind === '互动学习') {
+        return item.dataset.kind === '互动学习' || item.dataset.interactive === 'true';
+      }
+      return item.dataset.kind === activeKind;
+    };
+
+    const applyFilter = (updateUrl = true) => {
+      const raw = input?.value.trim() ?? '';
       const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+      const hasActiveFilter = terms.length > 0 || activeKind !== 'all';
       let visible = 0;
+
+      for (const btn of filterButtons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.filterKind === activeKind));
+      }
 
       for (const item of items) {
         const haystack = item.dataset.search ?? '';
-        const matched = terms.every((term) => haystack.includes(term));
+        const matched = matchesKind(item) && terms.every((term) => haystack.includes(term));
         item.hidden = !matched;
         if (matched) visible += 1;
       }
 
+      if (featuredEl) featuredEl.hidden = hasActiveFilter;
       if (clearBtn) clearBtn.hidden = raw.length === 0;
       if (countEl) {
-        countEl.textContent = terms.length > 0 ? `匹配 ${visible} / ${total} 篇` : `共 ${total} 篇`;
+        countEl.textContent = hasActiveFilter ? `匹配 ${visible} / ${total} 篇` : `共 ${total} 篇`;
       }
       if (emptyEl) emptyEl.hidden = visible > 0;
+      if (updateUrl) syncUrl();
     };
 
     const reset = () => {
-      if (!input) return;
-      input.value = '';
+      if (input) input.value = '';
+      activeKind = 'all';
       applyFilter();
-      input.focus();
+      input?.focus();
     };
 
-    input?.addEventListener('input', applyFilter);
-    clearBtn?.addEventListener('click', reset);
+    // 从 URL 查询参数恢复初始筛选状态（便于分享特定主题或关键词链接）
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialQuery = initialParams.get('q');
+    const initialKind = initialParams.get('kind');
+    if (input && initialQuery) input.value = initialQuery;
+    if (initialKind && validKinds.has(initialKind)) activeKind = initialKind;
+    if (initialQuery || (initialKind && validKinds.has(initialKind))) {
+      applyFilter(false);
+    }
+
+    for (const btn of filterButtons) {
+      btn.addEventListener('click', () => {
+        const nextKind = btn.dataset.filterKind ?? 'all';
+        activeKind = activeKind === nextKind && nextKind !== 'all' ? 'all' : nextKind;
+        applyFilter();
+      });
+    }
+
+    input?.addEventListener('input', () => applyFilter());
+    clearBtn?.addEventListener('click', () => {
+      if (input) input.value = '';
+      applyFilter();
+      input?.focus();
+    });
     resetBtn?.addEventListener('click', reset);
   }
 </script>

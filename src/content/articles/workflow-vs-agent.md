@@ -4,6 +4,7 @@ summary: "用日常校园任务分清工作流、单 Agent 和多 Agent 的适�
 author: "A7m0spHere"
 aiAssistant: "Gemini"
 community: false
+kind: "原理辨析"
 updated: "2026-12-17"
 tools: ["n8n", "Dify", "扣子 Coze"]
 tags: ["Agent", "工作流", "多智能体", "Harness", "成本"]

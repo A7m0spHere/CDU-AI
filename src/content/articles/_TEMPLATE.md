@@ -7,6 +7,14 @@ summary: "一句话概括核心内容，方便读者在列表里扫一眼就能�
 # author: "作者笔名或代称" # 可选，展示于文章列表与标题旁
 # aiAssistant: "GPT / Gemini / Claude" # 可选，参与写作的 AI 名称
 community: false # 同学投稿请设为 true（列表会显示轻量「投稿」标记）
+# featured: false # 可选；维护者设为 true 后进入文章区顶部紧凑精选区
+# featuredOrder: 1 # 可选；精选区排序（正整数，越小越靠前）
+# kind: "学习方法" # 可选；学习方法 / 实操教程 / 原理辨析 / 互动学习
+# interactive: # 可选；嵌入 public/interactives/<slug>/ 下的单页互动学习程序
+#   src: "/interactives/example/"
+#   title: "交互图解标题"
+#   description: "一句话说明这个交互画布怎么玩"
+#   height: 580
 updated: "2026-12-17" # 最后更新日期，YYYY-MM-DD；列表按该字段倒序排列
 tools: [] # 可选；必须是工具目录里已有的工具名
 tags: [] # 可选；仅用于站内搜索关键词，不在列表页做强制分类

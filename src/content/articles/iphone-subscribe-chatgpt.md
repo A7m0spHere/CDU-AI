@@ -4,6 +4,7 @@ summary: "介绍如何用国内支持跨境支付的 Visa 或万事达卡绑定 
 author: "A7m0spHere"
 aiAssistant: "Gemini"
 community: false
+kind: "实操教程"
 updated: "2026-12-19"
 tools: ["ChatGPT"]
 tags: ["ChatGPT", "Apple Pay", "礼品卡", "订阅", "iPhone"]
