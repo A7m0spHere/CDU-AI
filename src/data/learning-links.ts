@@ -179,6 +179,7 @@ export const learningLinks: LearningLinkItem[] = [
     group: 'ai-learning',
     purpose: '南京大学 NJUAgent 整理的中文科研入门开源手册，系统介绍从零做科研、读文献、做实验到写论文的基本流程。',
     fitFor: '准备做课程科研、参加学术竞赛或刚接触论文写作的同学',
+    note: '提示：跳转链接为 GitHub 开源仓库，仓库主页内附飞书在线版手册入口（即预览图所示页面）。',
     screenshot: {
       src: '/images/learning-links/nju-research-starter-kit.webp',
       alt: 'NJUAgent Research-Starter-Kit 飞书科研入门手册页面截图',

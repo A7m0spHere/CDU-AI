@@ -855,6 +855,10 @@
   .tool-sheet.is-closing {
     animation: none;
   }
+
+  .catalog-top {
+    transition: none;
+  }
 }
 
 html:has(.tool-sheet[open]) {

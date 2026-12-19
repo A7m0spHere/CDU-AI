@@ -75,14 +75,24 @@ export function initMobileDock(): void {
     { passive: true },
   );
 
-  // 监听 dialog / details 的 open 与主题面板的 hidden 属性变化
+  // 监听 dialog / details 的 open 属性变化（包括按需创建的主题编辑器、图片灯箱等）
   const observer = new MutationObserver(() => syncState());
   observer.observe(document.body, {
     subtree: true,
     attributes: true,
-    attributeFilter: ['open', 'hidden'],
+    attributeFilter: ['open'],
     childList: true,
   });
+
+  // 单独监听主题面板的 hidden 属性，避免筛选大量卡片时触发无关回调
+  const themePanel = document.querySelector<HTMLElement>('[data-theme-panel]');
+  if (themePanel) {
+    const themePanelObserver = new MutationObserver(() => syncState());
+    themePanelObserver.observe(themePanel, {
+      attributes: true,
+      attributeFilter: ['hidden'],
+    });
+  }
 
   mobile.addEventListener('change', () => {
     lastY = window.scrollY;
