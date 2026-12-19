@@ -1337,6 +1337,12 @@ body.search-open {
 }
 
 @media (max-width: 760px) {
+  .btn--sm {
+    min-height: 40px;
+    padding: 0.44rem 0.82rem;
+    font-size: 0.82rem;
+  }
+
   .status-link-grid {
     grid-template-columns: minmax(0, 1fr);
   }

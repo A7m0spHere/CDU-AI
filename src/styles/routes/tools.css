@@ -666,9 +666,12 @@
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    gap: 0.35rem;
+    gap: 0.4rem;
+    padding-right: 1.75rem;
     padding-bottom: 0.15rem;
     scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.2rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.2rem), transparent 100%);
   }
 
   [data-tool-catalog] .catalog-nav--categories .filter-chips--vertical::-webkit-scrollbar {
@@ -679,10 +682,10 @@
     flex: none;
     white-space: nowrap;
     scroll-snap-align: start;
-    min-height: 34px;
-    padding: 0.28rem 0.65rem;
+    min-height: 40px;
+    padding: 0.35rem 0.78rem;
     border-radius: var(--radius-pill);
-    font-size: 0.76rem;
+    font-size: 0.8rem;
   }
 
   [data-mobile-app-grid='true'] .tool-grid {
@@ -1112,18 +1115,32 @@ html:has(.tool-sheet[open]) {
     overflow-y: auto;
     box-shadow: var(--shadow-md);
   }
-  [data-tool-catalog] .is-expanded .catalog-nav--categories .filter-chips--vertical { flex-wrap: wrap; }
-  [data-tool-catalog] .is-expanded .filter-chip { min-height: 36px; }
-  .catalog-view { display: inline-flex; min-width: 42px; }
+  [data-tool-catalog] .is-expanded .catalog-nav--categories .filter-chips--vertical {
+    flex-wrap: wrap;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  [data-tool-catalog] .is-expanded .filter-chip { min-height: 40px; }
+  .tool-library button, .catalog-view { min-height: 40px; }
+  .catalog-view { display: inline-flex; min-width: 44px; padding-inline: .45rem; }
   .catalog-top {
     display: inline-flex;
     position: fixed;
-    bottom: calc(5rem + env(safe-area-inset-bottom));
+    bottom: calc(1.15rem + env(safe-area-inset-bottom, 0px));
     right: 1rem;
     z-index: 7;
-    padding-inline: .75rem;
+    min-height: 40px;
+    padding-inline: .85rem;
     border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     box-shadow: var(--shadow-sm);
+    transition: bottom 220ms var(--ease-out);
+  }
+  :root:has([data-mobile-dock][data-dock-hidden='false']) .catalog-top {
+    bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
   }
   [data-mobile-app-grid] .tool-card .tool-save { display: none; }
   [data-mobile-app-grid].is-list .tool-grid { grid-template-columns: minmax(0, 1fr); gap: .25rem; }

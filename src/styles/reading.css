@@ -795,6 +795,8 @@
     cursor: pointer;
     transition:
       bottom 220ms var(--ease-out),
+      transform 220ms var(--ease-out),
+      opacity 180ms ease,
       border-color var(--dur-fast) ease,
       color var(--dur-fast) ease;
   }
@@ -921,6 +923,13 @@
 @media (max-width: 760px) {
   :root:has([data-mobile-dock][data-dock-hidden='false']) .toc-fab {
     bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 向下滚动阅读或弹层展开时同步退避，避免遮挡右下角正文；轻回拉或聚焦时显现 */
+  :root:has([data-mobile-dock][data-dock-hidden='true']) .toc-fab:not(:focus-visible) {
+    opacity: 0;
+    transform: translateY(calc(100% + 1.4rem));
+    pointer-events: none;
   }
 }
 
@@ -2801,6 +2810,11 @@
   .guide-mode-switch--standalone {
     max-width: 100%;
     margin-bottom: 1.25rem;
+  }
+
+  .guide-mode-switch__item {
+    min-height: 40px;
+    font-size: 0.82rem;
   }
 
   .articles-head {
