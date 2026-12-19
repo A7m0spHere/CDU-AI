@@ -94,6 +94,7 @@ PR 按[贡献流程](../CONTRIBUTING.md#7-审稿与合并维护者检查清单)�
 | 赛事页角色插画 | [`mascot-drawing-world.webp`](../public/images/events/mascot-drawing-world.webp)，以站内看板娘为原型，通过 ImageGen 生成羽毛笔与星空插画 |
 | 赛事报名二维码 | [`tencent-docs-registration-qr.png`](../public/images/events/tencent-docs-registration-qr.png)，来源和报名链接见 [PR #43](https://github.com/A7m0spHere/CDU-AI/pull/43) |
 | 文章交互图解配图 | [`namigpt-matrix-attention.gif`](../public/images/articles/namigpt-matrix-attention.gif)，来自 [aa1143/NamiGPT](https://github.com/aa1143/NamiGPT)（作者：纳米AI · [namiai.tech](https://namiai.tech)），按仓库 `LICENSE-docs` 沿用 CC BY-NC 4.0（署名、非商业使用） |
+| 苹果订阅文章步骤图 | [`public/images/articles/iphone-subscribe-chatgpt/`](../public/images/articles/iphone-subscribe-chatgpt/)（`step-01.webp`～`step-07.webp`），由原公开图文教程（原作者：星环无限 Rinfinity）配图转制 WebP，文末以纯文字标注来源，版权归原作者所有 |
 | 赛事页首屏预览 | [`events-hero.png`](screenshots/events-hero.png)，采集于 2026-11-21 的本地生产构建 |
 | 作品封面组件 | [`WorkArt.astro`](../src/components/WorkArt.astro)，当前用于示例版式 |
 | 工具品牌图标 | [`public/tool-logos/`](../public/tool-logos/)，来源与处理方式见 [TOOL-LOGOS.md](TOOL-LOGOS.md) |
