@@ -2714,6 +2714,25 @@
   line-height: 1.5;
 }
 
+.learning-link-card__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.36rem;
+  margin: 0.35rem 0 0;
+  padding: 0.42rem 0.58rem;
+  border-radius: 7px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.52;
+}
+
+.learning-link-card__note svg {
+  flex: none;
+  margin-top: 0.16rem;
+  color: var(--brand);
+}
+
 .learning-link-card__shot {
   display: flex;
   flex-direction: column;

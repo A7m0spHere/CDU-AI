@@ -3629,7 +3629,7 @@ test('学习站页面展示网站说明与首页截图、支持方向筛选且�
 
   const cards = page.locator('[data-link-item]');
   const total = await cards.count();
-  assert.equal(total, 10, '学习站页面应展示首批 10 个中文学习网站与个人技术博客');
+  assert.equal(total, 13, '学习站页面应展示 13 个中文学习网站与个人技术博客');
 
   const brokenImages = await page.evaluate(async () => {
     const imgs = [...document.querySelectorAll('.learning-link-card__frame img')];
@@ -3653,10 +3653,11 @@ test('学习站页面展示网站说明与首页截图、支持方向筛选且�
   assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), 4, '筛选个人作者技术博客应展示 4 站');
   assert.equal(new URL(page.url()).searchParams.get('group'), 'personal-blogs', '分组筛选应同步到 URL');
   await devBtn.click();
-  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), 7, '多选两个方向应展示 7 站');
+  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), 9, '多选两个方向应展示 9 站');
   await blogBtn.click();
   await devBtn.click();
-  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), total, '取消所有筛选后应恢复全部 10 站');
+  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), total, '取消所有筛选后应恢复全部 13 站');
+  assert.ok((await page.locator('.learning-link-card__note').count()) >= 1, '带版本提醒的学习站应展示提示说明');
 
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 844 });

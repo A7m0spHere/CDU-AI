@@ -85,6 +85,12 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
                         <p class="learning-link-card__meta">
                           <span>适合：{item.fitFor}</span>
                         </p>
+                        {item.note && (
+                          <p class="learning-link-card__note">
+                            <Icon name="info" size={13} />
+                            <span>{item.note}</span>
+                          </p>
+                        )}
                       </div>
 
                       <a
