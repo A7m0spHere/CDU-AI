@@ -248,7 +248,7 @@
 
 @media (max-height: 740px) {
   .theme-panel {
-    max-height: calc(100dvh - var(--header-h) - 1.5rem);
+    max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -268,13 +268,43 @@
   }
 
   .theme-panel {
-    max-height: calc(100dvh - var(--header-h) - 1.5rem);
+    max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    padding: 0.72rem 0.85rem 0.65rem;
   }
 
   .theme-panel::before {
     display: none;
+  }
+
+  .theme-panel__label {
+    margin-bottom: 0.38rem;
+  }
+
+  .theme-panel__label:not(:first-child) {
+    margin-top: 0.56rem;
+  }
+
+  .theme-panel__grid {
+    gap: 0.45rem 0.5rem;
+  }
+
+  .theme-swatch__circle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .theme-panel__foot {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    margin-top: 0.58rem;
+    padding-top: 0.45rem;
+  }
+
+  .theme-panel__link {
+    min-height: 40px;
+    padding: 0.35rem 0.55rem;
   }
 }
 

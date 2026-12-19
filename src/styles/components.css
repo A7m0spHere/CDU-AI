@@ -1060,6 +1060,14 @@
   }
 }
 
+@media (max-width: 760px), (pointer: coarse) {
+  .code-copy-btn {
+    min-width: 48px;
+    min-height: 40px;
+    padding: 0.35rem 0.72rem;
+  }
+}
+
 @media print {
   .code-copy-btn {
     display: none !important;

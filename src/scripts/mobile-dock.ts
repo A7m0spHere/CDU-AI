@@ -18,7 +18,9 @@ export function initMobileDock(): void {
   const hasOpenOverlay = (): boolean => {
     if (document.querySelector('dialog[open]')) return true;
     const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
-    return Boolean(menu?.open);
+    if (menu?.open) return true;
+    const themePanel = document.querySelector<HTMLElement>('[data-theme-panel]');
+    return Boolean(themePanel && !themePanel.hidden);
   };
 
   const syncState = () => {
@@ -81,6 +83,16 @@ export function initMobileDock(): void {
     attributeFilter: ['open'],
     childList: true,
   });
+
+  // 单独监听主题面板的 hidden 属性，避免筛选大量卡片时触发无关回调
+  const themePanel = document.querySelector<HTMLElement>('[data-theme-panel]');
+  if (themePanel) {
+    const themePanelObserver = new MutationObserver(() => syncState());
+    themePanelObserver.observe(themePanel, {
+      attributes: true,
+      attributeFilter: ['hidden'],
+    });
+  }
 
   mobile.addEventListener('change', () => {
     lastY = window.scrollY;

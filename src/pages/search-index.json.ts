@@ -97,13 +97,6 @@ export const GET: APIRoute = async () => {
       href: guideLinksHome.href,
       keywords: '学习站 学习友链 友链 学习网站 中文教程 公开课 交互图解',
     },
-    ...learningLinks.map((item) => ({
-      type: '学习站' as const,
-      title: item.name,
-      description: `${item.purpose} 适合：${item.fitFor}。`,
-      href: `${guideLinksHome.href}?group=${encodeURIComponent(item.group)}`,
-      keywords: [item.name, item.domain, learningLinkGroupMap.get(item.group)?.label ?? '', ...item.tags].join(' '),
-    })),
     {
       type: '页面',
       title: 'AI 工具资源',
@@ -325,6 +318,17 @@ export const GET: APIRoute = async () => {
   await appendSections(guides, '/guide');
   await appendSections(articles, '/guide/articles');
   await appendSections(works, '/works');
+
+  // 外部学习站放在站内正文与章节之后：按站名搜仍因标题分高居前，按概念词搜时优先命中站内原创内容。
+  items.push(
+    ...learningLinks.map((item) => ({
+      type: '学习站' as const,
+      title: item.name,
+      description: `${item.purpose} 适合：${item.fitFor}。`,
+      href: `${guideLinksHome.href}?group=${encodeURIComponent(item.group)}`,
+      keywords: [item.name, item.domain, learningLinkGroupMap.get(item.group)?.label ?? '', ...item.tags].join(' '),
+    })),
+  );
 
   return new Response(JSON.stringify(items), {
     headers: {
