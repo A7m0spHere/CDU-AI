@@ -139,16 +139,7 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
                 </div>
 
                 {(kindFilters.length > 0 || communityCount > 0) && (
-                  <div class="articles-filters" role="group" aria-label="按内容形态筛选" data-articles-filters>
-                    <button
-                      class="articles-filter-pill"
-                      type="button"
-                      data-filter-kind="all"
-                      aria-pressed="true"
-                    >
-                      <span>全部</span>
-                      <span class="articles-filter-pill__count mono">{articles.length}</span>
-                    </button>
+                  <div class="articles-filters" role="group" aria-label="按内容形态筛选（可多选）" data-articles-filters>
                     {kindFilters.map((filter) => (
                       <button
                         class="articles-filter-pill"
@@ -262,9 +253,8 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
     const filterButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-kind]')];
     const items = [...root.querySelectorAll<HTMLElement>('[data-article-item]')];
     const total = items.length;
-    const validKinds = new Set(filterButtons.map((btn) => btn.dataset.filterKind ?? 'all'));
-
-    let activeKind = 'all';
+    const validKinds = new Set(filterButtons.map((btn) => btn.dataset.filterKind ?? '').filter(Boolean));
+    const selectedKinds = new Set<string>();
 
     const syncUrl = () => {
       const url = new URL(window.location.href);
@@ -272,29 +262,37 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
       if (query) url.searchParams.set('q', query);
       else url.searchParams.delete('q');
 
-      if (activeKind !== 'all') url.searchParams.set('kind', activeKind);
+      if (selectedKinds.size > 0) url.searchParams.set('kind', [...selectedKinds].join(','));
       else url.searchParams.delete('kind');
 
       window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     };
 
-    const matchesKind = (item: HTMLElement) => {
-      if (activeKind === 'all') return true;
-      if (activeKind === 'community') return item.dataset.community === 'true';
-      if (activeKind === '互动学习') {
+    const matchesSingleKind = (item: HTMLElement, kind: string) => {
+      if (kind === 'community') return item.dataset.community === 'true';
+      if (kind === '互动学习') {
         return item.dataset.kind === '互动学习' || item.dataset.interactive === 'true';
       }
-      return item.dataset.kind === activeKind;
+      return item.dataset.kind === kind;
+    };
+
+    const matchesKind = (item: HTMLElement) => {
+      if (selectedKinds.size === 0) return true;
+      for (const kind of selectedKinds) {
+        if (matchesSingleKind(item, kind)) return true;
+      }
+      return false;
     };
 
     const applyFilter = (updateUrl = true) => {
       const raw = input?.value.trim() ?? '';
       const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
-      const hasActiveFilter = terms.length > 0 || activeKind !== 'all';
+      const hasActiveFilter = terms.length > 0 || selectedKinds.size > 0;
       let visible = 0;
 
       for (const btn of filterButtons) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.filterKind === activeKind));
+        const id = btn.dataset.filterKind ?? '';
+        btn.setAttribute('aria-pressed', String(selectedKinds.has(id)));
       }
 
       for (const item of items) {
@@ -315,7 +313,7 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
 
     const reset = () => {
       if (input) input.value = '';
-      activeKind = 'all';
+      selectedKinds.clear();
       applyFilter();
       input?.focus();
     };
@@ -325,15 +323,21 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
     const initialQuery = initialParams.get('q');
     const initialKind = initialParams.get('kind');
     if (input && initialQuery) input.value = initialQuery;
-    if (initialKind && validKinds.has(initialKind)) activeKind = initialKind;
-    if (initialQuery || (initialKind && validKinds.has(initialKind))) {
+    if (initialKind) {
+      for (const kind of initialKind.split(',').map((s) => s.trim())) {
+        if (validKinds.has(kind)) selectedKinds.add(kind);
+      }
+    }
+    if (initialQuery || selectedKinds.size > 0) {
       applyFilter(false);
     }
 
     for (const btn of filterButtons) {
       btn.addEventListener('click', () => {
-        const nextKind = btn.dataset.filterKind ?? 'all';
-        activeKind = activeKind === nextKind && nextKind !== 'all' ? 'all' : nextKind;
+        const id = btn.dataset.filterKind ?? '';
+        if (!id) return;
+        if (selectedKinds.has(id)) selectedKinds.delete(id);
+        else selectedKinds.add(id);
         applyFilter();
       });
     }

@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-import { guideArticlesHome } from '../data/guide-nav';
+import { guideArticlesHome, guideLinksHome } from '../data/guide-nav';
 
 interface Props {
-  section?: 'guide' | 'articles';
+  section?: 'guide' | 'articles' | 'links';
   standalone?: boolean;
   isGuideHome?: boolean;
   isArticlesHome?: boolean;
+  isLinksHome?: boolean;
 }
 
 const {
@@ -14,9 +14,8 @@ const {
   standalone = false,
   isGuideHome = false,
   isArticlesHome = false,
+  isLinksHome = false,
 } = Astro.props;
-
-const articleCount = (await getCollection('articles')).length;
 ---
 
 <div
@@ -37,6 +36,12 @@ const articleCount = (await getCollection('articles')).length;
     aria-current={isArticlesHome ? 'page' : undefined}
   >
     <span>文章</span>
-    {articleCount > 0 && <span class="guide-mode-switch__count mono">{articleCount}</span>}
+  </a>
+  <a
+    class:list={['guide-mode-switch__item', { 'is-active': section === 'links' }]}
+    href={guideLinksHome.href}
+    aria-current={isLinksHome ? 'page' : undefined}
+  >
+    <span>学习站</span>
   </a>
 </div>

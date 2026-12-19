@@ -46,7 +46,13 @@ export const guideHome = {
 export const guideArticlesHome = {
   title: '文章',
   href: '/guide/articles/',
-  description: '不设分类、随时更新的 AI 实用教程、使用感悟与同学投稿，按标题按需选读。',
+  description: '随时更新的 AI 实用教程、使用感悟与同学投稿，支持按内容形态与关键词筛选。',
+} as const;
+
+export const guideLinksHome = {
+  title: '学习站',
+  href: '/guide/links/',
+  description: '精选免费公开的中文 AI 与计算机学习网站导航，附一句话作用说明与首页预览截图。',
 } as const;
 
 export const guideNavGroups: GuideNavGroup[] = [

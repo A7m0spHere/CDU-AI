@@ -38,6 +38,7 @@ export const footerGroups = [
     title: '探索',
     links: [
       { label: '学习指南/文章', href: '/guide/' },
+      { label: '学习站', href: '/guide/links/' },
       { label: '术语表', href: '/glossary/' },
       { label: '工具资源', href: '/tools/' },
       { label: '作品广场', href: '/works/' },

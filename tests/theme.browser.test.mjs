@@ -3569,6 +3569,7 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   assert.ok(total >= 3, '文章区应展示已发布文章');
 
   const practicalFilter = page.locator('[data-filter-kind="实操教程"]');
+  assert.equal(await page.locator('[data-filter-kind="all"]').count(), 0, '不应展示多余的「全部」筛选胶囊');
   await practicalFilter.click();
   assert.equal(await practicalFilter.getAttribute('aria-pressed'), 'true', '点击形态胶囊应更新 aria-pressed');
   if (hasFeatured) {
@@ -3577,9 +3578,11 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   assert.ok(new URL(page.url()).searchParams.get('kind') === '实操教程', '形态筛选应同步到 URL');
   const practicalCount = await page.locator('[data-article-item]:not([hidden])').count();
   assert.ok(practicalCount >= 1 && practicalCount < total, '形态胶囊应只保留匹配形态的文章');
-  await page.locator('[data-filter-kind="all"]').click();
+  await practicalFilter.click();
+  assert.equal(await practicalFilter.getAttribute('aria-pressed'), 'false', '再次点击已选胶囊应取消筛选');
+  assert.equal(await page.locator('[data-article-item]:not([hidden])').count(), total, '取消筛选后应恢复显示全部文章');
   if (hasFeatured) {
-    assert.equal(await featured.isVisible(), true, '切回全部后应恢复显示精选区');
+    assert.equal(await featured.isVisible(), true, '取消筛选后应恢复显示精选区');
   }
 
   const input = page.locator('[data-articles-search]');
@@ -3617,4 +3620,46 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   await page.waitForURL(url => url.pathname === '/guide/articles/');
   await page.waitForLoadState('load');
   await ready(page);
+});
+
+test('学习站页面展示网站说明与首页截图、支持方向筛选且手机端无溢出', async t => {
+  const page = await setup(t);
+  await page.goto(origin + '/guide/links/');
+  await ready(page);
+
+  const cards = page.locator('[data-link-item]');
+  const total = await cards.count();
+  assert.equal(total, 10, '学习站页面应展示首批 10 个中文学习网站与个人技术博客');
+
+  const brokenImages = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('.learning-link-card__frame img')];
+    for (const img of imgs) {
+      img.loading = 'eager';
+      if (!img.complete) {
+        await new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        });
+      }
+    }
+    return imgs.filter((img) => img.naturalWidth === 0).map((img) => img.getAttribute('src'));
+  });
+  assert.deepEqual(brokenImages, [], '所有学习站首页截图应成功加载');
+
+  assert.equal(await page.locator('[data-links-filter="all"]').count(), 0, '不应展示多余的「全部」筛选按钮');
+  const blogBtn = page.locator('[data-links-filter="personal-blogs"]');
+  const devBtn = page.locator('[data-links-filter="dev-foundations"]');
+  await blogBtn.click();
+  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), 4, '筛选个人作者技术博客应展示 4 站');
+  assert.equal(new URL(page.url()).searchParams.get('group'), 'personal-blogs', '分组筛选应同步到 URL');
+  await devBtn.click();
+  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), 7, '多选两个方向应展示 7 站');
+  await blogBtn.click();
+  await devBtn.click();
+  assert.equal(await page.locator('[data-link-item]:not([hidden])').count(), total, '取消所有筛选后应恢复全部 10 站');
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px 不应横向溢出`);
+  }
 });

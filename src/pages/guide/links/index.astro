@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuideModeSwitch from '../../../components/GuideModeSwitch.astro';
+import Icon from '../../../components/Icon.astro';
+import { guideLinksHome } from '../../../data/guide-nav';
+import { learningLinks, learningLinkGroups, learningLinkGroupMap } from '../../../data/learning-links';
+import { repository } from '../../../data/site';
+import '../../../styles/notion.css';
+
+const groupFilters = learningLinkGroups
+  .map((group) => ({
+    ...group,
+    count: learningLinks.filter((item) => item.group === group.id).length,
+  }))
+  .filter((group) => group.count > 0);
+
+const suggestParams = new URLSearchParams({
+  template: 'doc-correction.yml',
+  title: '[学习站推荐] ',
+  page: guideLinksHome.href,
+});
+const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
+---
+
+<BaseLayout title={guideLinksHome.title} description={guideLinksHome.description}>
+  <div class="wiki-shell guide-doc-shell">
+    <div class="container articles-shell links-shell">
+      <div class="guide-paper notion-page articles-page links-page">
+        <div class="wiki-main">
+          <GuideModeSwitch section="links" standalone isLinksHome />
+
+          <header class="articles-head">
+            <div class="articles-head__copy">
+              <p class="articles-head__eyebrow">精选中文学习资源 · 附作用说明与首页预览</p>
+              <h1>{guideLinksHome.title}</h1>
+            </div>
+            <a class="articles-submit-btn" href={suggestUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="compass" size={14} />
+              <span>推荐学习站</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </header>
+
+          <p class="links-intro">
+            读完入门主线与站内文章后，想继续往外看高质量的免费公开中文学习资料，可以直接从下面挑站进入。收录仅作学习索引，外部网站内容与访问情况以原站为准。
+          </p>
+
+          <section class="links-workspace" aria-label="精选学习网站列表" data-links-root>
+            <div class="links-bar">
+              <div class="articles-filters links-filters" role="group" aria-label="按学习方向筛选（可多选）">
+                {groupFilters.map((group) => (
+                  <button
+                    class="articles-filter-pill"
+                    type="button"
+                    data-links-filter={group.id}
+                    aria-pressed="false"
+                  >
+                    <span>{group.label}</span>
+                    <span class="articles-filter-pill__count mono">{group.count}</span>
+                  </button>
+                ))}
+              </div>
+              <p class="articles-toolbar__count mono" data-links-count aria-live="polite">
+                共 {learningLinks.length} 站
+              </p>
+            </div>
+
+            <ul class="learning-links-grid" role="list">
+              {learningLinks.map((item) => {
+                const groupLabel = learningLinkGroupMap.get(item.group)?.label ?? '';
+                return (
+                  <li class="learning-links-grid__item" data-link-item data-group={item.group}>
+                    <article class="learning-link-card">
+                      <div class="learning-link-card__header">
+                        <div class="learning-link-card__title-row">
+                          <h2 class="learning-link-card__title">
+                            <a href={item.url} target="_blank" rel="noopener noreferrer">
+                              <span>{item.name}</span>
+                              <Icon name="arrow-up-right" size={14} class="learning-link-card__ext" />
+                            </a>
+                          </h2>
+                          {groupLabel && <span class="article-kind-pill">{groupLabel}</span>}
+                        </div>
+                        <p class="learning-link-card__purpose">{item.purpose}</p>
+                        <p class="learning-link-card__meta">
+                          <span>适合：{item.fitFor}</span>
+                        </p>
+                      </div>
+
+                      <a
+                        class="learning-link-card__shot"
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`打开 ${item.name}（新窗口）`}
+                      >
+                        <div class="learning-link-card__chrome" aria-hidden="true">
+                          <span class="learning-link-card__dots">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <span class="learning-link-card__domain mono">{item.domain}</span>
+                        </div>
+                        <div class="learning-link-card__frame">
+                          <img
+                            src={item.screenshot.src}
+                            alt={item.screenshot.alt}
+                            width={item.screenshot.width}
+                            height={item.screenshot.height}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      </a>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-links-root]');
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-links-filter]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-link-item]')];
+    const countEl = root.querySelector<HTMLElement>('[data-links-count]');
+    const total = items.length;
+    const validGroups = new Set(buttons.map((btn) => btn.dataset.linksFilter ?? '').filter(Boolean));
+    const selectedGroups = new Set<string>();
+
+    const apply = (sync = true) => {
+      const hasSelection = selectedGroups.size > 0;
+      let visible = 0;
+      for (const btn of buttons) {
+        const id = btn.dataset.linksFilter ?? '';
+        btn.setAttribute('aria-pressed', String(selectedGroups.has(id)));
+      }
+      for (const item of items) {
+        const group = item.dataset.group ?? '';
+        const matched = !hasSelection || selectedGroups.has(group);
+        item.hidden = !matched;
+        if (matched) visible += 1;
+      }
+      if (countEl) {
+        countEl.textContent = hasSelection ? `显示 ${visible} / ${total} 站` : `共 ${total} 站`;
+      }
+      if (sync) {
+        const url = new URL(window.location.href);
+        if (hasSelection) url.searchParams.set('group', [...selectedGroups].join(','));
+        else url.searchParams.delete('group');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    };
+
+    const initialGroup = new URLSearchParams(window.location.search).get('group');
+    if (initialGroup) {
+      for (const id of initialGroup.split(',').map((s) => s.trim())) {
+        if (validGroups.has(id)) selectedGroups.add(id);
+      }
+      if (selectedGroups.size > 0) apply(false);
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.linksFilter ?? '';
+        if (!id) return;
+        if (selectedGroups.has(id)) selectedGroups.delete(id);
+        else selectedGroups.add(id);
+        apply();
+      });
+    }
+  }
+</script>

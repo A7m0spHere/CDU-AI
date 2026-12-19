@@ -73,6 +73,7 @@ const expectedRoutes = [
   'events/archive/2026-ai-challenge/index.html',
   'guide/index.html',
   'guide/articles/index.html',
+  'guide/links/index.html',
   'glossary/index.html',
   'tools/index.html',
   'works/index.html',
@@ -932,9 +933,10 @@ test('学习指南目录与文章区：入门分组、随时更新的文章列�
   assert.ok(sidebarStart > -1, '指南页缺少侧边栏');
   const sidebarHtml = html.slice(sidebarStart, html.indexOf('</aside>', sidebarStart));
 
-  // 顶部双轨切换：入门 / 文章
+  // 顶部三轨切换：入门 / 文章 / 学习站
   assert.ok(sidebarHtml.includes('class="guide-mode-switch"'), '侧边栏缺少入门与文章切换');
   assert.ok(sidebarHtml.includes('href="/guide/articles/"'), '侧边栏缺少文章区入口');
+  assert.ok(sidebarHtml.includes('href="/guide/links/"'), '侧边栏缺少学习站入口');
 
   // 两个精简入门分组按规划顺序出现（去除冗余的第三组折叠盒）
   const groupLabels = ['入门起点', '上手与核验'];
@@ -972,6 +974,11 @@ test('学习指南目录与文章区：入门分组、随时更新的文章列�
   assert.ok(!aboutHtml.includes('template=experience-submission.yml'), '关于页不应保留已下线的经验投稿模板链接');
   const search = JSON.parse(await read('search-index.json'));
   assert.ok(search.some((item) => item.href === '/guide/articles/'), '站内搜索缺少文章列表页入口');
+  assert.ok(search.some((item) => item.href === '/guide/links/'), '站内搜索缺少学习站入口');
+  const linksIndex = await read('guide/links/index.html');
+  assert.match(linksIndex, /data-links-root/, '学习站页面缺少筛选工作区');
+  assert.ok(linksIndex.includes('/images/learning-links/namiai.webp'), '学习站页面缺少首页截图');
+  assert.ok(search.some((item) => item.type === '学习站'), '站内搜索缺少学习站条目');
   for (const slug of articleSlugs) {
     assert.ok(articlesIndex.includes(`href="/guide/articles/${slug}/"`), '文章列表缺少文章链接：' + slug);
     const articleHtml = await read(`guide/articles/${slug}/index.html`);

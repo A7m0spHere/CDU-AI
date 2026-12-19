@@ -7,7 +7,8 @@ import { tools, toolCategories, toolCapabilities } from '../data/tools';
 import { getToolSectionLabels } from '../lib/tool-catalog.mjs';
 import { glossaryCategoryName } from '../data/glossary';
 import { scenarioQueries } from '../data/home-scenarios';
-import { guideHome } from '../data/guide-nav';
+import { guideHome, guideLinksHome } from '../data/guide-nav';
+import { learningLinks, learningLinkGroupMap } from '../data/learning-links';
 import { challengeConfig, ruleSections } from '../data/challenge';
 import { challengeWorks, safeWorkUrl, starterTemplates } from '../data/showcase';
 import { makingNotes } from '../data/challenge-notes-2026';
@@ -15,7 +16,7 @@ import { archivedChallenges } from '../data/challenge-archive';
 import { challengeArchivePath, getChallengePhase } from '../lib/challenge-phase';
 
 interface SearchItem {
-  type: '指南' | '文章' | '章节' | '工具' | '作品' | '术语' | '页面';
+  type: '指南' | '文章' | '学习站' | '章节' | '工具' | '作品' | '术语' | '页面';
   title: string;
   description: string;
   href: string;
@@ -85,10 +86,24 @@ export const GET: APIRoute = async () => {
     {
       type: '页面',
       title: '文章 · 随时更新与同学投稿',
-      description: '不设分类的 AI 实用教程、使用感悟与同学投稿，按标题按需选读。',
+      description: '随时更新的 AI 实用教程、使用感悟与同学投稿，支持按内容形态与关键词筛选。',
       href: '/guide/articles/',
       keywords: '文章 专栏 心得 感悟 教程 投稿 实践 随时更新',
     },
+    {
+      type: '页面',
+      title: `${guideLinksHome.title} · 精选中文学习网站`,
+      description: guideLinksHome.description,
+      href: guideLinksHome.href,
+      keywords: '学习站 学习友链 友链 学习网站 中文教程 公开课 交互图解',
+    },
+    ...learningLinks.map((item) => ({
+      type: '学习站' as const,
+      title: item.name,
+      description: `${item.purpose} 适合：${item.fitFor}。`,
+      href: `${guideLinksHome.href}?group=${encodeURIComponent(item.group)}`,
+      keywords: [item.name, item.domain, learningLinkGroupMap.get(item.group)?.label ?? '', ...item.tags].join(' '),
+    })),
     {
       type: '页面',
       title: 'AI 工具资源',
