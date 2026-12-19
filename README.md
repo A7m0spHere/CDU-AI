@@ -18,20 +18,24 @@
 
 | 板块 | 内容与边界 |
 | --- | --- |
-| **学习指南/文章** | 分为按序推进的「入门」主线与不设分类、随时更新的「文章」区（`/guide/articles/`），支持页内标题筛选与 GitHub 网页投稿。 |
+| **学习指南/文章** | 分为「入门」主线、支持形态筛选与工具直达的「文章」区（`/guide/articles/`），以及带首页预览的中文「学习站」导航（`/guide/links/`），支持 GitHub 网页投稿。 |
 | **工具资源** | 按主要用途整理的工具、项目与开源资源索引，支持分类筛选、关键词搜索与本地收藏。收录不等于推荐，暂不收录独立模型。 |
 | **AI 术语表** | 分 AI 基础与 Vibe Coding 延伸分支的词典目录与详情页，提供白话解释、来源与词条互链；AI 初审不等同于人工复审。 |
 | **作品广场与活动** | 展示往届赛事归档、规则、新手模板及经作者授权的参赛作品；社区功能暂不开放。 |
 | **搜索与阅读体验** | 支持全站快捷键搜索（`Ctrl / Cmd + K`）、多套与自定义主题，以及桌面端页内目录与移动端快捷导航。 |
 
 <details>
-<summary>查看更多界面截图（历史构建预览）</summary>
+<summary>查看更多界面截图（桌面端与手机端）</summary>
+
+![手机端浏览界面：首页、工具 App 网格与作品单列卡片](docs/screenshots/mobile-preview.png)
+
+![学习站中文资源导航与首页预览](docs/screenshots/learning-links.png)
+
+![工具资源目录界面](docs/screenshots/tools.png)
 
 ![首页应用场景与任务入口](docs/screenshots/home-scenarios.png)
 
 ![首页探索入口与主图书馆线稿](docs/screenshots/home-explore.png)
-
-![工具资源目录界面](docs/screenshots/tools.png)
 
 ![第八届 AI 创作挑战赛详情页](docs/screenshots/events-hero.png)
 
@@ -68,4 +72,4 @@ npm run test:browser  # Playwright 浏览器回归（需先 npm run build）
 
 ## 许可与素材
 
-[代码许可（MIT）](LICENSE) · [素材来源与使用说明](docs/README.md#品牌素材与截图) · [贡献与致谢](CONTRIBUTORS.md)
+[代码许可（MIT）](LICENSE) · [品牌、素材与截图](docs/README.md#品牌素材与截图) · [贡献与致谢](CONTRIBUTORS.md)

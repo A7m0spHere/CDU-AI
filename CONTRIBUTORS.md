@@ -13,8 +13,8 @@
 | [@A7m0spHere](https://github.com/A7m0spHere) | 项目发起、维护与内容审校 | [维护记录](#项目发起与维护)、[阶段维护成果](#阶段维护成果) |
 | [@FJHin](https://github.com/FJHin) | 内容、结构与交互 | [PR #1](https://github.com/A7m0spHere/CDU-AI/pull/1)、[PR #48](https://github.com/A7m0spHere/CDU-AI/pull/48) |
 | [@kdjdhe](https://github.com/kdjdhe) | 内容初稿、代码与交互 | [PR #26](https://github.com/A7m0spHere/CDU-AI/pull/26)、[PR #35](https://github.com/A7m0spHere/CDU-AI/pull/35) |
-| [@QiLiMiao](https://github.com/QiLiMiao) | 主题系统与交互 | [PR #31](https://github.com/A7m0spHere/CDU-AI/pull/31)、[PR #32](https://github.com/A7m0spHere/CDU-AI/pull/32) |
-| [@litangking114](https://github.com/litangking114) | 赛事内容与报名入口 | [PR #43](https://github.com/A7m0spHere/CDU-AI/pull/43)、[PR #44](https://github.com/A7m0spHere/CDU-AI/pull/44)、[PR #46](https://github.com/A7m0spHere/CDU-AI/pull/46) |
+| [@QiLiMiao](https://github.com/QiLiMiao) | 主题系统与交互 | [PR #31](https://github.com/A7m0spHere/CDU-AI/pull/31)、[PR #32](https://github.com/A7m0spHere/CDU-AI/pull/32)、[PR #54](https://github.com/A7m0spHere/CDU-AI/pull/54) |
+| [@litangking114](https://github.com/litangking114) | 赛事内容与报名入口 | [PR #43](https://github.com/A7m0spHere/CDU-AI/pull/43)、[PR #44](https://github.com/A7m0spHere/CDU-AI/pull/44)、[PR #46](https://github.com/A7m0spHere/CDU-AI/pull/46)、[PR #53](https://github.com/A7m0spHere/CDU-AI/pull/53) |
 
 ## 项目发起与维护
 
@@ -30,6 +30,12 @@
 ### 阶段维护成果
 
 以下按时间段记录 **[@A7m0spHere](https://github.com/A7m0spHere)** 的阶段维护成果；外部贡献者的初稿、代码与主题设计按各自条目独立署名。
+
+#### 2026-12-01—2026-12-19
+
+- **M0 结项与赛事归档（2026-12-01—2026-12-12）**：完成第八届 AI 创作挑战赛赛后归档与脱敏获奖名单整理、增补工具目录条目，完成 M0 工程核验与结项并启动 M1 内容共建。见 [PR #56](https://github.com/A7m0spHere/CDU-AI/pull/56)–[PR #59](https://github.com/A7m0spHere/CDU-AI/pull/59)。
+- **文章区与学习站三轨上线（2026-12-14—2026-12-19）**：扩展学习指南为「入门 / 文章 / 学习站」三轨，上线文章区形态筛选、相关推荐与工具直达并发布 6 篇实用文章，上线 13 个带首页预览的中文学习站导航。见 [PR #61](https://github.com/A7m0spHere/CDU-AI/pull/61)、[PR #62](https://github.com/A7m0spHere/CDU-AI/pull/62)、[PR #63](https://github.com/A7m0spHere/CDU-AI/pull/63)。
+- **手机端交互打磨与文档精简（2026-12-19）**：优化移动端主题面板/目录悬浮按钮退避联动、作品广场单列卡片、工具页横滑渐隐与触控热区，修复站内搜索排序，并同步瘦身开发文档与刷新 README 截图。见 [PR #63](https://github.com/A7m0spHere/CDU-AI/pull/63)。
 
 #### 2026-11-22—2026-11-25
 
@@ -82,16 +88,30 @@
 
 ## 参考项目与资料
 
-以下项目为本站的信息组织、作品展示或贡献记录方式提供了参考。这里记录具体借鉴范围，与上方的人员贡献分别列出。
+以下项目、作者与开源素材为本站的信息组织、文章内容、字体与视觉素材提供了直接参考或依据。这里记录具体范围，与上方仓库人员贡献分别列出。
 
-| 项目 | 参考范围 |
+### 架构、目录与方法参考
+
+| 项目 / 来源 | 参考范围 |
 | --- | --- |
-| [AI 科研入门指南](https://github.com/Takamatsu-Hikaru/AI-Research-Guide) | 按阶段组织长文、内容清单，以及从内容生成导航与校验的组织方式；本站沿用自己的 Astro 实现 |
+| [AI 科研入门指南（UESTC AI）](https://github.com/Takamatsu-Hikaru/AI-Research-Guide) | 按阶段组织长文、内容清单，以及从内容生成导航与校验的组织方式；本站沿用自己的 Astro 实现 |
 | [AI Demo 作品集](https://github.com/deepdemos/ds-demos-showcase) | 作品广场的分类、状态标注与记录创作过程的思路 |
 | [WayToAGI](https://github.com/WayToAGI) | 按工具和使用场景组织目录入口的方式 |
 | [dsh-status-rotator](https://github.com/01Virex/dsh-status-rotator) | 按贡献类型分组、关联 PR、支持笔名与匿名的致谢记录方式；本文件按这一组织思路编写 |
+| [DeepSeek Harness（`dsh-prose-standard`）](https://github.com/deepseek-ai/deepseek-harness) | 课程文档去「AI 味」写作规范参考（见 [去 AI 味文章](src/content/articles/remove-ai-tone.md)） |
+| [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | 工作流（Workflow）与智能体（Agent）边界辨析参考（见 [工作流与智能体文章](src/content/articles/workflow-vs-agent.md)） |
 
-页面排版与动效参考的对应关系见[设计评审记录](docs/records/design-review.md#3-参考与借鉴边界)和[设计系统](docs/DESIGN-SYSTEM.md)。第三方工具图标的出处与处理方式单独记录在 [TOOL-LOGOS.md](docs/TOOL-LOGOS.md)。
+### 内容配图、字体与开源素材致谢
+
+| 来源 / 作者 | 使用范围与许可说明 |
+| --- | --- |
+| [aa1143 / NamiGPT](https://github.com/aa1143/NamiGPT)（纳米AI · [namiai.tech](https://namiai.tech/)） | [交互式 HTML 图解文章](src/content/articles/visual-html-learning.md)中的矩阵注意力动态配图 `namigpt-matrix-attention.gif`；按上游仓库标注沿用 CC BY-NC 4.0（署名、禁止商用） |
+| 星环无限 Rinfinity | [《苹果手机订阅 ChatGPT》](src/content/articles/iphone-subscribe-chatgpt.md)步骤与操作截图源自其公开图文教程（已剔除第三方推广，仅保留官方参考链接；步骤截图版权归原作者所有） |
+| [TakWolf / Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) | 像素方块主题字体与赛事双行标题字体子集，SIL OFL 1.1 |
+| [fornarwhal / deepseek-whale-girl-icon](https://github.com/fornarwhal/deepseek-whale-girl-icon) | 「鲸鱼娘」主题背景图上游来源（保留上游署名：上善无形 / ZipZipPipe / QYQCAMIAO；上游标注 CC BY-NC-SA 4.0） |
+| 中文学习站与开源作者们 | 感谢 [`/guide/links/`](src/data/learning-links.ts) 收录的 13 个公开学习网站、高校开源手册与个人技术博客（纳米AI、Tw93、蒋炎岩、Aragakey、UESTC AI、NJUAgent、CS 自学指南、Hugging Face、Full Stack Open、Maki Math、MDN、Pro Git、Prompting Guide），各站内容与版权归原站所有 |
+
+页面排版与动效参考见[设计评审记录](docs/records/design-review.md#3-参考与借鉴边界)和[设计系统](docs/DESIGN-SYSTEM.md)；第三方工具品牌图标见 [TOOL-LOGOS.md](docs/TOOL-LOGOS.md)，主题素材许可细则见 [THEME-ASSETS.md](docs/THEME-ASSETS.md)，品牌与页面截图登记见 [docs/README.md](docs/README.md#品牌素材与截图)。
 
 ## 记录说明
 

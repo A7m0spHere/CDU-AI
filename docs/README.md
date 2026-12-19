@@ -9,6 +9,7 @@
 | 查看 M0 结项依据、AI 核验范围和 M1 首批任务 | [M0 结项与 M1 启动](records/m0-closeout.md) |
 | 在 GitHub 网页改字、投稿文章或反馈错误 | [贡献指南](../CONTRIBUTING.md) |
 | 新增指南、文章、术语或作品示例 | [内容维护规范](CONTENT-GUIDE.md) |
+| 新增、更新或核对学习站导航条目 | [学习站数据规范](CONTENT-GUIDE.md#学习站数据) |
 | 调整指南分组、阅读顺序或「可选读」标记 | [指南目录维护](CONTENT-GUIDE.md#目录归属srcdataguide-navts) |
 | 调整正文右侧「本页目录」 | [阅读布局与显示规则](DESIGN-SYSTEM.md#3-信息密度与布局) · [浏览器验证](MAINTAINING.md#浏览器回归) |
 | 核对来源、记录内容审核或真实经验 | [内容可信度与审校](CONTENT-REVIEW.md) |
@@ -32,7 +33,8 @@
 | 内容 | 源文件 | 维护要点 |
 | --- | --- | --- |
 | 学习指南（入门主线） | [`src/content/guide/`](../src/content/guide/) | 复制模板后，在 [`guide-nav.ts`](../src/data/guide-nav.ts) 登记 slug 和分组 |
-| 文章与投稿 | [`src/content/articles/`](../src/content/articles/) | 复制 `_TEMPLATE.md` 后直接放入，不设分类，按 `updated` 倒序展示于 `/guide/articles/` |
+| 文章与投稿 | [`src/content/articles/`](../src/content/articles/) | 复制 `_TEMPLATE.md` 后直接放入，支持内容形态筛选与工具直达，按 `updated` 倒序展示于 `/guide/articles/` |
+| 学习站导航 | [`src/data/learning-links.ts`](../src/data/learning-links.ts) | 按方向分组维护中文学习站，配 16:10 首页截图（`public/images/learning-links/`） |
 | 指南配图 | [`src/assets/guide/`](../src/assets/guide/) | 正文用相对路径引用，alt 必填；示意图优先 SVG，位图用 WebP |
 | 术语 | [`src/content/glossary/`](../src/content/glossary/) | 分类取自 [`glossary.ts`](../src/data/glossary.ts)，审核结论按实际情况标注 |
 | 作品示例 | [`src/content/works/`](../src/content/works/) | 保留 `status: example`，不虚构真实投稿 |
@@ -97,10 +99,9 @@ PR 按[贡献流程](../CONTRIBUTING.md#7-审稿与合并维护者检查清单)�
 | 苹果订阅文章步骤图 | [`public/images/articles/iphone-subscribe-chatgpt/`](../public/images/articles/iphone-subscribe-chatgpt/)（`step-01.webp`～`step-07.webp`），由原公开图文教程（原作者：星环无限 Rinfinity）配图转制 WebP，文末以纯文字标注来源，版权归原作者所有 |
 | 安卓订阅文章配图 | [`public/images/articles/android-subscribe-chatgpt/`](../public/images/articles/android-subscribe-chatgpt/)（`step-flow.webp`、`troubleshoot.webp`），本站原创绘制的流程总览与排查速查图，沿用仓库代码 MIT 许可 |
 | 学习站首页截图 | [`public/images/learning-links/`](../public/images/learning-links/)（13 张 16:10 WebP 截图），采集于 2026-12-19 的对应公开学习网站与个人技术博客首页，仅用于 `/guide/links/` 导航预览，页面内容与版权归原站所有 |
-| 赛事页首屏预览 | [`events-hero.png`](screenshots/events-hero.png)，采集于 2026-11-21 的本地生产构建 |
 | 作品封面组件 | [`WorkArt.astro`](../src/components/WorkArt.astro)，当前用于示例版式 |
 | 工具品牌图标 | [`public/tool-logos/`](../public/tool-logos/)，来源与处理方式见 [TOOL-LOGOS.md](TOOL-LOGOS.md) |
 | 主题图片、贴图与字体 | 来源、署名及各自许可见 [THEME-ASSETS.md](THEME-ASSETS.md) |
-| README 界面预览 | [`home.png`](screenshots/home.png) 与 [`home-scenarios.png`](screenshots/home-scenarios.png) 采集于 2026-10-27，[`home-explore.png`](screenshots/home-explore.png) 采集于 2026-11-12，[`tools.png`](screenshots/tools.png) 采集于 2026-11-20，[`events-hero.png`](screenshots/events-hero.png) 采集于 2026-11-21，均为本地生产构建截图 |
+| README 界面预览 | [`docs/screenshots/`](screenshots/)（含 `home.png`、`mobile-preview.png`、`learning-links.png`、`tools.png`、`home-scenarios.png`、`home-explore.png`、`events-hero.png`），均于 2026-12-19 采集自本地生产构建 |
 
 代码使用 [MIT License](../LICENSE)。角色插画由维护者提供，复用请先联系维护组；第三方工具品牌图标的出处与使用说明见 [TOOL-LOGOS.md](TOOL-LOGOS.md)。主题图片、像素贴图与字体按 [THEME-ASSETS.md](THEME-ASSETS.md) 中记录的来源、署名及各自许可使用，其中奶鲸为维护者确认的 AI 创作图，鲸鱼娘沿用上游标注的 CC BY-NC-SA 4.0；文章配图 `namigpt-matrix-attention.gif` 沿用上游 NamiGPT 标注的 CC BY-NC 4.0（署名「纳米AI」并附 [namiai.tech](https://namiai.tech)，禁止商用）。
