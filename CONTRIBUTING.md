@@ -51,7 +51,8 @@ Issue 表单用于向维护者反馈、建议具体修改或分享经验：
 | 要改什么 | 文件 |
 | --- | --- |
 | 学习指南正文（入门主线） | [`src/content/guide/`](src/content/guide/)，一篇 Markdown = 一个模块 |
-| 随时更新的文章与投稿 | [`src/content/articles/`](src/content/articles/)，不设分类，按 `updated` 倒序展示于 `/guide/articles/` |
+| 随时更新的文章与投稿 | [`src/content/articles/`](src/content/articles/)，支持内容形态筛选与工具直达，按 `updated` 倒序展示于 `/guide/articles/` |
+| 学习站中文导航 | [`src/data/learning-links.ts`](src/data/learning-links.ts)，配合 `public/images/learning-links/` 的 16:10 首页截图展示于 `/guide/links/` |
 | 指南侧栏分组名称与说明 | [`src/data/guide-nav.ts`](src/data/guide-nav.ts) 中 `guideNavGroups` 的 `label` 与 `description` |
 | 指南阶段与排序 | frontmatter 的 `stage` 决定阶段归属，`order` 用于集合排序；章节翻页按 `guide-nav.ts` 的目录顺序 |
 | 指南目录条目与占位章节 | [`src/data/guide-nav.ts`](src/data/guide-nav.ts) 中各分组的 `items`；新增指南必须登记对应 slug |
@@ -76,7 +77,8 @@ Issue 表单用于向维护者反馈、建议具体修改或分享经验：
 | 内容 | 按哪份规范填写 |
 | --- | --- |
 | 学习指南 | [指南字段与新增流程](docs/CONTENT-GUIDE.md#3-学习指南-frontmatter)：登记目录 slug；`stage` 负责阶段归属，`order` 在指南集合内全局唯一 |
-| 文章与投稿 | [文章模板与规范](docs/CONTENT-GUIDE.md#0-从模板开始)：放进 `src/content/articles/`，无需登记目录或分类；字段参见 [`src/content/articles/_TEMPLATE.md`](src/content/articles/_TEMPLATE.md) |
+| 文章与投稿 | [文章区字段与写法](docs/CONTENT-GUIDE.md#文章区-frontmatter)：放进 `src/content/articles/`，无需登记目录，按 `updated` 倒序展示 |
+| 学习站 | [学习站数据与截图约定](docs/CONTENT-GUIDE.md#学习站数据)：维护 `src/data/learning-links.ts` 并附 16:10 首页截图 |
 | 作品 | [作品示例规范](docs/CONTENT-GUIDE.md#4-作品示例-frontmatter)：仍保留 `status: example`，不写成真实学生投稿 |
 | 术语 | [术语写作规范](docs/CONTENT-GUIDE.md#5-术语表)：区分 AI 与延伸分支，正文由人规划起草；可选交互区块见模板 |
 | 工具 | [工具数据规范](docs/CONTENT-GUIDE.md#6-工具数据)：维护 TypeScript 数组，核对官方入口、来源与图标 |
@@ -177,7 +179,7 @@ npm run verify     # 类型检查、内容与文档校验、构建、测试、�
 
 ## 10. 仓库管理设置（需要管理员权限）
 
-分支保护、Rulesets、Actions 权限、合并方式和只读核对命令见 [维护者操作说明](docs/MAINTAINING.md#仓库管理设置)。其中保留了 2026-10-20 的核对快照；使用前需重新核实远端状态。
+分支保护、Rulesets、Actions 权限、合并方式和只读核对命令见 [维护者操作说明](docs/MAINTAINING.md#仓库管理设置)；使用前需重新核实远端状态。
 
 ## 11. 提交信息规范
 

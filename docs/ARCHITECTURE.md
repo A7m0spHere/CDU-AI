@@ -46,8 +46,9 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 /
 ├── guide/                  欢迎页与学习指南入门主线
 │   ├── [slug]/             入门主线章节，标题旁提供文档编辑 Issue 入口
-│   └── articles/           不设分类、随时更新的文章与同学投稿列表（支持页内标题筛选与投稿入口）
-│       └── [slug]/         单篇文章阅读页（Notion 风格排版 + 本页目录 + 近期文章）
+│   ├── articles/           文章与同学投稿列表（支持形态筛选、标题搜索与工具直达）
+│   │   └── [slug]/         单篇文章阅读页（Notion 风格排版 + 本页目录 + 相关文章）
+│   └── links/              中文学习站导航（按方向筛选 + 16:10 首页预览）
 ├── glossary/               术语表（分支树筛选 + 现代词典目录，条目由内容集合生成）
 │   └── [id]/               单个术语的极简维基详解（定义、机制、边界与词条互链）
 ├── tools/                  工具资源（桌面侧栏筛选 + 目录搜索；手机端 App 图标网格与底部详情抽屉）
@@ -65,38 +66,26 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 └── 404                     兜底页
 ```
 
-顶栏提供学习指南、术语表、工具资源、作品广场、活动及关于与共建入口，首页由品牌标识返回。社区暂不开放，仅保留提示页与页脚入口。学习指南正文采用 Notion 风格排版，不新增独立文档站。
-顶栏提供全局搜索（Ctrl/Cmd + K）与主题切换；手机端提供底部拇指快捷栏（`MobileDock`）、首页显性搜索按钮、文章页「本页小节」抽屉、代码块一键复制与窄屏表格横滑；工具页在桌面端使用左侧筛选栏与卡片网格，移动端使用可展开的横向分类条，可在 App 图标网格与列表之间切换，点击条目打开底部详情抽屉。收藏和最近使用仅存于当前浏览器。
+顶栏提供学习指南、术语表、工具资源、作品广场、活动及关于与共建入口，首页由品牌标识返回；全局搜索（Ctrl/Cmd + K）与主题切换位于顶栏，移动端提供底部快捷栏（`MobileDock`）、文章「本页小节」抽屉与工具页 App 图标网格/底部抽屉（收藏与最近使用仅存本地）。学习指南正文采用 Notion 风格排版，不另建独立文档站；社区暂不开放，仅保留提示页。
 
-[赛事目录](../src/data/competitions.ts)登记比赛、封面、赛程与归档链接。活动总览按报名起始时间与赛事结束时间区分即将开始、进行中和已归档。构建时生成完整列表，客户端按时间更新状态并提供筛选。无脚本时保留各届的原生链接。作品广场只展示已登记作品集的赛事。仅有第八届作品集时展示横幅及授权作品预览，可直接进入对应手记。多届赛事使用封面网格。原有的赛程和作品锚点在浏览器中转到对应届次。
+赛事与作品展示的数据边界（均以静态数据驱动，不托管外部作品源码，不入库参赛者私人信息）：
 
-第八届的赛程与规则见 [赛事数据](../src/data/challenge-2026.ts)，历史版本由 [归档数据](../src/data/challenge-archive.ts) 登记。[赛事阶段](../src/lib/challenge-phase.ts)控制单届详情和规则页的报名、提交、回顾入口。首页不再显示赛事横幅。
-
-单届作品集的模板与参赛作品由 [`src/data/showcase.ts`](../src/data/showcase.ts) 维护。模板演示在 `public/templates/`，模板包在 `public/downloads/templates/`。参赛作品只记录公开链接、介绍与授权状态，不复制、不托管作品内容。模板详情页 `/works/template/{slug}/` 的「启动提示词」由 [`src/lib/template-start-prompt.ts`](../src/lib/template-start-prompt.ts) 从模板数据与赛事配置生成，复制内容与页面展示同源。作品集和模板详情页在构建时判断赛事阶段，赛事结束后将活动入口改为当届归档。
-
-第八届赛事的[制作手记](../src/data/challenge-notes-2026.ts)由[手记组件](../src/components/ChallengeMakingNotes.astro)在第八届作品集中展示。内容由 AI 辅助整理，保留作品名、组别、问题、改动与验证边界。只发布脱敏后的编辑稿，原始记录、报名表、聊天截图和访问凭据不入库。匿名手记的公开体验入口与带作者信息的作品详情分别维护，均需核对展示授权和访问范围。
-
-卡片[截图](../src/assets/works/2026/)取自赛事作品的公开页面，按原作品归属用于成果展示。课表画面使用虚构测试数据，链接指向使用说明。辩论助手展示预置样例。图片通过 Astro 构建为 WebP，标有 `data-zoomable` 的图片与指南共用[图片灯箱](../src/scripts/image-lightbox.ts)。更新时检查截图及落地页的可见信息，避免把私人分享参数写进链接。
-
-赛后名单在 [赛事归档](../src/data/challenge-archive.ts) 按届次挂接，与赛前奖项名额分开维护。第八届的[名单数据](../src/data/challenge-awards-2026.ts)仅包含组别、奖项和作品名。合议稿在开发预览中标为待核对，普通生产构建不展示。名单和搜索入口共用同一份归档数据。
+| 数据模块 | 职责与边界 |
+| --- | --- |
+| [`competitions.ts`](../src/data/competitions.ts) · [`challenge-phase.ts`](../src/lib/challenge-phase.ts) | 登记赛事与作品集入口；按时间自动更新阶段状态，无 JS 保留原生链接 |
+| [`challenge-2026.ts`](../src/data/challenge-2026.ts) · [`challenge-archive.ts`](../src/data/challenge-archive.ts) · [`challenge-awards-2026.ts`](../src/data/challenge-awards-2026.ts) | 分别维护当届规则、历史归档与脱敏获奖名单；合议稿不进入生产构建 |
+| [`showcase.ts`](../src/data/showcase.ts) · [`template-start-prompt.ts`](../src/lib/template-start-prompt.ts) | 新手模板（`public/templates/` 与 `public/downloads/templates/`）随站托管并生成启动提示词；参赛作品只记录授权外链 |
+| [`challenge-notes-2026.ts`](../src/data/challenge-notes-2026.ts) · [`src/assets/works/2026/`](../src/assets/works/2026/) | 仅发布脱敏制作手记与公开页面截图；标有 `data-zoomable` 的图片共用[图片灯箱](../src/scripts/image-lightbox.ts) |
 
 ### 关键用户路径
 
-1. **零基础第一次来**：首页「开始学习」或「先认识 AI」→ 学习指南 → 已有正文；模块补充后可继续阅读单模块
-2. **带着具体任务来**：首页「找个工具试试」→ 工具目录筛选 → 官方站点
-3. **想找灵感**：作品广场 → 选择比赛 → 浏览参赛作品及制作手记、打开演示或体验模板
-4. **已知关键词**：顶栏全局搜索 → 指南章节 / 术语 / 工具 / 作品详情（带锚点）
-5. **想参与**：关于与共建 → GitHub 分享经验或纠错 → 维护者核对后整理入库
+1. **零基础第一次来**：首页「开始学习」→ 学习指南（已阅读过时由 `last-guide.ts` 读取本机记录直达上次章节）
+2. **带着具体任务来**：首页「探索工具」或应用场景卡片 → 对应指南或工具目录筛选 → 官方站点
+3. **想找灵感**：作品广场 → 选择赛事 → 浏览参赛作品、制作手记或体验新手模板
+4. **已知关键词**：顶栏全局搜索 → 指南章节 / 术语 / 工具 / 作品 / 学习站
+5. **想参与**：关于与共建 → GitHub 网页投稿或纠错 → 维护者核对后入库
 
-每个页面最多两步可以回到主路径；详情页提供上一模块/下一模块或返回列表，不制造死路。
-
-首页主按钮由 `src/scripts/last-guide.ts` 读取本机最近打开的已发布指南章节。只保存章节路径，通过构建生成的有效章节列表查找标题和链接。记录失效时保留指南首页入口。
-
-首页应用展台的三组卡片各含五个应用场景，通过独立链接打开已有指南或筛选后的工具目录，不在站内执行任务；卡片文案与概念插画由 `src/data/home-scenarios.ts`、`HomeScenarios.astro`、`ScenarioArt.astro` 和 `ScenarioWorkspaceArt.astro` 维护。操作浏览器和 MATLAB 等专业软件也是概念示意，不表示本站接入了软件控制能力。首页不再展开空的学习阶段、作品占位和社区活动卡片，后续入口与共建邀请集中在轻量探索区。
-
-轻量探索区由 `HomeExploreMenu.astro` 提供指南、工具与术语入口，悬停和键盘聚焦的流动横幅由原生 CSS 与 `home-explore-menu.ts` 增强；触屏、减少动效和无 JS 时仍可直接通过链接导航。横幅示意图由 `ExploreMenuArt.astro` 绘制，重复内容不进入可访问树。
-
-探索区以「开始探索AI」为标题，`CduLibraryLineArt.astro` 在主题表面色面板中呈现成都大学主图书馆的纯线条 SVG。图形依据官方介绍的“斗”形外观、回字中庭、逐层内收幕墙，以及建成实景中正立面约五层高的内凹玻璃门厅简化。立面由横向楼层线、窗带线和少量像素斑块构成，门厅内保留退进的玻璃幕墙、门斗与雨棚，三组双开玻璃门用于指南、工具和术语的导航示意，洞口内侧用裁剪限制在可见范围。图形不填色，线条通过 `currentColor` 跟随主题，无 JS 时保留完整静态线稿。`lib/library-model.ts` 提供共享三维坐标，`src/scripts/library-viewer.ts` 重新投影 SVG 路径以支持拖动环绕、俯角调整、键盘操作和入口开门联动。鼠标离开图形或菜单后自动复位，触摸横向旋转、纵向滚动页面，减少动效时直接更新姿态。三个流动入口继续使用原生链接。
+首页由「Hero 引导」「应用场景展台（`home-scenarios.ts`）」「轻量探索区（`HomeExploreMenu.astro` + `CduLibraryLineArt.astro`）」组成：所有交互动效均属渐进增强，触屏、减少动效与无 JS 时仍可直接通过原生链接导航。
 
 ## 4. 内容模型
 
@@ -105,11 +94,11 @@ M0 于 2026 年 12 月 12 日结项，交付了可持续维护的静态站点。
 | 集合 | 路径 | 用途 | 关键字段 |
 | --- | --- | --- | --- |
 | `guide` | `src/content/guide/*.md` | 入门主线模块 | title, summary, stage, order, outcome, forWho, author, aiAssistant, updated, sources, tools, tags, reviewed, reviewedBy, needsUpdate, basis, aiUsage, testedOn, testedEnvironment, contributors |
-| `articles` | `src/content/articles/*.md` | 随时更新的文章与同学投稿 | title, summary, author, aiAssistant, community, updated, sources, tools, tags, 以及通用审校字段（无需登记目录与 order） |
+| `articles` | `src/content/articles/*.md` | 文章与同学投稿 | title, summary, kind, community, featured, interactive, author, aiAssistant, updated, sources, tools, tags, 以及通用审校字段（无需登记目录） |
 | `works` | `src/content/works/*.md` | 作品示例/未来投稿 | title, summary, category, format, tools, prompt, effort, status, updated, 以及通用审校字段 |
 | `glossary` | `src/content/glossary/*.md` | 术语词条 | term, en, category, definition, example, order, related, sources, updated, 以及通用审校字段 |
 
-三个集合共用一组内容状态字段（`reviewed` / `reviewedBy` / `needsUpdate` / `basis` / `aiUsage` / `testedOn` / `testedEnvironment` / `contributors`），内容状态由字段推导：缺少 `reviewed` 或 `reviewedBy` 时为初稿，同时填写且未标记待更新才为已审核。术语与作品在页面展示状态，指南保留在 frontmatter 和 GitHub 记录中。指南标题旁展示作者 `author`、参与写作的 AI `aiAssistant` 和更新时间 `updated`。审核可使用 AI 初审与辅助审核，由审核负责人确认结论；过程记录保存在 GitHub。字段与流程规范见 [`CONTENT-REVIEW.md`](CONTENT-REVIEW.md)。
+四个集合共用一组内容状态字段（`reviewed` / `reviewedBy` / `needsUpdate` / `basis` / `aiUsage` / `testedOn` / `testedEnvironment` / `contributors`），内容状态由字段推导：缺少 `reviewed` 或 `reviewedBy` 时为初稿，同时填写且未标记待更新才为已审核。术语与作品在页面展示状态，指南保留在 frontmatter 和 GitHub 记录中。指南标题旁展示作者 `author`、参与写作的 AI `aiAssistant` 和更新时间 `updated`。审核可使用 AI 初审与辅助审核，由审核负责人确认结论；过程记录保存在 GitHub。字段与流程规范见 [`CONTENT-REVIEW.md`](CONTENT-REVIEW.md)。
 
 内容重建始于 2026-10-20。现有正文与栏目状态见[项目 README](../README.md#当前可以看什么)，术语各批次的审校范围和方式见[文档导航](README.md)。
 

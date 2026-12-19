@@ -7,13 +7,13 @@
 新增指南、作品或术语时，从相应目录的 `_TEMPLATE.md` 写作模板开始：
 
 - `src/content/guide/_TEMPLATE.md`：入门主线指南模板
-- `src/content/articles/_TEMPLATE.md`：随时更新的文章与同学投稿模板（不设分类、无需登记目录）
+- `src/content/articles/_TEMPLATE.md`：文章与同学投稿模板（无需登记目录，按 `updated` 倒序）
 - `src/content/works/_TEMPLATE.md`：作品示例模板
 - `src/content/glossary/_TEMPLATE.md`：术语模板
 
 复制模板 → 去掉文件名开头的下划线并改成正式文件名 → 按注释填写 frontmatter 与正文。**以 `_` 开头的文件不会作为内容集合条目加载**，可以作为草稿模板长期保留。指南首页正文是例外：[`src/content/guide/_HOME.md`](../src/content/guide/_HOME.md) 由 `/guide/` 页面直接导入，不生成独立文章路由，也不套用普通指南的 frontmatter。首页不新增审核信息栏，审核方式与记录保存在 GitHub，见[独立页面正文的审核规则](CONTENT-REVIEW.md#指南首页与独立页面正文)。
 
-新增入门指南时，还需在 [`src/data/guide-nav.ts`](../src/data/guide-nav.ts) 登记相同的 slug 与目录分组；只创建 Markdown 文件而未登记会被内容检查器拒绝。**随时更新的文章或同学投稿**直接放在 `src/content/articles/`，不需要在 `guide-nav.ts` 登记，也不需要分配分类或 `order`，构建后自动按 `updated` 倒序展示于 `/guide/articles/`。
+新增入门指南时，还需在 [`src/data/guide-nav.ts`](../src/data/guide-nav.ts) 登记相同的 slug 与目录分组；只创建 Markdown 文件而未登记会被内容检查器拒绝。**文章或同学投稿**直接放在 `src/content/articles/`，不需要在 `guide-nav.ts` 登记或填 `order`，构建后自动按 `updated` 倒序展示于 `/guide/articles/`。
 
 ## 1. 三条底线
 
@@ -173,6 +173,30 @@ tags: ["AI 素养", "安全"]
 
 <!-- first-agent:endrevisions -->
 ```
+
+### 文章区 frontmatter
+
+文件放在 `src/content/articles/`，完整注释模板见 [`_TEMPLATE.md`](../src/content/articles/_TEMPLATE.md)。与入门指南的主要差异：无需登记 `guide-nav.ts`，也无 `stage` / `order` 字段。
+
+| 字段 | 要求 | 说明 |
+| --- | --- | --- |
+| `title`、`summary`、`updated` | 必填 | 列表按 `updated`（`YYYY-MM-DD`）倒序排列 |
+| `kind` | 可选 | 内容形态筛选：`学习方法` / `实操教程` / `原理辨析` / `互动学习` |
+| `community` | 可选 | 同学投稿设为 `true`，列表展示轻量「投稿」标记 |
+| `featured`、`featuredOrder` | 可选 | 维护者精选位及排序（正整数） |
+| `interactive` | 可选 | 嵌入 `public/interactives/<slug>/` 单页互动学习程序（`src` / `title` / `description` / `height`） |
+| `tools`、`tags`、`sources` | 可选 | `tools` 须为工具目录已收录名称，页面自动生成直达入口 |
+
+### 学习站数据
+
+维护文件：[`src/data/learning-links.ts`](../src/data/learning-links.ts)，展示于 `/guide/links/`。仅收录公开可访问的中文学习网站与技术博客，不作排名或推荐。
+
+| 字段 | 要求 | 说明 |
+| --- | --- | --- |
+| `id`、`name`、`url`、`domain`、`group` | 必填 | `group` 取自 `learningLinkGroups`（当前为 `ai-learning` / `personal-blogs` / `dev-foundations`） |
+| `purpose`、`fitFor`、`tags`、`verifiedOn` | 必填 | 说明用途、适用人群与最近核验日期（`YYYY-MM-DD`） |
+| `note` | 可选 | 版本时效、入口说明或使用提醒（例如中文版更新滞后提示） |
+| `screenshot` | 必填 | 16:10 WebP 首页预览图，存放在 `public/images/learning-links/`（`1280×800`），同步更新 [`docs/README.md`](README.md#品牌素材与截图) 登记数量 |
 
 ## 4. 作品示例 frontmatter
 
