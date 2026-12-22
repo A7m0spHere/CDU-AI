@@ -100,7 +100,7 @@ test('设计、演示、文档与 OCR 使用各自主要展示位置', () => {
   assert.ok(group(createCatalogView('ocr', tools, categories), 'ocr-parsing').toolIds.includes('mineru'));
   assert.ok(group(aigc, 'aigc-video').toolIds.includes('jimeng'));
   assert.ok(!flatten(aigc).includes('civitai'));
-  assert.equal(flatten(aigc).length, 11);
+  assert.equal(flatten(aigc).length, 13);
   assert.ok(!flatten(aigc).includes('fal'));
 });
 
@@ -117,7 +117,7 @@ test('每个栏目都完整覆盖主分类和关联条目，官方项目不进�
 });
 
 test('语音入口合并并兼容旧链接，开源能力只描述当前工具', () => {
-  assert.equal(flatten(createCatalogView('audio', tools, categories)).length, 5);
+  assert.equal(flatten(createCatalogView('audio', tools, categories)).length, 6);
   for (const old of ['tts', 'stt', 'music']) assert.equal(toolCategoryAliases[old], 'audio');
   for (const id of ['qwen-chat', 'n8n', 'dify']) assert.ok(!tools.find((tool) => tool.id === id).capabilities.includes('open-source'));
   for (const id of ['cherry-studio', 'rikkahub', 'comfyui']) assert.ok(tools.find((tool) => tool.id === id).capabilities.includes('open-source'));

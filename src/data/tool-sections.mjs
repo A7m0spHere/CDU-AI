@@ -24,27 +24,27 @@ export const toolSections = {
     { id: 'workflow', name: '创作工作流', description: '组合生成与处理步骤，搭建图片、视频创作流程。', field: 'aigcSection', value: 'workflow' },
   ],
   audio: [
-    { id: 'tts', name: '语音合成', description: '把文稿转成配音，或制作合适的音色。', toolIds: ['elevenlabs'] },
+    { id: 'tts', name: '语音合成', description: '把文稿转成配音，或制作合适的音色。', toolIds: ['elevenlabs', 'fish-audio'] },
     { id: 'stt', name: '录音转写', description: '把音视频转成文字，整理录音与会议材料。', toolIds: ['funasr', 'tingwu'] },
     { id: 'music', name: '音乐生成', description: '创作歌曲、配乐和音频素材。', toolIds: ['suno', 'udio'] },
   ],
   research: [
     { id: 'web', name: '网页搜索', description: '围绕问题检索网页，并核对回答的来源。', toolIds: ['perplexity', 'metaso'] },
-    { id: 'reading', name: '资料阅读与知识库', description: '阅读已有材料，或建立可查询的资料库。', toolIds: ['notebooklm', 'notion-ai'] },
+    { id: 'reading', name: '资料阅读与知识库', description: '阅读已有材料，或建立可查询的资料库。', toolIds: ['notebooklm', 'ima', 'notion-ai'] },
     { id: 'papers', name: '论文检索与文献管理', description: '查找论文证据，管理文献、阅读笔记与写作引用。', toolIds: ['elicit', 'consensus', 'zotero', 'obsidian'] },
-    { id: 'related', name: '翻译与阅读辅助', description: '辅助阅读网页、PDF 和外语资料。', toolIds: ['immersive-translate'] },
+    { id: 'related', name: '翻译与阅读辅助', description: '辅助阅读网页、PDF 和外语资料。', toolIds: ['immersive-translate', 'pdfmathtranslate'] },
   ],
   ocr: [
-    { id: 'parsing', name: '文档解析与 OCR', toolIds: ['mineru'] },
+    { id: 'parsing', name: '文档解析与 OCR', toolIds: ['mineru', 'docling', 'simpletex', 'umi-ocr'] },
   ],
   local: [
     { id: 'clients', name: '本地客户端', description: '在自己的电脑上管理模型、连接服务与进行对话。', toolIds: ['ollama', 'lmstudio'] },
-    { id: 'engines', name: '推理引擎', description: '运行兼容模型，为其他程序提供推理服务。', toolIds: ['vllm', 'llama-cpp'] },
+    { id: 'engines', name: '推理引擎', description: '运行兼容模型，为其他程序提供推理服务。', toolIds: ['vllm', 'sglang', 'llama-cpp'] },
   ],
   community: [
     { id: 'models-data', name: '模型与数据', description: '查找模型、数据集和示范应用。', toolIds: ['hugging-face', 'modelscope'] },
-    { id: 'creative', name: '创作资源', description: '查找图像创作资源与使用示例。', toolIds: ['civitai'] },
-    { id: 'learning', name: '课程、竞赛与实验', description: '查找课程、实践项目与在线实验环境。', toolIds: ['kaggle', 'ai-studio'] },
+    { id: 'creative', name: '创作资源', description: '查找图像创作资源与使用示例。', toolIds: ['civitai', 'liblib'] },
+    { id: 'learning', name: '课程、竞赛与实验', description: '查找课程、实践项目、模型评测与在线实验环境。', toolIds: ['kaggle', 'ai-studio', 'lmarena'] },
   ],
   api: [
     { id: 'domestic-vendors', name: '国内模型厂商', description: '国内模型厂商的官方 API 入口，主要接入自家模型系列。', toolIds: ['deepseek-api', 'qwen-api', 'kimi-api', 'zhipu-api', 'minimax-api', 'xiaomi-mimo', 'stepfun-api', 'spark-api'] },

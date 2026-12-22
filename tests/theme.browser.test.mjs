@@ -690,7 +690,7 @@ test('旧工作流及办公链接保留搜索，重分类后的 Agent 与 AIGC �
   await page.waitForFunction(expected => document.querySelector('[data-filter-count]').textContent === expected, String(tools.filter(tool => tool.category === 'agent').length));
 
   await page.locator('[data-filter-value="aigc"]').press('Enter');
-  assert.equal(await page.locator('[data-filter-count]').textContent(), '11');
+  assert.equal(await page.locator('[data-filter-count]').textContent(), String(tools.filter(tool => tool.category === 'aigc').length));
   assert.equal(await page.locator('[data-tool-id="civitai"]').isVisible(), false);
   assert.equal(await page.locator('[data-tool-id="canva"] [data-tool-category-label]').textContent(), 'AIGC');
   assert.equal(await page.locator('[data-tool-id="canva"]').evaluate(element => element.closest('[data-tool-group]').dataset.toolGroup), 'aigc-design');
@@ -708,7 +708,7 @@ test('旧工作流及办公链接保留搜索，重分类后的 Agent 与 AIGC �
   await page.goto(origin + '/tools/?category=tts');
   await ready(page);
   assert.equal(await page.locator('[data-filter-value="audio"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('[data-filter-count]').textContent(), '5');
+  assert.equal(await page.locator('[data-filter-count]').textContent(), String(tools.filter(tool => tool.category === 'audio').length));
   assert.equal(await page.locator('[data-tool-group="audio-stt"] [data-tool-id="tingwu"]').count(), 1);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true);

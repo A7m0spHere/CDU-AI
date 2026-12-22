@@ -6,7 +6,7 @@ aiAssistant: "GPT、Gemini"
 community: false
 kind: "学习方法"
 updated: "2026-12-17"
-tools: ["Perplexity", "秘塔 AI 搜索", "NotebookLM"]
+tools: ["Perplexity", "秘塔 AI 搜索", "Gemini Notebook"]
 tags: ["资料检索", "AI 搜索", "核验", "AI 素养", "NotebookLM"]
 sources:
   - title: "OpenAI · Why language models hallucinate"

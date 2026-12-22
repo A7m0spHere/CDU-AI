@@ -64,7 +64,7 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | Suno | `/tool-logos/suno.webp` | https://cdn-o.suno.com/favicon-192x192.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | Udio | `/tool-logos/udio.webp` | https://www.udio.com/favicon.ico | 品牌官网图标，仅用于识别该产品 | 否 |
 | Perplexity | `/tool-logos/perplexity.webp` | https://www.perplexity.ai/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |
-| NotebookLM | `/tool-logos/notebooklm.svg` | https://notebook.google/_/static/branding/v6/light_mode/favicon/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |
+| Gemini Notebook（原 NotebookLM） | `/tool-logos/notebooklm.svg` | https://notebook.google/_/static/branding/v6/light_mode/favicon/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | 秘塔 AI 搜索 | `/tool-logos/metaso.webp` | https://metaso.cn/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | Elicit | `/tool-logos/elicit.webp` | https://elicit.com/apple-touch-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |
 | Dify | `/tool-logos/dify.svg` | https://dify.ai/favicon.svg | 品牌官网图标，仅用于识别该产品 | 否 |
@@ -168,3 +168,19 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | --- | --- | --- | --- | --- |
 | 千问 Go | `/tool-logos/qianwen-go.webp` | https://img.alicdn.com/imgextra/i2/O1CN01taBbMS1CfyJoOt0lB_!!6000000000109-2-tps-80-80.png | 复用阿里千问官网品牌图标，仅用于识别该产品 | 否 |
 | 小豆 | `/tool-logos/xiaodou.webp` | https://www.doubao.com/xiaodou/static/image/opening-avatar.edf51e89.webp | 品牌官网图标，仅用于识别该产品 | 否 |
+
+### 2026-12-22 稀薄分区与多场景工具增补
+
+| 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
+| --- | --- | --- | --- | --- |
+| SimpleTex | `/tool-logos/simpletex.webp` | https://simpletex.cn/simpletex.ico | 品牌官网图标，仅用于识别该产品 | 否 |
+| IBM Docling | `/tool-logos/docling.webp` | https://avatars.githubusercontent.com/u/188446108?v=4 | 官方 GitHub 组织头像，仅用于识别该项目 | 否 |
+| Umi-OCR | `/tool-logos/umi-ocr.webp` | https://raw.githubusercontent.com/hiroi-sora/Umi-OCR/main/docs/images/icon-256.png | 官方仓库应用图标，仅用于识别该项目 | 否 |
+| 腾讯 ima | `/tool-logos/ima.svg` | https://fe-static.ima.myqcloud.com/ima/assets/chat/favicon.svg | 品牌官网图标，仅用于识别该产品 | 否 |
+| PDFMathTranslate | `/tool-logos/pdfmathtranslate.webp` | https://avatars.githubusercontent.com/u/205132128?v=4 | 官方 GitHub 组织头像，仅用于识别该项目 | 否 |
+| Fish Audio | `/tool-logos/fish-audio.webp` | https://fish.audio/favicon-96x96.png | 品牌官网图标，仅用于识别该产品 | 是 |
+| Ideogram | `/tool-logos/ideogram.svg` | https://ideogram.ai/favicon.svg?v=new-brand-20261020 | 品牌官网图标，仅用于识别该产品 | 否 |
+| Recraft | `/tool-logos/recraft.webp` | https://static.recraft.ai/apps/apple-icon.png | 品牌官网图标，仅用于识别该产品 | 否 |
+| LiblibAI 哩布哩布 | `/tool-logos/liblib.webp` | https://www.liblib.art/favicon.ico | 品牌官网图标，仅用于识别该社区 | 否 |
+| Arena | `/tool-logos/lmarena.webp` | https://avatars.githubusercontent.com/u/177094203?v=4 | 官方 GitHub 组织头像，仅用于识别该社区 | 否 |
+| SGLang | `/tool-logos/sglang.webp` | https://docs.sglang.io/mintlify-assets/_mintlify/favicons/lmsysorg/HxNR9zohmNorO5Pc/_generated/favicon/apple-touch-icon.png | 官方文档站点图标，仅用于识别该项目 | 否 |
