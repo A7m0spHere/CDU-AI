@@ -1,6 +1,6 @@
 # 工具目录核对与取舍记录
 
-> 本文归档 [`src/data/tools.ts`](../../src/data/tools.ts) 各批次（2026-10-23 至 2026-12-04）的官方入口核对依据、名称/仓库迁移、许可边界与暂缓/不收录取舍；现行分类与字段规则见[内容维护规范](../CONTENT-GUIDE.md#6-工具数据)，视图与分区实现见[工具目录开发说明](../modules/tool-catalog.md)，图标来源见[工具图标记录](../TOOL-LOGOS.md)。
+> 本文归档 [`src/data/tools.ts`](../../src/data/tools.ts) 各批次（2026-10-23 至 2026-12-22）的官方入口核对依据、名称/仓库迁移、许可边界与暂缓/不收录取舍；现行分类与字段规则见[内容维护规范](../CONTENT-GUIDE.md#6-工具数据)，视图与分区实现见[工具目录开发说明](../modules/tool-catalog.md)，图标来源见[工具图标记录](../TOOL-LOGOS.md)。
 >
 > 各批次核对范围为官网、官方文档、仓库 README、许可证与维护状态，未逐个平台注册账号、配置密钥或执行真实模型任务测试；价格仅记录模式或使用条件，不写具体金额。
 
@@ -79,7 +79,7 @@
 
 ### 2.3 存量条目元数据对齐补录（2026-11-22）
 
-按主栏目补录 33 条存量工具。§1–2 原已列出 77 条的核对依据，另有 31 条尚无明确条目记录，Qwen Chat 与 Dify 此前仅有产品区分、标签或许可说明，两者也在本节单列。合计覆盖当前目录的 110 条工具。
+按主栏目补录 33 条存量工具。§1–2 原已列出 77 条的核对依据，另有 31 条尚无明确条目记录，Qwen Chat 与 Dify 此前仅有产品区分、标签或许可说明，两者也在本节单列。合计覆盖当时目录的 110 条工具（后续批次增补见 §6–9，当前目录共 131 条）。
 
 以下 `url`、`githubUrl`、`verifiedOn` 与 `basis` 沿用数据源中的登记值。`—` 表示数据未填写 `githubUrl`。原核对范围限于官网、公开文档或仓库资料，未逐个开户、配置密钥或执行真实任务测试。2026-11-22 为台账补录日期，各条目的核对日期仍以表内记录为准。
 
@@ -221,3 +221,43 @@
 - **新增海外聚合平台**：
   - `OpenCode Go`（`opencode-go`）：依据 [OpenCode Go 入口](https://opencode.ai/console/go) 与 [Go 文档](https://opencode.ai/docs/console/go/) 归入 `overseas-aggregators`，说明按动态时间窗口计量的多模型聚合订阅服务。
   - `CommandCode Goat`（`commandcode-goat`）：依据 [Command Code GOAT 入口](https://commandcode.ai/goat)、[GOAT 文档](https://commandcode.ai/docs/plans/goat) 与 [Provider API 文档](https://commandcode.ai/docs/provider) 归入 `overseas-aggregators`，说明涵盖开放权重与商业模型的多模型聚合订阅及兼容网关。
+
+## 8. 国内 Personal Agent 补录（2026-12-14）
+
+在「Agent 与 Harness → Personal Agent · 个人助理」增补 2 项国内入口（补录台账）：
+
+| 条目 | 官方入口 | 核对要点 |
+| --- | --- | --- |
+| 千问 Go (`qianwen-go`) | [qianwen.com](https://www.qianwen.com/) | 阿里千问生态内的个人智能体，归入 `personal` 分区，`catalogGroup: 'domestic'`；标注需在千问官方应用内授权及核对权限与额度。 |
+| 小豆 (`xiaodou`) | [doubao.com/xiaodou](https://www.doubao.com/xiaodou) | 字节豆包推出的独立个人 AI 助理 App，归入 `personal` 分区，`catalogGroup: 'domestic'`；标注公测阶段邀请资格与跨应用授权边界。 |
+
+## 9. 现有条目复核与稀薄分区增补（2026-12-22）
+
+### 9.1 现有条目复核与更新
+
+| 条目 | 本次调整与核对依据 |
+| --- | --- |
+| Claude Duet (`claude-duet`) | 结束研究预览并取消候补邀请，向 150+ 国家/地区的 Pro、Max、Ultra 与 Team 付费方案开放（暂不含 EEA、英国与瑞士）；主入口调整为 [claude.ai/duet](https://claude.ai/duet)，移除 `研究预览` 标签并补充网页、移动端与 Mac 端说明。 |
+| Gemini Notebook（原 NotebookLM，`notebooklm`） | 沿用 `notebooklm` ID 与 [notebook.google.com](https://notebook.google.com/) 入口，主名称同步为官方现名 `Gemini Notebook`，旧名 `NotebookLM` 保留在 `aliases`；补充音视频概览、思维导图与幻灯片整理能力，并同步更新关联文章工具引用。 |
+| Google Antigravity (`google-antigravity`) | 补充 Antigravity CLI（`agy`）、VS Code / JetBrains 等 IDE 扩展、Python SDK 与移动端伴侣应用，并注明承接原 Gemini CLI 个人用户迁移。 |
+| Z.ai (`zai`) / 智谱清言 (`chatglm`) | 明确区分同厂双入口：`智谱清言`（[chatglm.cn](https://chatglm.cn/)）面向中国大陆中文用户，`Z.ai`（[chat.z.ai](https://chat.z.ai/)）面向国际用户。 |
+| Qwen Chat (`qwen-chat`) | 注明国际网页入口 [chat.qwen.ai](https://chat.qwen.ai/) 与国内主站 [qianwen.com](https://www.qianwen.com/) 的区分，并补充桌面/移动端与 Artifacts 预览能力。 |
+| Manus (`manus`) | 复核 [manus.im](https://manus.im/) 与近期动态（Meta 收购案后续终止并恢复独立运营，演进至 Manus 2.0 与自带密钥模式），更新条目描述与限制说明。 |
+| OpenAI Dots (`openai-dots`) | 核对 2026 年 12 月方案资格，明确 Plus、Pro、Business Premium 与 Enterprise 等组织工作区可用（基础档与 Go 方案不含）。 |
+| DeepSeek Harness (`deepseek-harness`) / Devin Desktop (`devin-desktop`) | 补充两者在 12 月新增的原生桌面 Computer Use 能力及权限边界提醒。 |
+
+### 9.2 稀薄分区与多场景工具增补（11 项）
+
+| 条目 | 分类 / 分区 | 官方入口 | 代码仓库 / 许可 | 核对要点 |
+| --- | --- | --- | --- | --- |
+| SimpleTex (`simpletex`) | `ocr` / `parsing` | [simpletex.cn](https://simpletex.cn/) | 闭源产品 | 印刷体与手写数学公式 OCR，覆盖网页、桌面端与 Word/WPS 插件。 |
+| IBM Docling (`docling`) | `ocr` / `parsing` | [docling.ai](https://docling.ai/) | [docling-project/docling](https://github.com/docling-project/docling)（MIT） | 多格式文档（PDF/DOCX/PPTX/XLSX）转 Markdown/JSON，标注 `open-source` 与 `local`。 |
+| Umi-OCR (`umi-ocr`) | `ocr` / `parsing` | [github.com/hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) | [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR)（MIT） | 无独立官网，按规范 `url` 与 `githubUrl` 同指官方仓库；离线桌面 OCR 软件，标注 `open-source`、`local`、`zh`。 |
+| 腾讯 ima (`ima`) | `research` / `reading` | [ima.qq.com](https://ima.qq.com/) | 闭源产品 | 国内个人与共享知识库工作台（原 `ima.copilot.qq.com` 实测返回 404，采用当前可访问的官方主域 `ima.qq.com`）。 |
+| PDFMathTranslate (`pdfmathtranslate`) | `research` / `related` | [pdf2zh.com](https://pdf2zh.com/) | [PDFMathTranslate/PDFMathTranslate](https://github.com/PDFMathTranslate/PDFMathTranslate)（AGPL-3.0） | 学术论文 PDF 保留公式与排版双语对照翻译，仓库已由 `Byaidu/PDFMathTranslate` 迁至组织仓库；AGPL-3.0 为标准开源许可，标注 `open-source`、`local`、`zh`。 |
+| Fish Audio (`fish-audio`) | `audio` / `tts` | [fish.audio](https://fish.audio/) | 在线产品 | 在线语音合成、情绪控制与音色库产品（不收录独立模型 Fish Speech，仅收完整在线产品入口）。 |
+| Ideogram (`ideogram`) | `aigc` / `image` | [ideogram.ai](https://ideogram.ai/) | 闭源产品 | 擅长画面内文字与排版渲染的图像创作平台。 |
+| Recraft (`recraft`) | `aigc` / `image` | [recraft.ai](https://www.recraft.ai/) | 闭源产品 | 支持生成可编辑 SVG 矢量图与统一风格图标集；`caution` 明确基础方案公开且不可商用。 |
+| LiblibAI 哩布哩布 (`liblib`) | `community` / `creative` | [liblib.art](https://www.liblib.art/) | 资源社区 | 国内图像/视频模型、LoRA 与工作流创作社区（`liblib.ai` 自动跳转至主域 `liblib.art`）。 |
+| Arena (`lmarena`) | `community` / `learning` | [arena.ai](https://arena.ai/) | 资源社区 | 原 LMArena / Chatbot Arena，`lmarena.ai` 跳转至 `arena.ai`；公开盲测与多维榜单社区，提醒勿唯分数论及避免输入敏感信息。 |
+| SGLang (`sglang`) | `local` / `engines` | [docs.sglang.io](https://docs.sglang.io/) | [sgl-project/sglang](https://github.com/sgl-project/sglang)（Apache-2.0） | 高吞吐大模型与多模态推理服务框架（主域 `sglang.io` 实测不可达，主入口采用可访问的官方文档站 `docs.sglang.io`）。 |
