@@ -71,7 +71,11 @@ const destinations: Record<ScenarioArt, ScenarioDestination> = {
   },
   reading: { aliases: ['阅读论文', '论文阅读', '看论文'], tools: ['notebooklm', 'immersive-translate', 'zotero', 'mineru'] },
   science: { aliases: ['查文献', '找论文', '论文检索'], tools: ['elicit', 'consensus', 'zotero'] },
-  learning: { aliases: ['课程学习', '复习功课'], tools: ['notebooklm', 'doubao', 'kimi'] },
+  learning: {
+    aliases: ['课程学习', '复习功课', '学高数', '高等数学'],
+    tools: ['notebooklm', 'deeptutor', 'openmaic', 'doubao', 'kimi'],
+    article: { slug: 'ai-math-study', label: '用 AI 学高数（互动）' },
+  },
   language: { aliases: ['学外语', '学英语', '练英语'], tools: ['immersive-translate', 'chatgpt', 'doubao'] },
   slides: { aliases: ['PPT', '制作PPT', '幻灯片', '做幻灯片', '制作幻灯片', '演示文稿'], tools: ['gamma', 'canva', 'wps-ai'] },
   design: { aliases: ['做海报', '海报设计'], tools: ['canva', 'jimeng'] },

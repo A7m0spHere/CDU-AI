@@ -127,8 +127,12 @@ test('生产构建包含全部预期页面', async () => {
 
 test('所有页面具备基本文档结构与唯一 h1', async () => {
   const files = (await walk(dist)).filter((file) => file.endsWith('.html'));
-  // public/templates 下是独立运行的模板演示页，不套站点页头页脚，单独校验。
-  const siteFiles = files.filter((file) => !path.relative(dist, file).startsWith('templates' + path.sep));
+  // public/templates 与 public/interactives 下是独立运行的单页演示，不套站点页头页脚，单独校验。
+  const isStandalone = (file) => {
+    const rel = path.relative(dist, file);
+    return rel.startsWith('templates' + path.sep) || rel.startsWith('interactives' + path.sep);
+  };
+  const siteFiles = files.filter((file) => !isStandalone(file));
   assert.equal(siteFiles.length, expectedRoutes.length, '页面数量与预期不符');
   for (const file of siteFiles) {
     const html = await readFile(file, 'utf8');
@@ -153,6 +157,18 @@ test('所有页面具备基本文档结构与唯一 h1', async () => {
         display + ' 缺少正确的 canonical 地址',
       );
     }
+  }
+
+  const interactiveFiles = files.filter((file) => path.relative(dist, file).startsWith('interactives' + path.sep));
+  assert.ok(interactiveFiles.length >= 1, '至少应随站发布 1 个互动学习页');
+  for (const file of interactiveFiles) {
+    const html = await readFile(file, 'utf8');
+    const display = path.relative(dist, file);
+    assert.match(html, /<html lang="zh-CN">/, display + ' 缺少中文 lang');
+    assert.match(html, /<meta charset="utf-8"/i, display + ' 缺少 charset');
+    assert.match(html, /<meta name="viewport"/, display + ' 缺少 viewport');
+    assert.match(html, /<title>[^<]+<\/title>/, display + ' 缺少 title');
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, display + ' 应只有一个 h1');
   }
 });
 
@@ -1141,7 +1157,7 @@ test('Agent 与 Harness 展示个人助理及地区、开源分组，工具不�
   assert.match(html, /更多开源 Agent 与 Harness/, '折叠区缺少标题');
   assert.match(html, /默认收起，搜索时自动展开/, '折叠区缺少展开说明');
 
-  const groups = Object.fromEntries(['personal', 'domestic', 'overseas', 'open-source'].map((id) => [
+  const groups = Object.fromEntries(['personal', 'learning', 'domestic', 'overseas', 'open-source'].map((id) => [
     id,
     html.match(new RegExp('<section\\b[^>]*data-tool-group="agent-' + id + '"[\\s\\S]*?<\\/section>'))?.[0] ?? '',
   ]));
@@ -1153,7 +1169,8 @@ test('Agent 与 Harness 展示个人助理及地区、开源分组，工具不�
   for (const tool of agentTools) {
     assert.equal(selectedAgent.filter((group) => group.toolIds.includes(tool.id)).length, 1, 'Agent 条目必须且只能进入一个用途分组：' + tool.id);
     const isPersonal = selectedAgent.find((group) => group.key === 'agent-personal').toolIds.includes(tool.id);
-    const expectedGroup = isPersonal ? 'agent-personal' : 'agent-' + tool.catalogGroup;
+    const isLearning = selectedAgent.find((group) => group.key === 'agent-learning').toolIds.includes(tool.id);
+    const expectedGroup = isPersonal ? 'agent-personal' : isLearning ? 'agent-learning' : 'agent-' + tool.catalogGroup;
     assert.ok(selectedAgent.find((group) => group.key === expectedGroup)?.toolIds.includes(tool.id), 'Agent 条目必须按登记的分区展示：' + tool.id);
   }
   const renderedIds = [...html.matchAll(/data-tool-id="([^"]+)"/g)].map((match) => match[1]);
@@ -1174,6 +1191,9 @@ test('Agent 与 Harness 展示个人助理及地区、开源分组，工具不�
   assert.ok(groups.domestic.includes('data-tool-id="deepseek-harness"'), 'DeepSeek Harness 应归入国内工具');
   for (const id of ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'qianwen-go', 'xiaodou', 'openclaw', 'hermes-agent']) {
     assert.ok(groups.personal.includes(`data-tool-id="${id}"`), id + ' 应归入个人助理');
+  }
+  for (const id of ['notebooklm', 'deeptutor', 'openmaic']) {
+    assert.ok(groups.learning.includes(`data-tool-id="${id}"`), id + ' 应归入学习 Agent');
   }
   assert.ok(groups['open-source'].includes('data-tool-id="ragflow"'), 'RAGFlow 应归入开源工具');
   assert.ok(groups['open-source'].includes('data-tool-id="cherry-studio"'), 'Cherry Studio 应归入开源工具');

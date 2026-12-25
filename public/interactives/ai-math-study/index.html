@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>高数 AI 互动学习工作台 · CDU AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --surface-tint: rgba(59, 110, 165, 0.08);
+      --line: #dfe5ee;
+      --line-strong: #c4d0df;
+      --ink: #1e293b;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --brand: #3b6ea5;
+      --brand-hover: #2f5b8a;
+      --brand-ink: #ffffff;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.11);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.11);
+      --canvas-bg: #fcfdff;
+      --grid: rgba(100, 116, 139, 0.14);
+      --axis: rgba(51, 65, 85, 0.45);
+      --curve-true: #3b6ea5;
+      --curve-approx: #d97706;
+      --region-fill: rgba(59, 110, 165, 0.16);
+      --slice-fill: rgba(217, 119, 6, 0.28);
+      --rect-fill: rgba(59, 110, 165, 0.22);
+      --rect-stroke: rgba(59, 110, 165, 0.65);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #11161d;
+      --surface: #171e27;
+      --surface-soft: #1e2733;
+      --surface-tint: rgba(110, 168, 224, 0.13);
+      --line: #2a3646;
+      --line-strong: #3b4c63;
+      --ink: #e7edf5;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --brand: #6ea8e0;
+      --brand-hover: #89bce9;
+      --brand-ink: #0e1726;
+      --accent: #f59e0b;
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --canvas-bg: #131a23;
+      --grid: rgba(148, 163, 184, 0.14);
+      --axis: rgba(203, 213, 225, 0.45);
+      --curve-true: #6ea8e0;
+      --curve-approx: #f59e0b;
+      --region-fill: rgba(110, 168, 224, 0.2);
+      --slice-fill: rgba(245, 158, 11, 0.34);
+      --rect-fill: rgba(110, 168, 224, 0.24);
+      --rect-stroke: rgba(110, 168, 224, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 16px 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 560;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .tab-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel[hidden] { display: none; }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .panel-lead {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .seg {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 560;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Module 1: Intelligence UI Canvas */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(220px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .viz-grid > *, .guide-grid > *, .log-grid > * {
+      min-width: 0;
+    }
+
+    .canvas-box {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--canvas-bg);
+      overflow: hidden;
+    }
+
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 280px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 8px 11px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot i {
+      display: inline-block;
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 10px;
+    }
+
+    .formula-line {
+      min-width: 0;
+      flex: 1;
+      font-size: 14px;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 2px 0;
+    }
+
+    .formula-src {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .formula-src[hidden] { display: none; }
+
+    .latex-btn {
+      flex: none;
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .latex-btn:hover, .latex-btn[aria-pressed="true"] {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", serif;
+      font-size: 1.08em;
+      color: inherit;
+    }
+
+    .formula-line math {
+      font-size: 1.15em;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .control-val {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .metrics.is-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 7px 8px;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .metric-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 620;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 560;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: var(--brand-ink);
+    }
+
+    .insight {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-tint);
+      border-left: 3px solid var(--brand);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Module 2: Guided Exploration */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: minmax(210px, 0.88fr) minmax(0, 1.32fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .ref-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--surface-tint);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ref-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    .ref-card p, .ref-card li {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .ref-card ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+    }
+
+    .ref-sketch {
+      margin: 8px 0 6px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--canvas-bg);
+    }
+
+    .ref-sketch svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .step-trail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-bubble {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px 13px;
+      background: var(--surface);
+    }
+
+    .step-bubble.is-ai {
+      background: var(--surface-soft);
+    }
+
+    .step-bubble.is-done {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .step-meta {
+      font-size: 11.5px;
+      font-weight: 620;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .step-bubble.is-done .step-meta {
+      color: var(--ok);
+    }
+
+    .step-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--brand);
+      background: var(--surface-tint);
+    }
+
+    .step-feedback {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Module 3: Study Memory Log */
+    .log-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 6px 0 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      transition: width 0.2s ease;
+    }
+
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .topic-btn {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font: inherit;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .topic-btn:hover {
+      border-color: var(--brand);
+    }
+
+    .topic-name {
+      font-size: 13px;
+      font-weight: 560;
+    }
+
+    .topic-state {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .topic-btn[data-state="mid"] {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .topic-btn[data-state="mid"] .topic-state {
+      color: var(--warn);
+    }
+
+    .topic-btn[data-state="ok"] {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .topic-btn[data-state="ok"] .topic-state {
+      color: var(--ok);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 9px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--brand);
+      background: var(--surface-tint);
+      color: var(--brand);
+      font-weight: 560;
+    }
+
+    .text-input {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .md-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .md-preview {
+      width: 100%;
+      min-height: 255px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    /* Module 4: Exploration Starters */
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .starter-card {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font: inherit;
+      padding: 11px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .starter-card:hover {
+      border-color: var(--brand);
+    }
+
+    .starter-card[aria-pressed="true"] {
+      border-color: var(--brand);
+      background: var(--surface-tint);
+    }
+
+    .starter-card strong {
+      font-size: 13.5px;
+      font-weight: 620;
+    }
+
+    .starter-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .starter-detail {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      padding: 12px;
+    }
+
+    .starter-textarea {
+      width: 100%;
+      min-height: 92px;
+      margin: 8px 0;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 9px 11px;
+      border-radius: 8px;
+      resize: vertical;
+    }
+
+    .status-toast {
+      font-size: 12px;
+      color: var(--ok);
+      margin-left: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .app { padding: 10px 10px 16px; }
+      .panel { padding: 12px; }
+      .viz-grid, .guide-grid, .log-grid {
+        grid-template-columns: 1fr;
+      }
+      .starter-grid, .topic-list {
+        grid-template-columns: 1fr;
+      }
+      .canvas-box canvas { height: 230px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="tabs" role="tablist" aria-label="高数 AI 学习方式体验模块">
+        <button class="tab-btn" role="tab" id="tab-viz" aria-controls="panel-viz" aria-selected="true" type="button">
+          <span class="tab-num">01</span><span>直觉画板</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" type="button">
+          <span class="tab-num">02</span><span>分步探索</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" type="button">
+          <span class="tab-num">03</span><span>学习记忆</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-start" aria-controls="panel-start" aria-selected="false" type="button">
+          <span class="tab-num">04</span><span>探索起点</span>
+        </button>
+      </div>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色界面">切换深色</button>
+    </header>
+
+    <!-- 01 Intelligence UI -->
+    <section class="panel" id="panel-viz" role="tabpanel" aria-labelledby="tab-viz">
+      <div class="panel-head">
+        <div>
+          <h1 class="panel-title">Intelligence UI：把离不开画图的高数问题变成可调界面</h1>
+          <p class="panel-lead">切换平面区域、3D 立体切片、泰勒展开与黎曼和，拖动滑块或旋转立体看上下限怎样变化。</p>
+        </div>
+        <div class="seg" role="group" aria-label="选择高数实验">
+          <button type="button" data-exp="double" aria-pressed="true">二重积分区域</button>
+          <button type="button" data-exp="solid3d" aria-pressed="false">三重积分立体 3D</button>
+          <button type="button" data-exp="taylor" aria-pressed="false">泰勒展开</button>
+          <button type="button" data-exp="riemann" aria-pressed="false">定积分黎曼和</button>
+        </div>
+      </div>
+
+      <div class="viz-grid">
+        <div>
+          <div class="canvas-box">
+            <canvas id="math-canvas" width="600" height="280" aria-label="高等数学交互函数与积分区域图像"></canvas>
+            <div class="legend-bar">
+              <div class="legend-items" id="viz-legend"></div>
+              <span id="viz-domain" style="font-family: var(--mono);"></span>
+            </div>
+          </div>
+          <div class="formula-bar">
+            <div class="formula-line" id="viz-formula" aria-live="polite"></div>
+            <button class="latex-btn" id="toggle-latex-src" type="button" aria-pressed="false" title="查看或隐藏当前公式的 LaTeX 源码">LaTeX</button>
+          </div>
+          <div class="formula-src" id="viz-latex-src" hidden></div>
+        </div>
+
+        <div class="controls">
+          <!-- Double Integral Controls -->
+          <div id="controls-double">
+            <div class="control-card">
+              <div class="control-row" style="margin-bottom: 8px;">
+                <span>选择经典积分区域 D</span>
+              </div>
+              <div class="seg" role="group" aria-label="选择二重积分区域">
+                <button type="button" data-region="parabola" aria-pressed="true">y = x² 与 y = x</button>
+                <button type="button" data-region="annulus" aria-pressed="false">上半圆环</button>
+              </div>
+            </div>
+
+            <div class="control-card" style="margin-top: 10px;">
+              <div class="control-row" style="margin-bottom: 8px;">
+                <span>切换扫描方式 / 坐标系</span>
+              </div>
+              <div class="seg" id="double-mode-seg" role="group" aria-label="切换积分次序或坐标系">
+                <button type="button" data-dmode="primary" aria-pressed="true" id="dmode-btn-1">先 y 后 x（X 型）</button>
+                <button type="button" data-dmode="secondary" aria-pressed="false" id="dmode-btn-2">先 x 后 y（Y 型）</button>
+              </div>
+            </div>
+
+            <div class="control-card" style="margin-top: 10px;">
+              <div class="control-row">
+                <label for="double-scan" id="double-scan-label">固定 x 扫描位置</label>
+                <span class="control-val" id="double-scan-val">x = 0.50</span>
+              </div>
+              <input id="double-scan" type="range" min="0.04" max="0.96" step="0.02" value="0.50" />
+            </div>
+
+            <div class="metrics is-two" style="margin-top: 10px;">
+              <div class="metric">
+                <span class="metric-label" id="d-low-label">内层下限</span>
+                <span class="metric-num" id="d-low-val">-</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label" id="d-high-label">内层上限</span>
+                <span class="metric-num" id="d-high-val">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Triple Integral Controls -->
+          <div id="controls-solid3d" hidden>
+            <div class="control-card">
+              <div class="control-row" style="margin-bottom: 8px;">
+                <span>选择空间立体 Ω（画布可拖动旋转）</span>
+              </div>
+              <div class="seg" role="group" aria-label="选择三维积分立体">
+                <button type="button" data-solid="paraboloid" aria-pressed="true">抛物面碗</button>
+                <button type="button" data-solid="icecream" aria-pressed="false">球锥蛋筒</button>
+              </div>
+            </div>
+
+            <div class="control-card" id="solid-method-card" style="margin-top: 10px;">
+              <div class="control-row" style="margin-bottom: 8px;">
+                <span>切换三重积分切法</span>
+              </div>
+              <div class="seg" role="group" aria-label="切换三重积分切法">
+                <button type="button" data-smode="slice" aria-pressed="true">先二后一（切片）</button>
+                <button type="button" data-smode="thread" aria-pressed="false">先一后二（穿线）</button>
+              </div>
+            </div>
+
+            <div class="control-card" style="margin-top: 10px;">
+              <div class="control-row">
+                <label for="solid-param" id="solid-param-label">水平切片高度 z₀</label>
+                <span class="control-val" id="solid-param-val">z₀ = 0.55</span>
+              </div>
+              <input id="solid-param" type="range" min="0.06" max="0.96" step="0.02" value="0.55" />
+            </div>
+
+            <div class="metrics is-two" style="margin-top: 10px;">
+              <div class="metric">
+                <span class="metric-label" id="s-m1-label">截面半径 √z₀</span>
+                <span class="metric-num" id="s-m1-val">-</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label" id="s-m2-label">截面面积 πz₀</span>
+                <span class="metric-num" id="s-m2-val">-</span>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 10px;">
+              <button class="btn" id="solid-view-iso" type="button">默认斜视</button>
+              <button class="btn" id="solid-view-top" type="button">俯视投影</button>
+              <button class="btn" id="solid-view-side" type="button">侧视截面</button>
+            </div>
+          </div>
+
+          <!-- Taylor Controls -->
+          <div id="controls-taylor" hidden>
+            <div class="control-card">
+              <div class="control-row">
+                <label for="taylor-order">展开阶数 n</label>
+                <span class="control-val" id="taylor-order-val">n = 3</span>
+              </div>
+              <input id="taylor-order" type="range" min="1" max="11" step="2" value="3" />
+            </div>
+
+            <div class="control-card" style="margin-top: 10px;">
+              <div class="control-row">
+                <label for="taylor-x">观察点 x₀</label>
+                <span class="control-val" id="taylor-x-val">2.40</span>
+              </div>
+              <input id="taylor-x" type="range" min="-5.5" max="5.5" step="0.1" value="2.4" />
+            </div>
+
+            <div class="metrics" style="margin-top: 10px;">
+              <div class="metric">
+                <span class="metric-label">sin(x₀)</span>
+                <span class="metric-num" id="m-sin">-</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Pₙ(x₀)</span>
+                <span class="metric-num" id="m-poly">-</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">当前误差</span>
+                <span class="metric-num" id="m-err">-</span>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 10px;">
+              <button class="btn btn-primary" id="taylor-play" type="button">逐阶演示</button>
+              <button class="btn" id="taylor-far" type="button">试试远离 0（x₀ = 4.5）</button>
+            </div>
+          </div>
+
+          <!-- Riemann Controls -->
+          <div id="controls-riemann" hidden>
+            <div class="control-card">
+              <div class="control-row">
+                <label for="riemann-n">区间分割数 N</label>
+                <span class="control-val" id="riemann-n-val">N = 8</span>
+              </div>
+              <input id="riemann-n" type="range" min="2" max="60" step="1" value="8" />
+            </div>
+
+            <div class="control-card" style="margin-top: 10px;">
+              <div class="control-row" style="margin-bottom: 8px;">
+                <span>每个小区间取样点</span>
+              </div>
+              <div class="seg" role="group" aria-label="黎曼和取样方式">
+                <button type="button" data-sample="left" aria-pressed="false">左端点</button>
+                <button type="button" data-sample="mid" aria-pressed="true">中点</button>
+                <button type="button" data-sample="right" aria-pressed="false">右端点</button>
+              </div>
+            </div>
+
+            <div class="metrics" style="margin-top: 10px;">
+              <div class="metric">
+                <span class="metric-label">矩形总面积</span>
+                <span class="metric-num" id="r-area">-</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">精确积分值</span>
+                <span class="metric-num">2.0000</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">差值</span>
+                <span class="metric-num" id="r-err">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="insight" id="viz-insight"></p>
+    </section>
+
+    <!-- 02 Guided Learning -->
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">带着教材分步探索：让 AI 给脚手架，自己走完推导</h2>
+          <p class="panel-lead">选一道高数常见卡点，顺着每一步的提示试探思路，体会“画图 + 边想边推”的节奏。</p>
+        </div>
+        <div class="seg" role="group" aria-label="选择高数例题">
+          <button type="button" data-prob="swap" aria-pressed="true">二重积分换序</button>
+          <button type="button" data-prob="lagrange" aria-pressed="false">中值定理不等式</button>
+          <button type="button" data-prob="lhopital" aria-pressed="false">极限与洛必达</button>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <aside class="ref-card" id="prob-ref"></aside>
+        <div>
+          <div class="step-trail" id="prob-trail"></div>
+          <div class="btn-row" style="margin-top: 10px;">
+            <button class="btn" id="prob-reset" type="button">重新走一遍</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Study Memory Log -->
+    <section class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">留住学习轨迹：用一份纯文本复刻“长期学习记忆”</h2>
+          <p class="panel-lead">点选你在高数各节的体感状态，顺手记下卡点，生成一份可带入下次对话的 Markdown。</p>
+        </div>
+      </div>
+
+      <div class="log-grid">
+        <div>
+          <div class="control-row" style="margin-bottom: 2px;">
+            <span style="font-size: 13px; color: var(--ink-soft);">当前自评进度（点击卡片切换状态）</span>
+            <span class="control-val" id="log-summary">1 / 6 能独立做题</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="log-progress" style="width: 17%;"></div>
+          </div>
+
+          <div class="topic-list" id="topic-list"></div>
+
+          <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">点选常见卡点（可选）：</div>
+          <div class="chip-wrap" id="note-chips"></div>
+
+          <label for="custom-note" style="display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px;">
+            补充一条自己的具体问题或教材页码：
+          </label>
+          <input
+            id="custom-note"
+            class="text-input"
+            type="text"
+            placeholder="例如：同济版第 10 章二重积分，极坐标上下限容易画错"
+          />
+        </div>
+
+        <div class="md-box">
+          <label for="md-output" style="font-size: 12.5px; color: var(--muted);">
+            实时生成的 <code style="font-family: var(--mono);">math-study-log.md</code>（可直接编辑）：
+          </label>
+          <textarea id="md-output" class="md-preview" spellcheck="false"></textarea>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="copy-md" type="button">复制 Markdown</button>
+            <button class="btn" id="download-md" type="button">下载 .md 文件</button>
+            <span class="status-toast" id="md-toast" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Exploration Starters -->
+    <section class="panel" id="panel-start" role="tabpanel" aria-labelledby="tab-start" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">从手头正在学的那一节开始试</h2>
+          <p class="panel-lead">下面只是几个轻量的起手方向，建议直接改写成你自己的教材章节和具体问题去探索。</p>
+        </div>
+      </div>
+
+      <div class="starter-grid" id="starter-grid"></div>
+
+      <div class="starter-detail">
+        <div class="control-row" style="margin-bottom: 2px;">
+          <strong id="starter-heading" style="font-size: 13.5px;"></strong>
+          <span style="font-size: 12px; color: var(--muted);" id="starter-hint"></span>
+        </div>
+        <textarea id="starter-text" class="starter-textarea" aria-label="可自由修改的探索起手示例"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copy-starter" type="button">复制当前示例</button>
+          <span class="status-toast" id="starter-toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+
+      function applyTheme(mode) {
+        const dark = mode === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeBtn.textContent = dark ? '切换浅色' : '切换深色';
+        drawViz();
+      }
+
+      function detectHostTheme() {
+        try {
+          const parentTheme = window.parent && window.parent !== window
+            ? window.parent.document.documentElement.dataset.theme
+            : '';
+          if (parentTheme === 'dark' || parentTheme === 'light') return parentTheme;
+          const bg = window.parent && window.parent !== window
+            ? getComputedStyle(window.parent.document.documentElement).colorScheme
+            : '';
+          if (bg && bg.includes('dark') && !bg.includes('light')) return 'dark';
+        } catch (_) {}
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      try {
+        if (window.parent && window.parent !== window) {
+          const obs = new MutationObserver(() => applyTheme(detectHostTheme()));
+          obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+        }
+      } catch (_) {}
+
+      themeBtn.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Tabs
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      function selectTab(tab) {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !active;
+        });
+        if (tab.id === 'tab-viz') drawViz();
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+            next.focus();
+            selectTab(next);
+          }
+        });
+      });
+
+      // Module 1: Canvas experiments
+      const canvas = document.getElementById('math-canvas');
+      const ctx = canvas.getContext('2d');
+      let expMode = 'double';
+      let doubleRegion = 'parabola'; // 'parabola' | 'annulus'
+      let doubleMode = 'primary';    // parabola: X-type / Y-type; annulus: cartesian / polar
+      let solidType = 'paraboloid';  // 'paraboloid' | 'icecream'
+      let solidMode = 'slice';       // 'slice' | 'thread'
+      let rotYaw = 0.62;
+      let rotPitch = 0.42;
+      let dragging3d = false;
+      let lastPtr = { x: 0, y: 0 };
+      let riemannSample = 'mid';
+      let playTimer = null;
+
+      const doubleScan = document.getElementById('double-scan');
+      const solidParam = document.getElementById('solid-param');
+      const taylorOrder = document.getElementById('taylor-order');
+      const taylorX = document.getElementById('taylor-x');
+      const riemannN = document.getElementById('riemann-n');
+      const vizFormulaEl = document.getElementById('viz-formula');
+      const vizLatexSrcEl = document.getElementById('viz-latex-src');
+      const toggleLatexBtn = document.getElementById('toggle-latex-src');
+      let currentLatex = '';
+
+      // Zero-dependency LaTeX -> native MathML renderer (offline, no external CDN)
+      const LATEX_SYMBOLS = {
+        pi: 'π', theta: 'θ', varphi: 'φ', phi: 'ϕ', rho: 'ρ', sigma: 'σ',
+        xi: 'ξ', Delta: 'Δ', Omega: 'Ω', infty: '∞',
+        le: '≤', ge: '≥', to: '→', approx: '≈', cdot: '·', times: '×',
+        pm: '±', sim: '∼', in: '∈', neq: '≠',
+      };
+      const LATEX_FUNCS = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'exp', 'lim']);
+      const LATEX_BIGOPS = { int: '∫', iint: '∬', iiint: '∭', sum: '∑' };
+
+      function escXml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function parseLatexToMml(input) {
+        let i = 0;
+        const src = String(input || '').trim();
+
+        function skipWs() {
+          while (i < src.length && /\s/.test(src[i])) i++;
+        }
+
+        function readGroup() {
+          skipWs();
+          if (src[i] === '{') {
+            i++;
+            const inner = parseSeq('}');
+            if (src[i] === '}') i++;
+            return inner;
+          }
+          return parseAtom();
+        }
+
+        function readRawBrace() {
+          skipWs();
+          if (src[i] !== '{') return '';
+          i++;
+          let depth = 1;
+          let out = '';
+          while (i < src.length && depth > 0) {
+            if (src[i] === '{') depth++;
+            else if (src[i] === '}') { depth--; if (depth === 0) { i++; break; } }
+            out += src[i++];
+          }
+          return out;
+        }
+
+        function parseAtom() {
+          skipWs();
+          if (i >= src.length) return '';
+          const ch = src[i];
+          if (ch === '{') {
+            i++;
+            const inner = parseSeq('}');
+            if (src[i] === '}') i++;
+            return `<mrow>${inner}</mrow>`;
+          }
+          if (ch === '\\') {
+            i++;
+            if (src[i] === ',' || src[i] === ';' || src[i] === ' ') {
+              i++;
+              return '<mspace width="0.18em"/>';
+            }
+            let cmd = '';
+            while (i < src.length && /[a-zA-Z]/.test(src[i])) cmd += src[i++];
+            if (!cmd) {
+              const sym = src[i++] || '';
+              return `<mo>${escXml(sym)}</mo>`;
+            }
+            if (cmd === 'frac') {
+              const num = readGroup();
+              const den = readGroup();
+              return `<mfrac><mrow>${num}</mrow><mrow>${den}</mrow></mfrac>`;
+            }
+            if (cmd === 'sqrt') {
+              const body = readGroup();
+              return `<msqrt><mrow>${body}</mrow></msqrt>`;
+            }
+            if (cmd === 'text') {
+              const txt = readRawBrace();
+              return `<mtext>${escXml(txt)}</mtext>`;
+            }
+            if (cmd === 'left' || cmd === 'right') {
+              return '';
+            }
+            if (LATEX_BIGOPS[cmd]) {
+              return `<mo movablelimits="false" largeop="true">${LATEX_BIGOPS[cmd]}</mo>`;
+            }
+            if (LATEX_FUNCS.has(cmd)) {
+              return `<mo>${cmd}</mo>`;
+            }
+            if (LATEX_SYMBOLS[cmd]) {
+              const v = LATEX_SYMBOLS[cmd];
+              return /[≤≥→≈·×±∼∈≠]/.test(v) ? `<mo>${v}</mo>` : `<mi>${v}</mi>`;
+            }
+            return `<mi>${escXml(cmd)}</mi>`;
+          }
+          if (/[0-9]/.test(ch)) {
+            let num = '';
+            while (i < src.length && /[0-9.]/.test(src[i])) num += src[i++];
+            return `<mn>${num}</mn>`;
+          }
+          if (/[a-zA-Z]/.test(ch)) {
+            i++;
+            return `<mi>${ch}</mi>`;
+          }
+          i++;
+          if (/[=+\-<>(),[\]/!|:]/.test(ch)) {
+            return `<mo>${escXml(ch)}</mo>`;
+          }
+          return `<mtext>${escXml(ch)}</mtext>`;
+        }
+
+        function parseSeq(stopChar) {
+          let out = '';
+          while (i < src.length) {
+            skipWs();
+            if (i >= src.length || (stopChar && src[i] === stopChar)) break;
+            let base = parseAtom();
+            let sub = null;
+            let sup = null;
+            while (i < src.length) {
+              skipWs();
+              if (src[i] === '_' && sub === null) {
+                i++;
+                sub = readGroup();
+              } else if (src[i] === '^' && sup === null) {
+                i++;
+                sup = readGroup();
+              } else {
+                break;
+              }
+            }
+            const isLim = base === '<mo>lim</mo>';
+            if (sub !== null && sup !== null) {
+              out += `<msubsup>${base}<mrow>${sub}</mrow><mrow>${sup}</mrow></msubsup>`;
+            } else if (sub !== null) {
+              out += isLim
+                ? `<munder>${base}<mrow>${sub}</mrow></munder>`
+                : `<msub>${base}<mrow>${sub}</mrow></msub>`;
+            } else if (sup !== null) {
+              out += `<msup>${base}<mrow>${sup}</mrow></msup>`;
+            } else {
+              out += base;
+            }
+          }
+          return out;
+        }
+
+        return parseSeq(null);
+      }
+
+      function renderLatex(tex, display = false) {
+        return `<math xmlns="http://www.w3.org/1998/Math/MathML"${display ? ' display="block"' : ''}>${parseLatexToMml(tex)}</math>`;
+      }
+
+      function renderInlineLatex(text) {
+        return String(text).replace(/\$([^$]+)\$/g, (_, tex) => renderLatex(tex, false));
+      }
+
+      function setMainFormula(tex, prefix = '') {
+        currentLatex = tex;
+        vizFormulaEl.innerHTML = (prefix ? `<span style="color:var(--muted);font-size:12px;margin-right:6px;">${prefix}</span>` : '') + renderLatex(tex, false);
+        vizLatexSrcEl.textContent = tex;
+      }
+
+      toggleLatexBtn.addEventListener('click', () => {
+        const open = toggleLatexBtn.getAttribute('aria-pressed') === 'true';
+        toggleLatexBtn.setAttribute('aria-pressed', String(!open));
+        vizLatexSrcEl.hidden = open;
+      });
+
+      function syncSolidControls() {
+        const methodCard = document.getElementById('solid-method-card');
+        const label = document.getElementById('solid-param-label');
+        if (solidType === 'paraboloid') {
+          methodCard.hidden = false;
+          if (solidMode === 'slice') {
+            solidParam.min = '0.06';
+            solidParam.max = '0.96';
+            solidParam.step = '0.02';
+            if (Number(solidParam.value) < 0.06 || Number(solidParam.value) > 0.96) solidParam.value = '0.55';
+            label.textContent = '水平切片高度 z₀';
+          } else {
+            solidParam.min = '0.06';
+            solidParam.max = '0.94';
+            solidParam.step = '0.02';
+            if (Number(solidParam.value) < 0.06 || Number(solidParam.value) > 0.94) solidParam.value = '0.52';
+            label.textContent = '底面投影点半径 r';
+          }
+        } else {
+          methodCard.hidden = true;
+          solidParam.min = '4';
+          solidParam.max = '45';
+          solidParam.step = '1';
+          solidParam.value = '26';
+          label.textContent = '球坐标天顶角 φ';
+        }
+      }
+
+      function syncDoubleControls() {
+        const b1 = document.getElementById('dmode-btn-1');
+        const b2 = document.getElementById('dmode-btn-2');
+        const label = document.getElementById('double-scan-label');
+        if (doubleRegion === 'parabola') {
+          b1.textContent = '先 y 后 x（X 型）';
+          b2.textContent = '先 x 后 y（Y 型）';
+          doubleScan.min = '0.04';
+          doubleScan.max = '0.96';
+          doubleScan.step = '0.02';
+          if (Number(doubleScan.value) < 0.04 || Number(doubleScan.value) > 0.96) doubleScan.value = '0.50';
+          label.textContent = doubleMode === 'primary' ? '固定 x 扫描竖条' : '固定 y 扫描横条';
+        } else {
+          b1.textContent = '直角坐标竖切';
+          b2.textContent = '极坐标射线扫描';
+          if (doubleMode === 'primary') {
+            doubleScan.min = '-1.92';
+            doubleScan.max = '1.92';
+            doubleScan.step = '0.04';
+            if (Number(doubleScan.value) < -1.92 || Number(doubleScan.value) > 1.92) doubleScan.value = '0.60';
+            label.textContent = '固定 x 扫描竖条';
+          } else {
+            doubleScan.min = '0.08';
+            doubleScan.max = '3.06';
+            doubleScan.step = '0.04';
+            if (Number(doubleScan.value) < 0.08 || Number(doubleScan.value) > 3.06) doubleScan.value = '1.05';
+            label.textContent = '固定极角 θ 扫描射线';
+          }
+        }
+      }
+
+      function factorial(n) {
+        let r = 1;
+        for (let i = 2; i <= n; i++) r *= i;
+        return r;
+      }
+
+      function sinTaylor(x, order) {
+        let sum = 0;
+        for (let k = 0; 2 * k + 1 <= order; k++) {
+          const p = 2 * k + 1;
+          sum += (k % 2 === 0 ? 1 : -1) * Math.pow(x, p) / factorial(p);
+        }
+        return sum;
+      }
+
+      function taylorFormulaLatex(order) {
+        const terms = [];
+        for (let k = 0; 2 * k + 1 <= order; k++) {
+          const p = 2 * k + 1;
+          const sign = k === 0 ? '' : (k % 2 === 0 ? ' + ' : ' - ');
+          terms.push(p === 1 ? 'x' : `${sign}\\frac{x^{${p}}}{${p}!}`);
+        }
+        return `P_{${order}}(x) = ${terms.join('')}`;
+      }
+
+      function cssVar(name) {
+        return getComputedStyle(root).getPropertyValue(name).trim();
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width || 560));
+        const h = Math.round(rect.height || 280);
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      function drawDoubleIntegral(w, h) {
+        const t = Number(doubleScan.value);
+        ctx.clearRect(0, 0, w, h);
+
+        if (doubleRegion === 'parabola') {
+          const size = Math.min(w - 90, h - 56);
+          const ox = Math.round((w - size) / 2);
+          const oy = Math.round(h - 32);
+          const toX = (x) => ox + x * size;
+          const toY = (y) => oy - y * size;
+
+          // Grid
+          ctx.strokeStyle = cssVar('--grid');
+          ctx.lineWidth = 1;
+          for (let g = 0; g <= 5; g++) {
+            const v = g / 5;
+            ctx.beginPath();
+            ctx.moveTo(toX(v), toY(0));
+            ctx.lineTo(toX(v), toY(1.08));
+            ctx.moveTo(toX(0), toY(v));
+            ctx.lineTo(toX(1.08), toY(v));
+            ctx.stroke();
+          }
+
+          // Region fill between y = x^2 and y = x
+          ctx.fillStyle = cssVar('--region-fill');
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(0));
+          for (let i = 0; i <= 80; i++) {
+            const x = i / 80;
+            ctx.lineTo(toX(x), toY(x * x));
+          }
+          ctx.lineTo(toX(0), toY(0));
+          ctx.closePath();
+          ctx.fill();
+
+          // Curves: y = x and y = x^2
+          ctx.strokeStyle = cssVar('--curve-true');
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(toX(0), toY(0));
+          ctx.lineTo(toX(1.05), toY(1.05));
+          ctx.stroke();
+
+          ctx.beginPath();
+          for (let i = 0; i <= 80; i++) {
+            const x = (i / 80) * 1.03;
+            if (i === 0) ctx.moveTo(toX(x), toY(x * x));
+            else ctx.lineTo(toX(x), toY(x * x));
+          }
+          ctx.stroke();
+
+          // Axes
+          ctx.strokeStyle = cssVar('--axis');
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(toX(-0.06), toY(0));
+          ctx.lineTo(toX(1.12), toY(0));
+          ctx.moveTo(toX(0), toY(-0.06));
+          ctx.lineTo(toX(0), toY(1.12));
+          ctx.stroke();
+
+          // Slice highlight
+          if (doubleMode === 'primary') {
+            const x = t;
+            const yLow = x * x;
+            const yHigh = x;
+            const stripW = Math.max(8, size * 0.038);
+            ctx.fillStyle = cssVar('--slice-fill');
+            ctx.fillRect(toX(x) - stripW / 2, toY(yHigh), stripW, toY(yLow) - toY(yHigh));
+            ctx.strokeStyle = cssVar('--curve-approx');
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(toX(x), toY(yLow));
+            ctx.lineTo(toX(x), toY(yHigh));
+            ctx.stroke();
+            for (const py of [yLow, yHigh]) {
+              ctx.fillStyle = cssVar('--curve-approx');
+              ctx.beginPath();
+              ctx.arc(toX(x), toY(py), 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            document.getElementById('double-scan-val').textContent = `x = ${x.toFixed(2)}`;
+            document.getElementById('d-low-label').innerHTML = renderInlineLatex('下边界 $y = x^2$');
+            document.getElementById('d-high-label').innerHTML = renderInlineLatex('上边界 $y = x$');
+            document.getElementById('d-low-val').textContent = yLow.toFixed(3);
+            document.getElementById('d-high-val').textContent = yHigh.toFixed(3);
+            setMainFormula('\\iint_D f(x,y)\\,d\\sigma = \\int_0^1 dx \\int_{x^2}^{x} f(x,y)\\,dy');
+            document.getElementById('viz-insight').innerHTML = renderInlineLatex(
+              `固定 $x = ${x.toFixed(2)}$ 时，竖条总是从抛物线 $y = x^2$（${yLow.toFixed(2)}）穿进，从直线 $y = x$（${yHigh.toFixed(2)}）穿出。切到「先 x 后 y（Y 型）」可以观察横条边界怎样换写。`
+            );
+          } else {
+            const y = t;
+            const xLow = y;
+            const xHigh = Math.sqrt(y);
+            const stripH = Math.max(8, size * 0.038);
+            ctx.fillStyle = cssVar('--slice-fill');
+            ctx.fillRect(toX(xLow), toY(y) - stripH / 2, toX(xHigh) - toX(xLow), stripH);
+            ctx.strokeStyle = cssVar('--curve-approx');
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(toX(xLow), toY(y));
+            ctx.lineTo(toX(xHigh), toY(y));
+            ctx.stroke();
+            for (const px of [xLow, xHigh]) {
+              ctx.fillStyle = cssVar('--curve-approx');
+              ctx.beginPath();
+              ctx.arc(toX(px), toY(y), 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            document.getElementById('double-scan-val').textContent = `y = ${y.toFixed(2)}`;
+            document.getElementById('d-low-label').innerHTML = renderInlineLatex('左边界 $x = y$');
+            document.getElementById('d-high-label').innerHTML = renderInlineLatex('右边界 $x = \\sqrt{y}$');
+            document.getElementById('d-low-val').textContent = xLow.toFixed(3);
+            document.getElementById('d-high-val').textContent = xHigh.toFixed(3);
+            setMainFormula('\\iint_D f(x,y)\\,d\\sigma = \\int_0^1 dy \\int_{y}^{\\sqrt{y}} f(x,y)\\,dx');
+            document.getElementById('viz-insight').innerHTML = renderInlineLatex(
+              `换成固定 $y = ${y.toFixed(2)}$ 横着扫，左边界变成直线 $x = y$（${xLow.toFixed(2)}），右边界反解出 $x = \\sqrt{y}$（${xHigh.toFixed(2)}）。很多积不出来的题，画完图换一下次序就顺开了。`
+            );
+          }
+
+          // Labels
+          ctx.fillStyle = cssVar('--muted');
+          ctx.font = '11px ' + cssVar('--mono');
+          ctx.fillText('0', toX(0) - 10, toY(0) + 13);
+          ctx.fillText('1', toX(1) - 3, toY(0) + 13);
+          ctx.fillText('1', toX(0) - 12, toY(1) + 4);
+          ctx.fillText('y = x', toX(0.32), toY(0.55));
+          ctx.fillText('y = x²', toX(0.68), toY(0.32));
+          ctx.fillText('(1,1)', toX(1) + 5, toY(1) + 4);
+
+          document.getElementById('viz-domain').textContent = '0 ≤ x ≤ 1, x² ≤ y ≤ x';
+          document.getElementById('viz-legend').innerHTML =
+            `<span class="legend-dot"><i style="background:${cssVar('--curve-true')}"></i>区域边界</span>` +
+            `<span class="legend-dot"><i style="background:${cssVar('--curve-approx')}"></i>当前积分条带</span>`;
+        } else {
+          // Upper annulus: 1 <= x^2 + y^2 <= 4, y >= 0
+          const scale = Math.min((w - 56) / 4.5, (h - 54) / 2.35);
+          const cx = Math.round(w / 2);
+          const cy = Math.round(h - 32);
+          const toX = (x) => cx + x * scale;
+          const toY = (y) => cy - y * scale;
+
+          // Grid
+          ctx.strokeStyle = cssVar('--grid');
+          ctx.lineWidth = 1;
+          for (let gx = -2; gx <= 2; gx++) {
+            ctx.beginPath();
+            ctx.moveTo(toX(gx), toY(0));
+            ctx.lineTo(toX(gx), toY(2.2));
+            ctx.stroke();
+          }
+          for (let gy = 0; gy <= 2; gy++) {
+            ctx.beginPath();
+            ctx.moveTo(toX(-2.2), toY(gy));
+            ctx.lineTo(toX(2.2), toY(gy));
+            ctx.stroke();
+          }
+
+          // Region fill: upper annulus
+          ctx.fillStyle = cssVar('--region-fill');
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2 * scale, Math.PI, 0, false);
+          ctx.arc(cx, cy, 1 * scale, 0, Math.PI, true);
+          ctx.closePath();
+          ctx.fill();
+
+          // Semicircles
+          ctx.strokeStyle = cssVar('--curve-true');
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2 * scale, Math.PI, 0, false);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 1 * scale, Math.PI, 0, false);
+          ctx.stroke();
+
+          // Axes
+          ctx.strokeStyle = cssVar('--axis');
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(toX(-2.25), cy);
+          ctx.lineTo(toX(2.25), cy);
+          ctx.moveTo(cx, toY(-0.15));
+          ctx.lineTo(cx, toY(2.25));
+          ctx.stroke();
+
+          if (doubleMode === 'primary') {
+            const x = t;
+            const yTop = Math.sqrt(Math.max(0, 4 - x * x));
+            const insideInner = Math.abs(x) < 1;
+            const yBot = insideInner ? Math.sqrt(Math.max(0, 1 - x * x)) : 0;
+            const stripW = Math.max(7, scale * 0.12);
+            ctx.fillStyle = cssVar('--slice-fill');
+            ctx.fillRect(toX(x) - stripW / 2, toY(yTop), stripW, toY(yBot) - toY(yTop));
+            ctx.strokeStyle = cssVar('--curve-approx');
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(toX(x), toY(yBot));
+            ctx.lineTo(toX(x), toY(yTop));
+            ctx.stroke();
+            for (const py of [yBot, yTop]) {
+              ctx.fillStyle = cssVar('--curve-approx');
+              ctx.beginPath();
+              ctx.arc(toX(x), toY(py), 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            document.getElementById('double-scan-val').textContent = `x = ${x.toFixed(2)}`;
+            document.getElementById('d-low-label').textContent = insideInner ? '下界（内圆弧）' : '下界（x 轴）';
+            document.getElementById('d-high-label').textContent = '上界（外圆弧）';
+            document.getElementById('d-low-val').innerHTML = insideInner ? renderInlineLatex(`$\\sqrt{1-x^2} = ${yBot.toFixed(2)}$`) : '0';
+            document.getElementById('d-high-val').innerHTML = renderInlineLatex(`$\\sqrt{4-x^2} = ${yTop.toFixed(2)}$`);
+            setMainFormula('\\int_{-2}^{-1} dx \\int_0^{\\sqrt{4-x^2}} f\\,dy + \\int_{-1}^{1} dx \\int_{\\sqrt{1-x^2}}^{\\sqrt{4-x^2}} f\\,dy + \\int_{1}^{2} dx \\int_0^{\\sqrt{4-x^2}} f\\,dy', '拆 3 段');
+            document.getElementById('viz-insight').innerHTML = renderInlineLatex(insideInner
+              ? `当 $x = ${x.toFixed(2)}$ 落在 $(-1, 1)$ 时，下边界从 $y = 0$ 换成了内圆 $y = \\sqrt{1 - x^2}$。拖着滑块跨过 $x = \\pm 1$，就能直观看到直角坐标为什么会拆成三段。`
+              : `当 $x = ${x.toFixed(2)}$ 在外侧时，下边界是 $x$ 轴 $y = 0$。试着把 $x$ 拖进 $(-1, 1)$ 看看下边界变化，再切到「极坐标射线扫描」体会差别。`
+            );
+          } else {
+            const theta = t;
+            const dTheta = 0.08;
+            ctx.fillStyle = cssVar('--slice-fill');
+            ctx.beginPath();
+            ctx.arc(cx, cy, 2 * scale, -theta - dTheta / 2, -theta + dTheta / 2, false);
+            ctx.arc(cx, cy, 1 * scale, -theta + dTheta / 2, -theta - dTheta / 2, true);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = cssVar('--muted');
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(toX(Math.cos(theta)), toY(Math.sin(theta)));
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.strokeStyle = cssVar('--curve-approx');
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(toX(Math.cos(theta)), toY(Math.sin(theta)));
+            ctx.lineTo(toX(2 * Math.cos(theta)), toY(2 * Math.sin(theta)));
+            ctx.stroke();
+
+            for (const rr of [1, 2]) {
+              ctx.fillStyle = cssVar('--curve-approx');
+              ctx.beginPath();
+              ctx.arc(toX(rr * Math.cos(theta)), toY(rr * Math.sin(theta)), 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            const deg = Math.round((theta * 180) / Math.PI);
+            document.getElementById('double-scan-val').textContent = `θ = ${deg}°`;
+            document.getElementById('d-low-label').textContent = '射线穿入 r';
+            document.getElementById('d-high-label').textContent = '射线穿出 r';
+            document.getElementById('d-low-val').textContent = 'r = 1（常数）';
+            document.getElementById('d-high-val').textContent = 'r = 2（常数）';
+            setMainFormula('\\iint_D f(x,y)\\,d\\sigma = \\int_0^{\\pi} d\\theta \\int_1^2 f(r\\cos\\theta, r\\sin\\theta)\\,r\\,dr');
+            document.getElementById('viz-insight').innerHTML = renderInlineLatex(
+              `在极坐标下，无论极角 $\\theta$ 扫到哪里（当前 ${deg}°），射线永远从 $r = 1$ 穿入、$r = 2$ 穿出，不用分段。面积微元记得带上雅可比因子 $r$。`
+            );
+          }
+
+          ctx.fillStyle = cssVar('--muted');
+          ctx.font = '11px ' + cssVar('--mono');
+          ctx.fillText('-2', toX(-2) - 8, cy + 14);
+          ctx.fillText('-1', toX(-1) - 8, cy + 14);
+          ctx.fillText('0', cx - 3, cy + 14);
+          ctx.fillText('1', toX(1) - 3, cy + 14);
+          ctx.fillText('2', toX(2) - 3, cy + 14);
+
+          document.getElementById('viz-domain').textContent = '1 ≤ x² + y² ≤ 4, y ≥ 0';
+          document.getElementById('viz-legend').innerHTML =
+            `<span class="legend-dot"><i style="background:${cssVar('--curve-true')}"></i>圆环边界</span>` +
+            `<span class="legend-dot"><i style="background:${cssVar('--curve-approx')}"></i>${doubleMode === 'primary' ? '当前竖直切片' : '当前极角射线'}</span>`;
+        }
+      }
+
+      function drawTaylor(w, h) {
+        const order = Number(taylorOrder.value);
+        const x0 = Number(taylorX.value);
+        document.getElementById('taylor-order-val').textContent = `n = ${order}`;
+        document.getElementById('taylor-x-val').textContent = x0.toFixed(2);
+
+        const yTrue = Math.sin(x0);
+        const yPoly = sinTaylor(x0, order);
+        const err = Math.abs(yTrue - yPoly);
+
+        document.getElementById('m-sin').textContent = yTrue.toFixed(4);
+        document.getElementById('m-poly').textContent = Math.abs(yPoly) > 999 ? yPoly.toExponential(2) : yPoly.toFixed(4);
+        document.getElementById('m-err').textContent = err > 999 ? err.toExponential(2) : err.toFixed(4);
+        setMainFormula(taylorFormulaLatex(order));
+        document.getElementById('viz-domain').textContent = 'x ∈ [-2π, 2π]';
+        document.getElementById('viz-legend').innerHTML =
+          `<span class="legend-dot"><i style="background:${cssVar('--curve-true')}"></i>sin(x)</span>` +
+          `<span class="legend-dot"><i style="background:${cssVar('--curve-approx')}"></i>Pₙ(x)</span>`;
+
+        const insight = err < 0.02
+          ? `在 x₀ = ${x0.toFixed(1)} 附近，${order} 阶展开已经和 sin(x) 非常贴近。试试把 x₀ 往两端拖远，观察多项式在什么时候开始明显偏离。`
+          : `在 x₀ = ${x0.toFixed(1)} 处，${order} 阶展开误差达到 ${err.toFixed(3)}。提高阶数 n 会扩大贴合区间，但展开中心在 x = 0，离中心越远需要越多高次项。`;
+        document.getElementById('viz-insight').textContent = insight;
+
+        const pad = 26;
+        const xMin = -2 * Math.PI;
+        const xMax = 2 * Math.PI;
+        const yMin = -2.2;
+        const yMax = 2.2;
+        const toX = (x) => pad + ((x - xMin) / (xMax - xMin)) * (w - pad * 2);
+        const toY = (y) => h - pad - ((y - yMin) / (yMax - yMin)) * (h - pad * 2);
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = cssVar('--grid');
+        ctx.lineWidth = 1;
+        for (let gx = -6; gx <= 6; gx += 1) {
+          ctx.beginPath();
+          ctx.moveTo(toX(gx), pad);
+          ctx.lineTo(toX(gx), h - pad);
+          ctx.stroke();
+        }
+        for (let gy = -2; gy <= 2; gy += 1) {
+          ctx.beginPath();
+          ctx.moveTo(pad, toY(gy));
+          ctx.lineTo(w - pad, toY(gy));
+          ctx.stroke();
+        }
+        ctx.strokeStyle = cssVar('--axis');
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(pad, toY(0));
+        ctx.lineTo(w - pad, toY(0));
+        ctx.moveTo(toX(0), pad);
+        ctx.lineTo(toX(0), h - pad);
+        ctx.stroke();
+
+        ctx.strokeStyle = cssVar('--curve-true');
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let px = 0; px <= w - pad * 2; px += 2) {
+          const x = xMin + (px / (w - pad * 2)) * (xMax - xMin);
+          const y = Math.sin(x);
+          if (px === 0) ctx.moveTo(toX(x), toY(y));
+          else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad, pad, w - pad * 2, h - pad * 2);
+        ctx.clip();
+        ctx.strokeStyle = cssVar('--curve-approx');
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        let started = false;
+        for (let px = 0; px <= w - pad * 2; px += 2) {
+          const x = xMin + (px / (w - pad * 2)) * (xMax - xMin);
+          const y = sinTaylor(x, order);
+          if (Math.abs(y) > 8) { started = false; continue; }
+          if (!started) { ctx.moveTo(toX(x), toY(y)); started = true; }
+          else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const clampedPoly = Math.max(yMin, Math.min(yMax, yPoly));
+        ctx.strokeStyle = cssVar('--muted');
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(x0), toY(yTrue));
+        ctx.lineTo(toX(x0), toY(clampedPoly));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = cssVar('--curve-true');
+        ctx.beginPath();
+        ctx.arc(toX(x0), toY(yTrue), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (yPoly >= yMin && yPoly <= yMax) {
+          ctx.fillStyle = cssVar('--curve-approx');
+          ctx.beginPath();
+          ctx.arc(toX(x0), toY(yPoly), 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = cssVar('--muted');
+        ctx.font = '11px ' + cssVar('--mono');
+        ctx.fillText('0', toX(0) + 4, toY(0) + 12);
+        ctx.fillText('π', toX(Math.PI) - 3, toY(0) + 12);
+        ctx.fillText('-π', toX(-Math.PI) - 8, toY(0) + 12);
+      }
+
+      function drawRiemann(w, h) {
+        const n = Number(riemannN.value);
+        document.getElementById('riemann-n-val').textContent = `N = ${n}`;
+        const a = 0;
+        const b = Math.PI;
+        const dx = (b - a) / n;
+        let area = 0;
+        const rects = [];
+        for (let i = 0; i < n; i++) {
+          const xL = a + i * dx;
+          const xS = riemannSample === 'left' ? xL : riemannSample === 'right' ? xL + dx : xL + dx / 2;
+          const height = Math.sin(xS);
+          area += height * dx;
+          rects.push({ xL, xR: xL + dx, height });
+        }
+        const diff = Math.abs(area - 2);
+        document.getElementById('r-area').textContent = area.toFixed(4);
+        document.getElementById('r-err').textContent = diff.toFixed(4);
+        const sampleLabel = riemannSample === 'left' ? '左端点' : riemannSample === 'right' ? '右端点' : '中点';
+        setMainFormula(`\\int_0^{\\pi} \\sin x\\,dx \\approx \\sum_{i=1}^{${n}} \\sin(x_i^*)\\,\\Delta x`, `${sampleLabel} · Δx=${dx.toFixed(3)}`);
+        document.getElementById('viz-domain').textContent = 'x ∈ [0, π]';
+        document.getElementById('viz-legend').innerHTML =
+          `<span class="legend-dot"><i style="background:${cssVar('--curve-true')}"></i>sin(x)</span>` +
+          `<span class="legend-dot"><i style="background:${cssVar('--rect-stroke')}"></i>${sampleLabel}矩形逼近</span>`;
+        document.getElementById('viz-insight').textContent =
+          `把 [0, π] 分成 ${n} 份并取${sampleLabel}时，矩形总面积是 ${area.toFixed(4)}（与精确值 2 差 ${diff.toFixed(4)}）。可以切换“左端点 / 中点 / 右端点”，观察为什么同样的 N 下中点法往往更贴近真实面积。`;
+
+        const padL = 34;
+        const padR = 24;
+        const padT = 22;
+        const padB = 28;
+        const toX = (x) => padL + (x / Math.PI) * (w - padL - padR);
+        const toY = (y) => h - padB - (y / 1.18) * (h - padT - padB);
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = cssVar('--grid');
+        ctx.lineWidth = 1;
+        for (const gy of [0.25, 0.5, 0.75, 1.0]) {
+          ctx.beginPath();
+          ctx.moveTo(padL, toY(gy));
+          ctx.lineTo(w - padR, toY(gy));
+          ctx.stroke();
+        }
+        ctx.fillStyle = cssVar('--rect-fill');
+        ctx.strokeStyle = cssVar('--rect-stroke');
+        ctx.lineWidth = n > 35 ? 0.6 : 1;
+        for (const r of rects) {
+          const x1 = toX(r.xL);
+          const x2 = toX(r.xR);
+          const yTop = toY(r.height);
+          const yZero = toY(0);
+          ctx.fillRect(x1, yTop, Math.max(1, x2 - x1), yZero - yTop);
+          ctx.strokeRect(x1, yTop, Math.max(1, x2 - x1), yZero - yTop);
+        }
+        ctx.strokeStyle = cssVar('--axis');
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(padL, toY(0));
+        ctx.lineTo(w - padR, toY(0));
+        ctx.moveTo(padL, padT);
+        ctx.lineTo(padL, toY(0));
+        ctx.stroke();
+
+        ctx.strokeStyle = cssVar('--curve-true');
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const x = (i / 180) * Math.PI;
+          const y = Math.sin(x);
+          if (i === 0) ctx.moveTo(toX(x), toY(y));
+          else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = cssVar('--muted');
+        ctx.font = '11px ' + cssVar('--mono');
+        ctx.fillText('0', toX(0) - 3, toY(0) + 14);
+        ctx.fillText('π/2', toX(Math.PI / 2) - 10, toY(0) + 14);
+        ctx.fillText('π', toX(Math.PI) - 3, toY(0) + 14);
+        ctx.fillText('1', padL - 14, toY(1) + 4);
+      }
+
+      function drawSolid3D(w, h) {
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5;
+        const cy = solidType === 'paraboloid' ? h * 0.68 : h * 0.78;
+        const scale = solidType === 'paraboloid' ? Math.min(w, h) * 0.37 : Math.min(w, h) * 0.27;
+
+        const cosY = Math.cos(rotYaw);
+        const sinY = Math.sin(rotYaw);
+        const cosP = Math.cos(rotPitch);
+        const sinP = Math.sin(rotPitch);
+
+        function project(x, y, z) {
+          const x1 = x * cosY - y * sinY;
+          const y1 = x * sinY + y * cosY;
+          const z2 = z * cosP - y1 * sinP;
+          const depth = z * sinP + y1 * cosP;
+          return { sx: cx + x1 * scale, sy: cy - z2 * scale, depth };
+        }
+
+        function drawCurve3D(pts, stroke, lineWidth = 1.4, dash = []) {
+          ctx.save();
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const q = project(p[0], p[1], p[2]);
+            if (i === 0) ctx.moveTo(q.sx, q.sy);
+            else ctx.lineTo(q.sx, q.sy);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function fillPoly3D(pts, fill, stroke = '', lineWidth = 1.6) {
+          ctx.save();
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const q = project(p[0], p[1], p[2]);
+            if (i === 0) ctx.moveTo(q.sx, q.sy);
+            else ctx.lineTo(q.sx, q.sy);
+          });
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function circlePts(r, z, steps = 56) {
+          const arr = [];
+          for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            arr.push([r * Math.cos(a), r * Math.sin(a), z]);
+          }
+          return arr;
+        }
+
+        // Draw 3D coordinate axes
+        const axisLen = solidType === 'paraboloid' ? 1.38 : 2.35;
+        const axisCol = cssVar('--axis');
+        const mutedCol = cssVar('--muted');
+        const trueCol = cssVar('--curve-true');
+        const accentCol = cssVar('--curve-approx');
+        const regionFill = cssVar('--region-fill');
+        const sliceFill = cssVar('--slice-fill');
+
+        drawCurve3D([[0, 0, 0], [axisLen, 0, 0]], axisCol, 1.2);
+        drawCurve3D([[0, 0, 0], [0, axisLen, 0]], axisCol, 1.2);
+        drawCurve3D([[0, 0, 0], [0, 0, solidType === 'paraboloid' ? 1.32 : 2.35]], axisCol, 1.2);
+
+        ctx.fillStyle = mutedCol;
+        ctx.font = '11px ' + cssVar('--mono');
+        const pxEnd = project(axisLen + 0.1, 0, 0);
+        const pyEnd = project(0, axisLen + 0.1, 0);
+        const pzEnd = project(0, 0, (solidType === 'paraboloid' ? 1.32 : 2.35) + 0.1);
+        ctx.fillText('x', pxEnd.sx, pxEnd.sy + 3);
+        ctx.fillText('y', pyEnd.sx, pyEnd.sy + 3);
+        ctx.fillText('z', pzEnd.sx - 3, pzEnd.sy);
+
+        if (solidType === 'paraboloid') {
+          // Base projection circle on z = 0
+          fillPoly3D(circlePts(1, 0), 'rgba(100,116,139,0.08)', cssVar('--grid'), 1.1);
+
+          // Paraboloid latitude rings z = r^2
+          for (const zl of [0.2, 0.4, 0.6, 0.8]) {
+            drawCurve3D(circlePts(Math.sqrt(zl), zl), cssVar('--grid'), 1);
+          }
+          // Top cap z = 1
+          fillPoly3D(circlePts(1, 1), regionFill, trueCol, 2);
+
+          // Meridian ribs
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2;
+            const rib = [];
+            for (let i = 0; i <= 24; i++) {
+              const r = i / 24;
+              rib.push([r * Math.cos(a), r * Math.sin(a), r * r]);
+            }
+            drawCurve3D(rib, trueCol, k % 2 === 0 ? 1.5 : 0.9, k % 2 === 0 ? [] : [3, 3]);
+          }
+
+          if (solidMode === 'slice') {
+            const z0 = Number(solidParam.value);
+            const r0 = Math.sqrt(z0);
+            fillPoly3D(circlePts(r0, z0), sliceFill, accentCol, 2.2);
+            // Radius line on slice
+            drawCurve3D([[0, 0, z0], [r0, 0, z0]], accentCol, 2);
+            const pCenter = project(0, 0, z0);
+            ctx.fillStyle = accentCol;
+            ctx.beginPath();
+            ctx.arc(pCenter.sx, pCenter.sy, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            document.getElementById('solid-param-val').textContent = `z₀ = ${z0.toFixed(2)}`;
+            document.getElementById('s-m1-label').innerHTML = renderInlineLatex('水平圆截面半径 $\\sqrt{z_0}$');
+            document.getElementById('s-m2-label').innerHTML = renderInlineLatex('截面面积 $S(z_0) = \\pi z_0$');
+            document.getElementById('s-m1-val').textContent = r0.toFixed(3);
+            document.getElementById('s-m2-val').textContent = (Math.PI * z0).toFixed(3);
+            setMainFormula('\\iiint_{\\Omega} f\\,dV = \\int_0^1 dz \\iint_{x^2+y^2 \\le z} f(x,y,z)\\,dx\\,dy', '先二后一');
+            document.getElementById('viz-domain').textContent = 'x² + y² ≤ z ≤ 1';
+            document.getElementById('viz-legend').innerHTML =
+              `<span class="legend-dot"><i style="background:${trueCol}"></i>z = x²+y² 与 z = 1</span>` +
+              `<span class="legend-dot"><i style="background:${accentCol}"></i>高度 z₀ 水平截面</span>`;
+            document.getElementById('viz-insight').innerHTML = renderInlineLatex(
+              `拖动画布可以旋转立体。在高度 $z_0 = ${z0.toFixed(2)}$ 水平切一刀，截面正好是半径 $\\sqrt{z_0} \\approx ${r0.toFixed(2)}$ 的圆盘。当被积函数只含 $z$ 或求体积时，直接把圆盘面积 $\\pi z$ 从 $0$ 积到 $1$（得 $\\frac{\\pi}{2}$）非常省事。`
+            );
+          } else {
+            const r = Number(solidParam.value);
+            const alpha = 0.72;
+            const px = r * Math.cos(alpha);
+            const py = r * Math.sin(alpha);
+            const zIn = r * r;
+            const zOut = 1;
+
+            // Highlight projection circle D_xy on z=0
+            fillPoly3D(circlePts(1, 0), regionFill, trueCol, 1.5);
+            // Dashed drop from z=0 to zIn
+            drawCurve3D([[px, py, 0], [px, py, zIn]], mutedCol, 1.3, [3, 3]);
+            // Active vertical thread inside solid
+            drawCurve3D([[px, py, zIn], [px, py, zOut]], accentCol, 3);
+            for (const [x, y, z, col] of [[px, py, 0, trueCol], [px, py, zIn, accentCol], [px, py, zOut, accentCol]]) {
+              const q = project(x, y, z);
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.arc(q.sx, q.sy, 4.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            document.getElementById('solid-param-val').textContent = `r = ${r.toFixed(2)}`;
+            document.getElementById('s-m1-label').innerHTML = renderInlineLatex('穿入下曲面 $z = r^2$');
+            document.getElementById('s-m2-label').innerHTML = renderInlineLatex('穿出上平面 $z = 1$');
+            document.getElementById('s-m1-val').textContent = zIn.toFixed(3);
+            document.getElementById('s-m2-val').textContent = `1.000 (长 ${(zOut - zIn).toFixed(2)})`;
+            setMainFormula('\\iiint_{\\Omega} f\\,dV = \\iint_{x^2+y^2 \\le 1} dx\\,dy \\int_{x^2+y^2}^{1} f(x,y,z)\\,dz', '先一后二');
+            document.getElementById('viz-domain').textContent = '投影 D_xy: x² + y² ≤ 1';
+            document.getElementById('viz-legend').innerHTML =
+              `<span class="legend-dot"><i style="background:${trueCol}"></i>底面投影圆 D_xy</span>` +
+              `<span class="legend-dot"><i style="background:${accentCol}"></i>竖直穿线 z: r² → 1</span>`;
+            document.getElementById('viz-insight').innerHTML = renderInlineLatex(
+              `在底面投影圆 $D_{xy}$ 里取一点（距原点 $r = ${r.toFixed(2)}$），向上画一根竖直穿线：它一定从抛物面 $z = x^2 + y^2$（${zIn.toFixed(2)}）穿入，从平面 $z = 1$ 穿出。点「俯视投影」可以直观看到 $D_{xy}$。`
+            );
+          }
+        } else {
+          // Ice-cream cone: sqrt(x^2+y^2) <= z <= sqrt(4 - x^2 - y^2)
+          const R = 2;
+          const phiMax = Math.PI / 4;
+          const rJoin = R * Math.sin(phiMax); // sqrt(2)
+          const zJoin = R * Math.cos(phiMax); // sqrt(2)
+
+          // Cone ribs from origin to join circle
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2;
+            drawCurve3D([[0, 0, 0], [rJoin * Math.cos(a), rJoin * Math.sin(a), zJoin]], trueCol, k % 2 === 0 ? 1.4 : 0.85, k % 2 === 0 ? [] : [3, 3]);
+          }
+          // Join circle at phi = pi/4
+          fillPoly3D(circlePts(rJoin, zJoin), regionFill, trueCol, 1.9);
+
+          // Spherical cap arcs (0 <= phi <= pi/4)
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2;
+            const arc = [];
+            for (let i = 0; i <= 16; i++) {
+              const ph = (i / 16) * phiMax;
+              arc.push([R * Math.sin(ph) * Math.cos(a), R * Math.sin(ph) * Math.sin(a), R * Math.cos(ph)]);
+            }
+            drawCurve3D(arc, trueCol, k % 2 === 0 ? 1.5 : 0.9);
+          }
+          // Mid latitude on spherical cap
+          drawCurve3D(circlePts(R * Math.sin(Math.PI / 8), R * Math.cos(Math.PI / 8)), cssVar('--grid'), 1);
+
+          // Active zenith angle phi
+          const phiDeg = Number(solidParam.value);
+          const phi = (phiDeg * Math.PI) / 180;
+          const rr = R * Math.sin(phi);
+          const zz = R * Math.cos(phi);
+          fillPoly3D(circlePts(rr, zz), sliceFill, accentCol, 1.8);
+
+          // Ray at azimuth theta = 0.75
+          const theta = 0.75;
+          const tip = [rr * Math.cos(theta), rr * Math.sin(theta), zz];
+          drawCurve3D([[0, 0, 0], tip], accentCol, 2.8);
+          // Angle arc from z axis to ray
+          const angleArc = [];
+          for (let i = 0; i <= 14; i++) {
+            const ph = (i / 14) * phi;
+            angleArc.push([0.75 * Math.sin(ph) * Math.cos(theta), 0.75 * Math.sin(ph) * Math.sin(theta), 0.75 * Math.cos(ph)]);
+          }
+          drawCurve3D(angleArc, accentCol, 1.6);
+          const qTip = project(tip[0], tip[1], tip[2]);
+          ctx.fillStyle = accentCol;
+          ctx.beginPath();
+          ctx.arc(qTip.sx, qTip.sy, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          document.getElementById('solid-param-val').textContent = `φ = ${phiDeg}°`;
+          document.getElementById('s-m1-label').innerHTML = renderInlineLatex('球坐标射线 $\\rho$ 范围');
+          document.getElementById('s-m2-label').innerHTML = renderInlineLatex('当前纬圆半径 $2\\sin\\varphi$');
+          document.getElementById('s-m1-val').textContent = '0 → 2（常数）';
+          document.getElementById('s-m2-val').textContent = rr.toFixed(3);
+          setMainFormula('\\iiint_{\\Omega} f\\,dV = \\int_0^{2\\pi} d\\theta \\int_0^{\\frac{\\pi}{4}} d\\varphi \\int_0^2 f \\cdot \\rho^2 \\sin\\varphi\\,d\\rho', '球坐标');
+          document.getElementById('viz-domain').textContent = '√(x²+y²) ≤ z ≤ √(4-x²-y²)';
+          document.getElementById('viz-legend').innerHTML =
+            `<span class="legend-dot"><i style="background:${trueCol}"></i>圆锥面与球冠</span>` +
+            `<span class="legend-dot"><i style="background:${accentCol}"></i>天顶角 φ 射线与纬圆</span>`;
+          document.getElementById('viz-insight').innerHTML = renderInlineLatex(
+            `拖动画布旋转这个“蛋筒”立体：下边界是半顶角 $\\frac{\\pi}{4}$（45°）的圆锥面，上边界是半径 $2$ 的球面。换成球坐标后，从原点发出的射线在 $\\varphi \\in [0, \\frac{\\pi}{4}]$ 内全部直达 $\\rho = 2$，三个积分限全是常数。`
+          );
+        }
+      }
+
+      function drawViz() {
+        const panel = document.getElementById('panel-viz');
+        if (panel.hidden) return;
+        canvas.style.cursor = expMode === 'solid3d' ? (dragging3d ? 'grabbing' : 'grab') : 'default';
+        canvas.style.touchAction = expMode === 'solid3d' ? 'none' : 'auto';
+        const { w, h } = resizeCanvas();
+        if (expMode === 'double') drawDoubleIntegral(w, h);
+        else if (expMode === 'solid3d') drawSolid3D(w, h);
+        else if (expMode === 'taylor') drawTaylor(w, h);
+        else drawRiemann(w, h);
+      }
+
+      document.querySelectorAll('[data-exp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (playTimer) { clearInterval(playTimer); playTimer = null; }
+          expMode = btn.dataset.exp;
+          document.querySelectorAll('[data-exp]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          document.getElementById('controls-double').hidden = expMode !== 'double';
+          document.getElementById('controls-solid3d').hidden = expMode !== 'solid3d';
+          document.getElementById('controls-taylor').hidden = expMode !== 'taylor';
+          document.getElementById('controls-riemann').hidden = expMode !== 'riemann';
+          drawViz();
+        });
+      });
+
+      document.querySelectorAll('[data-solid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          solidType = btn.dataset.solid;
+          document.querySelectorAll('[data-solid]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          syncSolidControls();
+          drawViz();
+        });
+      });
+
+      document.querySelectorAll('[data-smode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          solidMode = btn.dataset.smode;
+          document.querySelectorAll('[data-smode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          syncSolidControls();
+          drawViz();
+        });
+      });
+
+      solidParam.addEventListener('input', drawViz);
+
+      document.getElementById('solid-view-iso').addEventListener('click', () => {
+        rotYaw = 0.62; rotPitch = 0.42; drawViz();
+      });
+      document.getElementById('solid-view-top').addEventListener('click', () => {
+        rotYaw = 0.0; rotPitch = 1.48; drawViz();
+      });
+      document.getElementById('solid-view-side').addEventListener('click', () => {
+        rotYaw = 0.0; rotPitch = 0.06; drawViz();
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (expMode !== 'solid3d') return;
+        dragging3d = true;
+        lastPtr = { x: e.clientX, y: e.clientY };
+        canvas.setPointerCapture?.(e.pointerId);
+        drawViz();
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging3d || expMode !== 'solid3d') return;
+        const dx = e.clientX - lastPtr.x;
+        const dy = e.clientY - lastPtr.y;
+        lastPtr = { x: e.clientX, y: e.clientY };
+        rotYaw -= dx * 0.012;
+        rotPitch = Math.max(-0.2, Math.min(1.52, rotPitch + dy * 0.01));
+        drawViz();
+      });
+      const endDrag = () => {
+        if (!dragging3d) return;
+        dragging3d = false;
+        drawViz();
+      };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      document.querySelectorAll('[data-region]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          doubleRegion = btn.dataset.region;
+          doubleMode = 'primary';
+          document.querySelectorAll('[data-region]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          document.querySelectorAll('[data-dmode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dmode === 'primary')));
+          doubleScan.value = doubleRegion === 'parabola' ? '0.50' : '0.60';
+          syncDoubleControls();
+          drawViz();
+        });
+      });
+
+      document.querySelectorAll('[data-dmode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          doubleMode = btn.dataset.dmode;
+          document.querySelectorAll('[data-dmode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          if (doubleRegion === 'annulus') {
+            doubleScan.value = doubleMode === 'primary' ? '0.60' : '1.05';
+          }
+          syncDoubleControls();
+          drawViz();
+        });
+      });
+
+      document.querySelectorAll('[data-sample]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          riemannSample = btn.dataset.sample;
+          document.querySelectorAll('[data-sample]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          drawViz();
+        });
+      });
+
+      doubleScan.addEventListener('input', drawViz);
+      taylorOrder.addEventListener('input', drawViz);
+      taylorX.addEventListener('input', drawViz);
+      riemannN.addEventListener('input', drawViz);
+
+      document.getElementById('taylor-far').addEventListener('click', () => {
+        taylorX.value = '4.5';
+        taylorOrder.value = '3';
+        drawViz();
+      });
+
+      document.getElementById('taylor-play').addEventListener('click', () => {
+        if (playTimer) { clearInterval(playTimer); playTimer = null; return; }
+        let cur = 1;
+        taylorOrder.value = String(cur);
+        drawViz();
+        playTimer = setInterval(() => {
+          cur += 2;
+          if (cur > 11) { clearInterval(playTimer); playTimer = null; return; }
+          taylorOrder.value = String(cur);
+          drawViz();
+        }, 700);
+      });
+
+      window.addEventListener('resize', drawViz);
+
+      // Module 2: Guided Exploration
+      const swapSketchSvg = `
+        <div class="ref-sketch" aria-label="三角形积分区域示意图：0 ≤ y ≤ x ≤ 1">
+          <svg viewBox="0 0 210 132" role="img" aria-label="由 y=0, x=1, y=x 围成的三角形区域">
+            <line x1="28" y1="108" x2="188" y2="108" stroke="var(--axis)" stroke-width="1.2"/>
+            <line x1="28" y1="112" x2="28" y2="14" stroke="var(--axis)" stroke-width="1.2"/>
+            <polygon points="28,108 156,108 156,28" fill="var(--region-fill)" stroke="var(--curve-true)" stroke-width="1.8"/>
+            <line x1="104" y1="108" x2="104" y2="60.5" stroke="var(--curve-approx)" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="104" cy="108" r="3" fill="var(--curve-approx)"/>
+            <circle cx="104" cy="60.5" r="3" fill="var(--curve-approx)"/>
+            <text x="18" y="121" fill="var(--muted)" font-size="10" font-family="var(--mono)">0</text>
+            <text x="152" y="121" fill="var(--muted)" font-size="10" font-family="var(--mono)">1</text>
+            <text x="160" y="30" fill="var(--muted)" font-size="10" font-family="var(--mono)">(1,1)</text>
+            <text x="72" y="54" fill="var(--curve-true)" font-size="10" font-family="var(--mono)">y = x</text>
+            <text x="110" y="92" fill="var(--curve-approx)" font-size="10" font-family="var(--mono)">D</text>
+          </svg>
+        </div>`;
+
+      const problems = {
+        swap: {
+          tag: '教材要点 · 二重积分交换次序',
+          title: '计算累次积分：$\\int_0^1 dy \\int_y^1 \\frac{\\sin x}{x}\\,dx$',
+          sketch: swapSketchSvg,
+          refPoints: [
+            '$\\frac{\\sin x}{x}$ 没有初等原函数，按当前次序先对 $x$ 积分走不通。',
+            '遇到这类累次积分，第一步总是把不等式画成平面区域 $D$，再看换序后的上下限。',
+            '由原积分限可读出 $0 \\le y \\le 1$ 且 $y \\le x \\le 1$，对应图中由 $y = 0$、$x = 1$、$y = x$ 围成的三角形。',
+          ],
+          steps: [
+            {
+              prompt: '第一步：看到内层是对 $\\frac{\\sin x}{x}$ 积 $dx$，你先会注意到什么？',
+              choices: [
+                { label: '$\\frac{\\sin x}{x}$ 找不到初等原函数，先把 $0 \\le y \\le 1$、$y \\le x \\le 1$ 画成平面区域再考虑换序', advance: true, feedback: '切中要害。画出左图里的三角形 $D$ 之后，问题就变成了“换一种方式扫描同一块三角形”。' },
+                { label: '试着用分部积分硬拆 $\\int \\frac{\\sin x}{x}\\,dx$', advance: false, feedback: '分部积分只会把分母的次数越积越高，因为 $\\frac{\\sin x}{x}$ 的原函数本身不是初等函数。不妨先看左图里的积分区域，试试换序。' },
+              ],
+            },
+            {
+              prompt: '第二步：看着左图里的三角形 $D$，改成「先 $y$ 后 $x$（竖条扫描）」时，上下限怎么写？',
+              choices: [
+                { label: '外层 $0 \\le x \\le 1$，竖条从 $y = 0$ 穿到 $y = x$，写成 $\\int_0^1 dx \\int_0^x \\frac{\\sin x}{x}\\,dy$', advance: true, feedback: '上下限完全准确！而且内层是对 $y$ 积分，$\\frac{\\sin x}{x}$ 对 $y$ 而言只是常数。' },
+                { label: '把两个积分号和上下限直接对调，写成 $\\int_y^1 dx \\int_0^1 \\frac{\\sin x}{x}\\,dy$', advance: false, feedback: '外层积分限不能含内层变量 $y$。对照左图竖条：$x$ 从 $0$ 扫到 $1$，每个 $x$ 对应的 $y$ 是从底边 $0$ 到斜边 $x$。' },
+              ],
+            },
+            {
+              prompt: '第三步：内层 $\\int_0^x \\frac{\\sin x}{x}\\,dy$ 算完之后，整道题变成什么？',
+              choices: [
+                { label: '内层积出 $\\frac{\\sin x}{x} \\cdot x = \\sin x$，外层变成 $\\int_0^1 \\sin x\\,dx = 1 - \\cos 1$', advance: true, feedback: '一下子豁然开朗！这就是画图结合交换次序的典型例子。合上屏幕，试着自己画图做一道 $\\int_0^1 dx \\int_x^1 e^{-y^2}\\,dy$。' },
+              ],
+            },
+          ],
+        },
+        lagrange: {
+          tag: '教材要点 · 拉格朗日中值定理',
+          title: '证明：当 $0 < a < b$ 时，$\\frac{b-a}{b} < \\ln\\frac{b}{a} < \\frac{b-a}{a}$',
+          refPoints: [
+            '若 $f(x)$ 在 $[a, b]$ 上连续，在 $(a, b)$ 内可导，则存在 $\\xi \\in (a, b)$，使 $f(b) - f(a) = f\'(\\xi)(b - a)$。',
+            '看到 $f(b) - f(a)$ 或 $\\ln\\frac{b}{a} = \\ln b - \\ln a$ 时，可以优先留意区间 $[a, b]$ 上的函数值差。',
+            '放缩方向由导数 $f\'(x)$ 在 $(a, b)$ 内的单调性决定。',
+          ],
+          steps: [
+            {
+              prompt: '第一步：先别急着动笔变形，看一眼中间的 $\\ln\\frac{b}{a}$，你打算先怎么看待它？',
+              choices: [
+                { label: '拆成 $\\ln b - \\ln a$，把它看作 $f(x) = \\ln x$ 在 $[a, b]$ 上的差', advance: true, feedback: '很顺手的观察。一旦写成 $f(b) - f(a)$，就可以去核对 $f(x) = \\ln x$ 在 $[a, b]$ 上是否满足中值定理的条件。' },
+                { label: '直接两边取指数消掉 $\\ln$', advance: false, feedback: '取指数能把不等式变成指数形式，但两边会同时出现 $e^{\\frac{b-a}{a}}$，反而绕远了。不妨先把 $\\ln\\frac{b}{a}$ 改写成两项之差试试看。' },
+              ],
+            },
+            {
+              prompt: '第二步：准备对 $f(x) = \\ln x$ 在 $[a, b]$ 用拉格朗日中值定理前，需要检查哪件事？',
+              choices: [
+                { label: '利用 $0 < a < b$，确认 $\\ln x$ 在 $[a, b]$ 连续且在 $(a, b)$ 可导，导数为 $\\frac{1}{x}$', advance: true, feedback: '条件齐全。这样就得到 $\\ln b - \\ln a = \\frac{b - a}{\\xi}$，其中 $a < \\xi < b$。' },
+                { label: '只要会求导 $(\\ln x)\' = \\frac{1}{x}$，直接套公式就行', advance: false, feedback: '如果题目里把区间换成包含 $0$ 或负数，定理就不成立了。题目专门给了 $0 < a < b$，正是为了保证连续与可导条件成立。' },
+              ],
+            },
+            {
+              prompt: '第三步：现在手上有 $\\ln\\frac{b}{a} = \\frac{b - a}{\\xi}$ 且 $a < \\xi < b$，怎么拿到左右两边的界？',
+              choices: [
+                { label: '由 $0 < a < \\xi < b$ 取倒数得 $\\frac{1}{b} < \\frac{1}{\\xi} < \\frac{1}{a}$，再乘以正数 $(b - a)$', advance: true, feedback: '思路已经完全贯通。合上屏幕，自己拿草稿纸从“设 $f(x) = \\ln x$”开始完整写一遍证明，顺便检查有没有漏写“因 $b - a > 0$”这个保号理由。' },
+                { label: '把 $\\xi$ 分别替换成 $a$ 和 $b$ 试试看', advance: false, feedback: '直觉方向是对的，写成正式推导时记得说明 $\\frac{1}{x}$ 在 $(0, +\\infty)$ 单调递减，所以取倒数后不等号方向会翻转。' },
+              ],
+            },
+          ],
+        },
+        lhopital: {
+          tag: '教材要点 · 洛必达法则与等价无穷小',
+          title: '求极限：$\\lim_{x \\to 0} \\frac{x - \\sin x}{x^3}$',
+          refPoints: [
+            '使用洛必达法则前需确认属于 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 型，且求导后的极限存在（或为无穷大）。',
+            '加减法中不能随意直接把某一项替换成等价无穷小，但展开到足够阶数（泰勒公式）可以。',
+            '遇到三角函数与多项式相减，常可结合泰勒展开或分步求导验算。',
+          ],
+          steps: [
+            {
+              prompt: '第一步：面对 $x \\to 0$ 时的 $\\frac{x - \\sin x}{x^3}$，你准备先做哪一步判断？',
+              choices: [
+                { label: '先代入检查类型：分子分母都趋于 $0$，属于 $\\frac{0}{0}$ 型未定式', advance: true, feedback: '确认类型是第一步。同时注意分子是 $x - \\sin x$ 的减法，这里不能直接把 $\\sin x$ 换成 $x$ 导致分子变成 $0$。' },
+                { label: '因为 $\\sin x \\sim x$，直接把分子换成 $x - x = 0$', advance: false, feedback: '这是高数最常见的加减法等价替换陷阱：$\\sin x$ 和 $x$ 的一阶项抵消后，决定极限的是更高阶的 $-\\frac{x^3}{6}$。可以回头先判断它属于哪种未定式。' },
+              ],
+            },
+            {
+              prompt: '第二步：确认是 $\\frac{0}{0}$ 型后，你打算选哪种推进路线？',
+              choices: [
+                { label: '分子分母同时求导一次，得到 $\\frac{1 - \\cos x}{3x^2}$', advance: true, feedback: '走到这里变清爽多了！此时分子 $1 - \\cos x$ 已经变成单独的乘除因子，你可以接着用等价无穷小 $1 - \\cos x \\sim \\frac{x^2}{2}$，也可以再求导一次。' },
+                { label: '先用泰勒展开 $\\sin x = x - \\frac{x^3}{6} + o(x^3)$ 代入分子', advance: true, feedback: '很利落的方法！代入后分子变成 $\\frac{x^3}{6} + o(x^3)$，和分母 $x^3$ 一约直接看到结果 $\\frac{1}{6}$。你可以和洛必达法则互相验算。' },
+              ],
+            },
+            {
+              prompt: '第三步：得出结果 $\\frac{1}{6}$ 后，自己怎么顺手验算一遍？',
+              choices: [
+                { label: '换另一种方法（泰勒展开 vs 洛必达）交叉核对，或代 $x = 0.1$ 估算数值', advance: true, feedback: '代 $x = 0.1$ 时 $\\frac{0.1 - \\sin 0.1}{0.001} \\approx 0.1666$，和 $\\frac{1}{6}$ 吻合。现在可以试着用同样思路去探索 $\\lim_{x \\to 0} \\frac{\\tan x - \\sin x}{x^3}$。' },
+              ],
+            },
+          ],
+        },
+      };
+
+      let curProb = 'swap';
+      let curStep = 0;
+      let historyLog = [];
+      let curFeedback = '';
+
+      function renderProblem() {
+        const p = problems[curProb];
+        document.getElementById('prob-ref').innerHTML =
+          `<span class="ref-tag">${p.tag}</span>` +
+          `<h3>${renderInlineLatex(p.title)}</h3>` +
+          (p.sketch || '') +
+          `<ul>${p.refPoints.map((x) => `<li>${renderInlineLatex(x)}</li>`).join('')}</ul>`;
+
+        const trail = document.getElementById('prob-trail');
+        trail.innerHTML = '';
+
+        historyLog.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'step-bubble';
+          div.innerHTML = `<div class="step-meta">已走过 · ${item.stepTitle}</div><p class="step-text">${renderInlineLatex(item.choice)}</p><div class="step-feedback">${renderInlineLatex(item.feedback)}</div>`;
+          trail.appendChild(div);
+        });
+
+        if (curStep < p.steps.length) {
+          const st = p.steps[curStep];
+          const box = document.createElement('div');
+          box.className = 'step-bubble is-ai';
+          box.innerHTML = `<div class="step-meta">引导思考（第 ${curStep + 1} / ${p.steps.length} 步）</div><p class="step-text">${renderInlineLatex(st.prompt)}</p>`;
+          const list = document.createElement('div');
+          list.className = 'choice-list';
+          st.choices.forEach((ch) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'choice-btn';
+            b.innerHTML = renderInlineLatex(ch.label);
+            b.addEventListener('click', () => {
+              if (ch.advance) {
+                historyLog.push({ stepTitle: `第 ${curStep + 1} 步`, choice: ch.label, feedback: ch.feedback });
+                curStep += 1;
+                curFeedback = '';
+              } else {
+                curFeedback = ch.feedback;
+              }
+              renderProblem();
+            });
+            list.appendChild(b);
+          });
+          box.appendChild(list);
+          if (curFeedback) {
+            const fb = document.createElement('div');
+            fb.className = 'step-feedback';
+            fb.innerHTML = renderInlineLatex(curFeedback);
+            box.appendChild(fb);
+          }
+          trail.appendChild(box);
+        } else {
+          const done = document.createElement('div');
+          done.className = 'step-bubble is-done';
+          done.innerHTML = `<div class="step-meta">思路已走通</div><p class="step-text">把屏幕先放一边，在纸上完整写一遍过程。如果卡在某一步，记录下那一步再回头看教材或问 AI。</p>`;
+          trail.appendChild(done);
+        }
+      }
+
+      document.querySelectorAll('[data-prob]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          curProb = btn.dataset.prob;
+          curStep = 0;
+          historyLog = [];
+          curFeedback = '';
+          document.querySelectorAll('[data-prob]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderProblem();
+        });
+      });
+
+      document.getElementById('prob-reset').addEventListener('click', () => {
+        curStep = 0;
+        historyLog = [];
+        curFeedback = '';
+        renderProblem();
+      });
+
+      // Module 3: Study Memory Log
+      const stateOrder = ['new', 'mid', 'ok'];
+      const stateLabels = { new: '刚开始', mid: '有点模糊', ok: '能独立做题' };
+      const topics = [
+        { name: '极限与洛必达法则', state: 'ok' },
+        { name: '中值定理与泰勒公式', state: 'mid' },
+        { name: '定积分与微元法', state: 'mid' },
+        { name: '二重积分交换次序', state: 'new' },
+        { name: '极坐标计算二重积分', state: 'new' },
+        { name: '多元函数偏导与切平面', state: 'new' },
+      ];
+      const presetNotes = [
+        '二重积分换序容易把内外层上下限写反',
+        '极坐标转换时偶尔漏掉面积微元 r',
+        '中值定理辅助函数想不到怎么构造',
+        '泰勒展开不确定应该展到第几阶',
+      ];
+      const selectedNotes = new Set([presetNotes[0], presetNotes[1]]);
+      const customNote = document.getElementById('custom-note');
+      const mdOutput = document.getElementById('md-output');
+
+      function renderTopics() {
+        const list = document.getElementById('topic-list');
+        list.innerHTML = '';
+        topics.forEach((t) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'topic-btn';
+          btn.dataset.state = t.state;
+          btn.innerHTML = `<span class="topic-name">${t.name}</span><span class="topic-state">${stateLabels[t.state]}</span>`;
+          btn.addEventListener('click', () => {
+            t.state = stateOrder[(stateOrder.indexOf(t.state) + 1) % stateOrder.length];
+            renderTopics();
+            updateMarkdown();
+          });
+          list.appendChild(btn);
+        });
+        const okCount = topics.filter((t) => t.state === 'ok').length;
+        const score = topics.reduce((acc, t) => acc + (t.state === 'ok' ? 1 : t.state === 'mid' ? 0.45 : 0), 0);
+        document.getElementById('log-summary').textContent = `${okCount} / ${topics.length} 能独立做题`;
+        document.getElementById('log-progress').style.width = `${Math.round((score / topics.length) * 100)}%`;
+      }
+
+      function renderChips() {
+        const wrap = document.getElementById('note-chips');
+        wrap.innerHTML = '';
+        presetNotes.forEach((text) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip';
+          btn.textContent = text;
+          btn.setAttribute('aria-pressed', String(selectedNotes.has(text)));
+          btn.addEventListener('click', () => {
+            if (selectedNotes.has(text)) selectedNotes.delete(text);
+            else selectedNotes.add(text);
+            renderChips();
+            updateMarkdown();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateMarkdown() {
+        const ok = topics.filter((t) => t.state === 'ok').map((t) => t.name);
+        const mid = topics.filter((t) => t.state === 'mid').map((t) => t.name);
+        const todo = topics.filter((t) => t.state === 'new').map((t) => t.name);
+        const notes = [...selectedNotes];
+        if (customNote.value.trim()) notes.push(customNote.value.trim());
+
+        const lines = [
+          '# 高等数学 · 个人学习记录',
+          '',
+          '## 当前掌握状态',
+          `- 能独立做题：${ok.length ? ok.join('、') : '暂未标记'}`,
+          `- 有点模糊（需要重点练）：${mid.length ? mid.join('、') : '暂未标记'}`,
+          `- 刚开始学：${todo.length ? todo.join('、') : '暂未标记'}`,
+          '',
+          '## 最近的卡点与易错处',
+          ...(notes.length ? notes.map((n) => `- ${n}`) : ['- （随手记下刚卡住的题号或定理条件）']),
+          '',
+          '## 希望 AI 下次配合我的方式',
+          '- 优先围绕「有点模糊」的知识点出 1-2 道基础或变式题；',
+          '- 我卡住时先给一步提示，等我试着往下写再核对。',
+        ];
+        mdOutput.value = lines.join('\n');
+      }
+
+      customNote.addEventListener('input', updateMarkdown);
+
+      async function copyText(text, toastEl) {
+        try {
+          await navigator.clipboard.writeText(text);
+          toastEl.textContent = '已复制到剪贴板';
+        } catch (_) {
+          toastEl.textContent = '请手动选中复制';
+        }
+        setTimeout(() => { toastEl.textContent = ''; }, 2200);
+      }
+
+      document.getElementById('copy-md').addEventListener('click', () => {
+        copyText(mdOutput.value, document.getElementById('md-toast'));
+      });
+
+      document.getElementById('download-md').addEventListener('click', () => {
+        const blob = new Blob([mdOutput.value], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'math-study-log.md';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // Module 4: Exploration Starters
+      const starters = [
+        {
+          title: '区域画不清，想先看交互图',
+          sub: '顺手做一个单文件 HTML 互动图解',
+          hint: '适合：二重积分换序与极坐标、泰勒展开、多元函数切平面、级数收敛',
+          text: '我正在学高等数学里的「二重积分交换积分次序与极坐标变换」，看式子很难想象积分区域和上下限怎么变。请给我写一个不依赖外网资源的单文件 HTML 页面，画出区域 D，用滑块拖动 X 型竖条、Y 型横条或极坐标射线，并实时显示对应的累次积分上下限。',
+        },
+        {
+          title: '做题卡住，想要一步小提示',
+          sub: '把推导主动权留在自己手里',
+          hint: '适合：二重积分换序、中值定理证明、微分方程求解',
+          text: '我在做这道高数题：[贴上题目或拍照文字]，目前推到了这一步：[写下你的草稿思路]，往下卡住了。请先不要给我完整答案，先指出我现有思路里还能继续挖的地方，或者只给下一步的方向提示，我试着写出来再发你核对。',
+        },
+        {
+          title: '围着老师课件做几道自测',
+          sub: '放进知识库工具或上传 PPT 后提问',
+          hint: '适合：章节复习、期中期末查漏补缺',
+          text: '这是我这周高数课的 PPT 讲义。请只基于这份材料里的定义和定理，帮我出 3 道容易在条件或边界上踩坑的辨析题或小计算题，一次只出一道。等我回答完再对照课件里的对应页码帮我复盘。',
+        },
+        {
+          title: '换了新窗口，带着笔记接着学',
+          sub: '把 math-study-log.md 贴在对话开头',
+          hint: '适合：跨天复习、连续攻克一个薄弱章节',
+          text: '这是我之前整理的高数学习记录（见下方 Markdown）。今天有 30 分钟，我想集中攻克里面标为「有点模糊」的一个点，请先帮我挑一个最适合练的小切口开始。[粘贴你的 math-study-log.md]',
+        },
+      ];
+
+      let curStarter = 0;
+      const starterGrid = document.getElementById('starter-grid');
+      const starterHeading = document.getElementById('starter-heading');
+      const starterHint = document.getElementById('starter-hint');
+      const starterText = document.getElementById('starter-text');
+
+      function renderStarters() {
+        starterGrid.innerHTML = '';
+        starters.forEach((s, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'starter-card';
+          btn.setAttribute('aria-pressed', String(i === curStarter));
+          btn.innerHTML = `<strong>${s.title}</strong><span>${s.sub}</span>`;
+          btn.addEventListener('click', () => {
+            curStarter = i;
+            renderStarters();
+          });
+          starterGrid.appendChild(btn);
+        });
+        const active = starters[curStarter];
+        starterHeading.textContent = active.title;
+        starterHint.textContent = active.hint;
+        starterText.value = active.text;
+      }
+
+      document.getElementById('copy-starter').addEventListener('click', () => {
+        copyText(starterText.value, document.getElementById('starter-toast'));
+      });
+
+      // Init
+      syncDoubleControls();
+      syncSolidControls();
+      renderProblem();
+      renderTopics();
+      renderChips();
+      updateMarkdown();
+      renderStarters();
+      applyTheme(detectHostTheme());
+    })();
+  </script>
+</body>
+</html>

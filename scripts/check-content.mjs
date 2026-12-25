@@ -371,7 +371,7 @@ export async function loadContentContext(root) {
   // 但文件本身必须仍有 tools 数组，避免误删结构后检查静默通过。
   if (!toolsSource.includes('export const tools')) throw new Error('无法定位 src/data/tools.ts 中的 tools 数组');
   if (glossaryCategoryIds.length === 0) throw new Error('无法解析 src/data/glossary.ts 中的术语分类');
-  return { toolNames, glossaryCategoryIds };
+  return { root, toolNames, glossaryCategoryIds };
 }
 
 /**
@@ -473,11 +473,12 @@ export async function validateCollection({ collection, dir, context }) {
         if (!inter || typeof inter !== 'object' || Array.isArray(inter)) {
           errors.push({ file: label(file), message: 'interactive 必须是包含 src 与 title 的对象' });
         } else {
-          if (typeof inter.src !== 'string' || !/^\/interactives\/[a-z0-9][a-z0-9/-]*\/?$/.test(inter.src.trim())) {
+          if (typeof inter.src !== 'string' || !/^\/interactives\/[a-z0-9][a-z0-9/-]*(?:\.html|\/)?$/.test(inter.src.trim())) {
             errors.push({ file: label(file), message: 'interactive.src 须为 /interactives/ 下的站内路径' });
           } else {
             const rel = inter.src.trim().replace(/^\/+/, '');
-            const publicBase = path.join(path.dirname(path.dirname(contentRoot)), 'public');
+            const projectRoot = context.root ?? path.resolve(dir, '..', '..', '..');
+            const publicBase = path.join(projectRoot, 'public');
             const targetFile = rel.endsWith('.html')
               ? path.join(publicBase, rel)
               : path.join(publicBase, rel, 'index.html');
