@@ -169,7 +169,7 @@ export const CONTENT_TYPES = {
         src: z
           .string()
           .trim()
-          .regex(/^\/interactives\/[a-z0-9][a-z0-9/-]*\/?$/, 'interactive.src 须为 /interactives/ 下的站内路径'),
+          .regex(/^\/interactives\/[a-z0-9][a-z0-9/-]*(?:\.html|\/)?$/, 'interactive.src 须为 /interactives/ 下的站内路径'),
         title: z.string().trim().min(1).max(80),
         description: z.string().trim().min(1).max(200).optional(),
         height: z.number().int().min(320).max(1200).default(580),

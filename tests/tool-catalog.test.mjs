@@ -43,7 +43,7 @@ test('API 平台按配置优先展示主流模型，顺序不受原始数据排�
   assert.equal(new Set(api).size, 27);
 });
 
-test('Agent 个人助理单独展示，其余工具按国内、海外、开源归组', () => {
+test('Agent 个人助理与学习 Agent 单独展示，其余工具按国内、海外、开源归组', () => {
   const view = createCatalogView('agent', tools, categories);
   assert.equal(view.categories.length, 1);
   assert.equal(toolCategoryAliases.workflow, 'all');
@@ -51,20 +51,31 @@ test('Agent 个人助理单独展示，其余工具按国内、海外、开源�
   assert.ok(!categories.some((category) => category.id === 'workflow'));
   assert.ok(!categories.some((category) => category.id === 'office'));
   assert.ok(tools.every((tool) => tool.category !== 'workflow' && !tool.alsoIn.includes('workflow') && !tool.alsoIn.includes(tool.category)));
-  assert.deepEqual(view.categories[0].groups.map((item) => item.key), ['agent-personal', 'agent-domestic', 'agent-overseas', 'agent-open-source']);
+  assert.deepEqual(view.categories[0].groups.map((item) => item.key), ['agent-personal', 'agent-learning', 'agent-domestic', 'agent-overseas', 'agent-open-source']);
   const personalIds = ['grok-bot', 'meta-muse', 'openai-dots', 'claude-duet', 'qianwen-go', 'xiaodou', 'openclaw', 'hermes-agent'];
+  const learningIds = ['notebooklm', 'deeptutor', 'openmaic'];
   assert.deepEqual(group(view, 'agent-personal').toolIds, personalIds);
   assert.deepEqual(group(createCatalogView('all', [...tools].reverse(), categories), 'agent-personal').toolIds, personalIds);
   assert.deepEqual(group(view, 'agent-personal').collapsedIds, []);
+  assert.deepEqual(group(view, 'agent-learning').toolIds, learningIds);
+  assert.deepEqual(group(createCatalogView('all', [...tools].reverse(), categories), 'agent-learning').toolIds, learningIds);
+  assert.deepEqual(group(view, 'agent-learning').collapsedIds, []);
   for (const id of personalIds) {
     assert.ok(getToolSectionLabels(tools.find((tool) => tool.id === id)).includes('Personal Agent · 个人助理'));
+    assert.equal(view.categories[0].groups.filter((item) => item.toolIds.includes(id)).length, 1);
+  }
+  for (const id of learningIds) {
+    assert.ok(getToolSectionLabels(tools.find((tool) => tool.id === id)).includes('学习 Agent'));
     assert.equal(view.categories[0].groups.filter((item) => item.toolIds.includes(id)).length, 1);
   }
   assert.ok(group(view, 'agent-domestic').toolIds.includes('qwen-code'));
   assert.ok(group(view, 'agent-overseas').toolIds.includes('codex'));
   assert.ok(group(view, 'agent-open-source').toolIds.includes('cherry-studio'));
   assert.ok(!group(view, 'agent-open-source').toolIds.includes('openclaw'));
+  assert.ok(!group(view, 'agent-open-source').toolIds.includes('deeptutor'));
+  assert.ok(!group(view, 'agent-open-source').toolIds.includes('openmaic'));
   assert.ok(!group(view, 'agent-overseas').toolIds.includes('hermes-agent'));
+  assert.ok(!group(view, 'agent-overseas').toolIds.includes('notebooklm'));
   const api = createCatalogView('api', tools, categories);
   assert.ok(group(api, 'api-applications').toolIds.includes('dify'));
   assert.ok(group(api, 'api-applications').toolIds.includes('coze'));
@@ -73,14 +84,15 @@ test('Agent 个人助理单独展示，其余工具按国内、海外、开源�
   assert.ok(group(view, 'agent-open-source').toolIds.includes('pi'));
   assert.ok(group(view, 'agent-open-source').toolIds.includes('browser-use'));
   assert.ok(group(view, 'agent-open-source').toolIds.includes('ragflow'));
-  const agentCount = tools.filter((tool) => tool.category === 'agent').length;
+  const agentCount = tools.filter((tool) => tool.category === 'agent' || tool.alsoIn.includes('agent')).length;
   assert.equal(flatten(view).length, agentCount);
   assert.equal(new Set(flatten(view)).size, agentCount);
 });
 
 test('指定工具只保留各自主用途，OCR、设计与客户端不再跨栏目重复', () => {
-  assert.ok(tools.every((tool) => tool.alsoIn.length === 0), '当前每个工具只保留一个主栏目');
-  for (const [id, expected] of [['ragflow', 'agent'], ['civitai', 'community'], ['aliyun-bailian', 'api'], ['comfyui', 'aigc'], ['runninghub', 'aigc'], ['mineru', 'ocr'], ['canva', 'aigc'], ['cherry-studio', 'agent'], ['tavily', 'api'], ['dify', 'api'], ['coze', 'api'], ['n8n', 'api'], ['gamma', 'aigc'], ['wps-ai', 'aigc'], ['notion-ai', 'research'], ['obsidian', 'research'], ['tingwu', 'audio'], ['google-colab', 'compute']]) {
+  assert.deepEqual(tools.filter((tool) => tool.alsoIn.length > 0).map((tool) => [tool.id, tool.alsoIn]), [['notebooklm', ['research']]]);
+  assert.ok(group(createCatalogView('research', tools, categories), 'research-reading').toolIds.includes('notebooklm'));
+  for (const [id, expected] of [['ragflow', 'agent'], ['civitai', 'community'], ['aliyun-bailian', 'api'], ['comfyui', 'aigc'], ['runninghub', 'aigc'], ['mineru', 'ocr'], ['canva', 'aigc'], ['cherry-studio', 'agent'], ['tavily', 'api'], ['dify', 'api'], ['coze', 'api'], ['n8n', 'api'], ['gamma', 'aigc'], ['wps-ai', 'aigc'], ['notion-ai', 'research'], ['obsidian', 'research'], ['tingwu', 'audio'], ['google-colab', 'compute'], ['deeptutor', 'agent'], ['openmaic', 'agent']]) {
     const appearances = categories.filter((category) => flatten(createCatalogView(category.id, tools, categories)).includes(id)).map((category) => category.id);
     assert.deepEqual(appearances, [expected]);
     assert.equal(tools.find((tool) => tool.id === id).category, expected);

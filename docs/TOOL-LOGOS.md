@@ -184,3 +184,10 @@ OpenAI、Claude 与 Grok 平台复用已有官方品牌素材；其余图标从�
 | LiblibAI 哩布哩布 | `/tool-logos/liblib.webp` | https://www.liblib.art/favicon.ico | 品牌官网图标，仅用于识别该社区 | 否 |
 | Arena | `/tool-logos/lmarena.webp` | https://avatars.githubusercontent.com/u/177094203?v=4 | 官方 GitHub 组织头像，仅用于识别该社区 | 否 |
 | SGLang | `/tool-logos/sglang.webp` | https://docs.sglang.io/mintlify-assets/_mintlify/favicons/lmsysorg/HxNR9zohmNorO5Pc/_generated/favicon/apple-touch-icon.png | 官方文档站点图标，仅用于识别该项目 | 否 |
+
+### 2026-12-25 学习 Agent 分区工具增补
+
+| 工具 | 文件 | 来源 | 授权 / 说明 | 深色反色 |
+| --- | --- | --- | --- | --- |
+| DeepTutor | `/tool-logos/deeptutor.webp` | https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/logo/color-logo.png | 官方仓库项目图标，仅用于识别该项目 | 否 |
+| OpenMAIC | `/tool-logos/openmaic.webp` | https://raw.githubusercontent.com/THU-MAIC/OpenMAIC/main/public/openmaic-mark.png | 官方仓库项目图标，仅用于识别该项目 | 否 |
