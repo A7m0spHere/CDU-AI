@@ -485,7 +485,7 @@ test('首页继续学习只指向已有入门正文，忽略文章列表页和�
 test('首页场景均可搜，产品全名优先并直达手机详情', async t => {
   const page = await setup(t, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
-  await page.locator('.home-mobile-search').click();
+  await page.locator('[data-dock-search]').click();
   const input = page.locator('[data-search-input]');
   await page.locator('.search-result').first().waitFor();
   const titles = await page.locator('[data-scenario-title]').evaluateAll(cards => cards.map(card => card.dataset.scenarioTitle));
@@ -543,7 +543,7 @@ test('工具目录保留分类与任务搜索交集，最近使用去重并按�
 test('搜索展示匹配总数与截断提示，手机空结果仍可清楚阅读', async t => {
   const page = await setup(t, { viewport: { width: 390, height: 844 } });
   await page.route('**/search-index.json', route => route.fulfill({ json: Array.from({ length: 12 }, (_,i) => ({ type: '工具', title: `测试工具 ${i}`, description: '测试结果', keywords: '测试', href: '/tools/' })) }));
-  await page.locator('[data-search-open]').click();
+  await page.locator('[data-dock-search]').click();
   await page.locator('[data-search-input]').fill('测试');
   await page.waitForFunction(() => document.querySelectorAll('.search-result').length === 10);
   assert.match(await page.locator('[data-search-status]').textContent(), /找到 12 条相关结果，显示前 10 条/);
@@ -1583,7 +1583,7 @@ test('首页图书馆按屏幕方向旋转，入口开门联动并在离开后�
   const page = await setup(t, { reducedMotion: 'reduce' });
   const art = page.locator('[data-library-line-art]');
   await art.waitFor();
-  assert.equal(await page.locator('#explore-title').textContent(), '开始探索AI');
+  assert.equal(await page.getByRole('region', { name: '继续探索' }).isVisible(), true);
   assert.ok(await art.locator('path').count() > 100, '线稿应包含建筑轮廓、楼层和幕墙分格');
   assert.ok(await art.locator('[data-library-door] path').count() >= 6, '入口应包含门框、双开门与把手');
   assert.equal(await art.locator('canvas').count(), 0);
@@ -1976,15 +1976,31 @@ test('报名和作品提交截止时，各页入口随赛事阶段更新', async
   assert.equal(await primaryAction.getAttribute('href'), '#schedule');
 });
 
-test('赛事总览按时间更新状态，筛选空态能回到归档', async t => {
+test('只有一场赛事时，旧筛选链接不会隐藏比赛', async t => {
+  const page = await setup(t);
+  await page.goto(origin + '/events/?status=active');
+  assert.equal(await page.locator('.event-filters').isVisible(), false);
+  assert.equal(await page.locator('.event-entry').isVisible(), true);
+});
+
+test('多场赛事按时间更新状态，筛选空态能回到归档', async t => {
   const page = await setup(t, { viewport: { width: 320, height: 844 }, reducedMotion: 'reduce' });
   await page.clock.install({ time: new Date('2026-12-06T23:59:58+08:00') });
   await page.clock.pauseAt(new Date('2026-12-06T23:59:59+08:00'));
+  // 仅在测试响应中增加一场未来的比赛，覆盖多场筛选和跨截止时间的空状态。
+  await page.route('**/events/', async route => {
+    const response = await route.fetch();
+    const html = await response.text();
+    const body = html.replace(/<article class="event-entry[^>]*>[\s\S]*?<\/article>/, card =>
+      card + card.replace(/data-start="\d+"/, 'data-start="1893456000000"').replace(/data-end="\d+"/, 'data-end="1893542400000"'),
+    );
+    await route.fulfill({ response, body });
+  });
   await page.goto(origin + '/events/');
   const active = page.getByRole('button', { name: '进行中', exact: true });
   await active.focus();
   await page.keyboard.press('Enter');
-  assert.equal(await page.locator('[data-event-status]').innerText(), '进行中');
+  assert.equal(await page.locator('[data-event-status]:visible').innerText(), '进行中');
   await page.clock.runFor(1_000);
   assert.equal(await page.locator('[data-event-empty]').isVisible(), true);
   await page.locator('[data-event-empty] button').focus();
@@ -1992,7 +2008,7 @@ test('赛事总览按时间更新状态，筛选空态能回到归档', async t 
   assert.equal(await page.getByRole('button', { name: '已归档', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(new URL(page.url()).searchParams.get('status'), 'archived');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  const link = page.locator('[data-archive-link]');
+  const link = page.locator('[data-archive-link]:visible');
   assert.equal(await link.getAttribute('href'), '/events/archive/2026-ai-challenge/');
   await page.addStyleTag({ content: '@view-transition { navigation: none; }' });
   await link.focus();
@@ -2129,7 +2145,7 @@ test('手机高发浮层与底部抽屉交互可用且不发生窄屏溢出', as
 
   // 2) Search dialog top-anchoring & >= 40px close target at 390x844
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('[data-search-open]').click();
+  await page.locator('[data-dock-search]').click();
   await page.waitForFunction(() => document.querySelector('.search-dialog')?.open);
   const searchMetrics = await page.evaluate(() => ({
     dialogTop: document.querySelector('.search-dialog').getBoundingClientRect().top,
@@ -2269,20 +2285,21 @@ test('手机端表格横向滚动提示、术语详情热区与指南单列翻�
   await page.waitForFunction(() => document.querySelector('[data-guide-mobile-nav]')?.open === true);
 });
 
-test('首页手机端隐藏看板娘插画与内容重建提示条，桌面端正常展示', async t => {
+test('手机首页首屏可进入实践任务，桌面端保留看板娘和任务入口', async t => {
   const page = await setup(t, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   await page.goto(origin);
   await ready(page);
-  assert.equal(await page.locator('.home-status').isVisible(), false, '手机端应隐藏内容重建状态条');
-  assert.equal(await page.locator('.hero-network__figure').isVisible(), false, '手机端应隐藏看板娘插画');
-  assert.equal(await page.locator('.hero-network__nodes').isVisible(), true, '手机端导航入口卡片仍应保留显示');
+  assert.equal(await page.locator('.hero-network').isVisible(), false);
+  const task = await page.getByRole('link', { name: '查资料 · 学资料检索' }).boundingBox();
+  const dock = await page.locator('[data-mobile-dock]').boundingBox();
+  assert.ok(task && dock && task.y + task.height <= dock.y, '查资料入口应直接出现在首屏快捷栏上方');
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  assert.equal(await page.locator('.home-status').isVisible(), true, '桌面端应正常显示内容重建状态条');
+  assert.equal(await page.getByRole('link', { name: '学高数', exact: true }).isVisible(), true);
   assert.equal(await page.locator('.hero-network__figure').isVisible(), true, '桌面端应正常显示看板娘插画');
 });
 
-test('手机端底部拇指栏、首页显性搜索、本页小节抽屉与代码块一键复制', async t => {
+test('手机端底部拇指栏与搜索、本页小节抽屉与代码块一键复制', async t => {
   const page = await setup(t, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
   await page.goto(origin);
@@ -2291,7 +2308,7 @@ test('手机端底部拇指栏、首页显性搜索、本页小节抽屉与代�
   const dock = page.locator('[data-mobile-dock]');
   assert.equal(await dock.isVisible(), true, '手机端应显示底部拇指快捷栏');
   assert.equal(await page.locator('.header-github').isVisible(), false, '手机端顶栏应隐藏 GitHub 图标以保持宽松');
-  assert.equal(await page.locator('.home-mobile-search').isVisible(), true, '手机端首页首屏应显示显性搜索入口');
+  assert.equal(await page.locator('[data-search-open]:visible, [data-dock-search]:visible').count(), 1, '手机首页只展示一个搜索入口');
 
   const dockItems = await dock.locator('.mobile-dock__item').evaluateAll(els =>
     els.map(el => ({ text: el.textContent?.trim(), height: el.getBoundingClientRect().height })),
@@ -2307,9 +2324,9 @@ test('手机端底部拇指栏、首页显性搜索、本页小节抽屉与代�
   await page.evaluate(() => window.scrollTo(0, 420));
   await page.waitForFunction(() => document.querySelector('[data-mobile-dock]')?.getAttribute('data-dock-hidden') === 'false');
 
-  // 点击首页显性搜索打开全站搜索时，底部栏自动退避隐藏
+  // 点击底栏搜索打开全站搜索时，底部栏自动退避隐藏
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator('.home-mobile-search').click();
+  await page.locator('[data-dock-search]').click();
   await page.waitForFunction(() => document.querySelector('.search-dialog')?.open === true);
   assert.equal(await dock.getAttribute('data-dock-hidden'), 'true', '搜索弹窗打开时底部栏应自动退避');
   await page.locator('.search-dialog__close').click();
@@ -2318,7 +2335,7 @@ test('手机端底部拇指栏、首页显性搜索、本页小节抽屉与代�
   // 切换到桌面端，底部栏、首页手机搜索隐藏，顶栏 GitHub 恢复显示
   await page.setViewportSize({ width: 1280, height: 800 });
   assert.equal(await dock.isVisible(), false);
-  assert.equal(await page.locator('.home-mobile-search').isVisible(), false);
+  assert.equal(await page.locator('[data-search-open]').isVisible(), true);
   assert.equal(await page.locator('.header-github').isVisible(), true);
 
   // 指南长文页：本页小节底部抽屉与代码块一键复制
@@ -2594,12 +2611,12 @@ test('指针落到顶部导航上时光效收敛到那一枚按钮，并撤走�
 test('首页引导图节点用与导航同一套光效：指针进到卡片里点亮，离开后熄灭', async t => {
   const page = await setup(t);
   await enableGlow(page);
-  const node = page.locator('.hero-node--tools');
-  const glow = page.locator('.hero-node--tools [data-glow]');
+  const node = page.locator('[data-node="slides"]');
+  const glow = page.locator('[data-node="slides"] [data-glow]');
   await glow.waitFor({ state: 'attached' });
 
   const state = () => page.evaluate(() => {
-    const el = document.querySelector('.hero-node--tools [data-glow]');
+    const el = document.querySelector('[data-node="slides"] [data-glow]');
     const nav = document.querySelector('[data-nav-glow]');
     const cursor = document.querySelector('[data-cursor-glow]');
     const rect = el.getBoundingClientRect();
@@ -2628,7 +2645,7 @@ test('首页引导图节点用与导航同一套光效：指针进到卡片里�
   const box = await node.boundingBox();
   await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 4 });
   await page.waitForFunction(() => {
-    const glow = document.querySelector('.hero-node--tools [data-glow]');
+    const glow = document.querySelector('[data-node="slides"] [data-glow]');
     const cursor = document.querySelector('[data-cursor-glow]');
     return Number(getComputedStyle(glow).opacity) > .9 && Number(getComputedStyle(cursor).opacity) < .05;
   }, undefined, { timeout: 3000 });
@@ -2646,7 +2663,7 @@ test('首页引导图节点用与导航同一套光效：指针进到卡片里�
   // 卡片外的看板娘插画上不该留着光（往卡片左边挪，别落进下面那张「作品广场」）
   await page.mouse.move(nodeNow.x - 160, nodeNow.y + nodeNow.height / 2, { steps: 4 });
   await page.waitForFunction(() => {
-    const glow = document.querySelector('.hero-node--tools [data-glow]');
+    const glow = document.querySelector('[data-node="slides"] [data-glow]');
     return Number(getComputedStyle(glow).opacity) === 0;
   }, undefined, { timeout: 3000 });
   const away = await state();
@@ -2654,10 +2671,10 @@ test('首页引导图节点用与导航同一套光效：指针进到卡片里�
   assert.equal(away.heroFlag, 'false', '离开卡片后把光效交还给全站光晕');
 
   const reduced = await setup(t, { reducedMotion: 'reduce' });
-  const reducedBox = await reduced.locator('.hero-node--tools').boundingBox();
+  const reducedBox = await reduced.locator('[data-node="slides"]').boundingBox();
   await reduced.mouse.move(reducedBox.x + reducedBox.width / 2, reducedBox.y + reducedBox.height / 2, { steps: 4 });
   await reduced.waitForTimeout(300);
-  assert.equal(await reduced.locator('.hero-node--tools [data-glow]').evaluate(el => Number(getComputedStyle(el).opacity)), 0, '减少动效下不点亮卡片光');
+  assert.equal(await reduced.locator('[data-node="slides"] [data-glow]').evaluate(el => Number(getComputedStyle(el).opacity)), 0, '减少动效下不点亮卡片光');
 });
 
 
@@ -2748,12 +2765,12 @@ test('站内同类按钮自动接上同一束光：正文按钮、筛选片、�
   assert.ok(aboutButtons.total >= 4, '关于页应有整排正文按钮');
   assert.equal(aboutButtons.covered, aboutButtons.total, '正文按钮都应自动接上光效');
 
-  const soft = page.locator('.page-hero__actions .btn--soft').first();
+  const soft = page.locator('.contribute-actions .btn--soft').first();
   const softBox = await soft.boundingBox();
   await page.mouse.move(softBox.x + softBox.width * .4, softBox.y + softBox.height / 2, { steps: 4 });
   await page.waitForTimeout(450);
   const softOn = await page.evaluate(() => {
-    const host = document.querySelector('.page-hero__actions .btn--soft');
+    const host = document.querySelector('.contribute-actions .btn--soft');
     const glow = host.querySelector('[data-glow]');
     return {
       active: glow.getAttribute('data-active'),
@@ -3586,6 +3603,10 @@ test('文章区支持标题即时筛选、空结果恢复、手机无溢出并�
   }
 
   const input = page.locator('[data-articles-search]');
+  for (const q of ['学高数', '高数', '高等数学']) {
+    await input.fill(q);
+    assert.equal(await page.locator('.article-row:visible').getAttribute('href'), '/guide/articles/ai-math-study/', q);
+  }
   await input.fill('AI 味');
   if (hasFeatured) {
     assert.equal(await featured.isVisible(), false, '输入搜索词时应自动收起精选区');

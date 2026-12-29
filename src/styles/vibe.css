@@ -696,43 +696,6 @@ h4 {
   color: var(--on-brand);
 }
 
-/* Footer -------------------------------------------------- */
-.site-footer {
-  margin-top: var(--section-y);
-  background: var(--footer-bg, var(--bg));
-}
-
-.site-footer::before {
-  display: none;
-}
-
-.footer-top {
-  padding-block: clamp(2rem, 4vw, 3rem) 1.8rem;
-}
-
-.footer-brand p {
-  font-size: 0.82rem;
-}
-
-.footer-group h2 {
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  text-transform: none;
-}
-
-.footer-links a {
-  min-height: 34px;
-  font-size: 0.82rem;
-}
-
-.footer-disclaimer {
-  font-size: 0.72rem;
-}
-
-.footer-bottom {
-  font-size: 0.66rem;
-}
-
 /* Search dialog ------------------------------------------- */
 body.search-open {
   overflow: hidden;
@@ -1043,10 +1006,6 @@ body.search-open {
 
   .standards-block .section-head h2 {
     max-width: 100%;
-  }
-
-  .footer-top {
-    gap: 1.6rem 1.1rem;
   }
 }
 

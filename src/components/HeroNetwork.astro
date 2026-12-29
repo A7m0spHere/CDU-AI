@@ -1,88 +1,22 @@
 ---
 import Icon from './Icon.astro';
-import { tools } from '../data/tools';
+import { homeScenarioStacks, scenarioLinks } from '../data/home-scenarios';
 
-type NodeIcon = 'compass' | 'book-open' | 'wrench' | 'spark' | 'calendar' | 'github';
-
-interface HeroNode {
-  key: string;
-  label: string;
-  meta: string;
-  href: string;
-  icon: NodeIcon;
-  /** 连线终点（viewBox 560×540 坐标） */
-  x: number;
-  y: number;
-  path: string;
-}
-
-/**
- * 首页 Hero 右侧「看板娘学习引导图」。
- * 人物：维护者提供的透明 WebP；连线 / 节点装饰：内联 SVG；
- * 交互：节点可点击，hover / focus 点亮对应连线，未开启动效时自动轮播点亮。
- */
-const nodes: HeroNode[] = [
-  {
-    key: 'guide',
-    label: '学习指南/文章',
-    meta: '入门与文章',
-    href: '/guide/',
-    icon: 'compass',
-    x: 76,
-    y: 57,
-    path: 'M280 292 C 216 170 150 100 76 57',
-  },
-  {
-    key: 'terms',
-    label: 'AI 术语',
-    meta: '已可查阅',
-    href: '/glossary/',
-    icon: 'book-open',
-    x: 484,
-    y: 50,
-    path: 'M280 292 C 366 170 420 100 484 50',
-  },
-  {
-    key: 'join',
-    label: '参与共建',
-    meta: '开放中',
-    href: '/about/#contribute',
-    icon: 'github',
-    x: 74,
-    y: 238,
-    path: 'M280 292 C 210 280 140 250 74 238',
-  },
-  {
-    key: 'tools',
-    label: '工具资源',
-    meta: tools.length > 0 ? `${tools.length} 个工具` : '待补充',
-    href: '/tools/',
-    icon: 'wrench',
-    x: 492,
-    y: 282,
-    path: 'M280 292 C 380 296 440 288 492 282',
-  },
-  {
-    key: 'works',
-    label: '作品广场',
-    meta: '赛事作品集',
-    href: '/works/',
-    icon: 'spark',
-    x: 466,
-    y: 432,
-    path: 'M280 292 C 370 340 430 400 466 432',
-  },
-  {
-    key: 'events',
-    label: '活动信息',
-    meta: '赛事总览',
-    href: '/events/',
-    icon: 'calendar',
-    x: 76,
-    y: 450,
-    path: 'M280 292 C 216 340 160 420 76 450',
-  },
-];
+// 入口与下方叠卡共用跳转，优先进入教程，没有教程时打开对应工具筛选。
+const cards = homeScenarioStacks.flatMap((stack) => stack.cards);
+const nodes = ([
+  { key: 'research', label: '查资料', icon: 'search', x: 76, y: 57, path: 'M280 292 C 216 170 150 100 76 57' },
+  { key: 'learning', label: '学高数', icon: 'book-open', x: 484, y: 50, path: 'M280 292 C 366 170 420 100 484 50' },
+  { key: 'code', label: '做网页', icon: 'code', x: 74, y: 238, path: 'M280 292 C 210 280 140 250 74 238' },
+  { key: 'slides', label: '做 PPT', icon: 'wrench', x: 492, y: 282, path: 'M280 292 C 370 296 440 288 492 282' },
+  { key: 'design', label: '做海报', icon: 'image', x: 466, y: 432, path: 'M280 292 C 360 330 386 404 466 432' },
+  { key: 'reading', label: '读论文', icon: 'compass', x: 76, y: 450, path: 'M280 292 C 216 340 160 420 76 450' },
+] as const).map((node) => {
+  const card = cards.find((item) => item.art === node.key);
+  if (!card) throw new Error('首页缺少场景：' + node.key);
+  const [entry] = scenarioLinks(card);
+  return { ...node, href: entry.href };
+});
 ---
 
 <div class="hero-network" data-hero-network>
@@ -130,20 +64,17 @@ const nodes: HeroNode[] = [
     <span class="hero-network__target-dot"></span>
   </div>
 
-  <nav class="hero-network__nodes" aria-label="学习入口">
+  <nav class="hero-network__nodes" aria-label="常用任务">
     {nodes.map((node) => (
       <a
-        class={`hero-node hero-node--${node.key}`}
+        class="hero-node"
+        style={{ left: node.x / 560 * 100 + '%', top: node.y / 540 * 100 + '%' }}
         href={node.href}
         data-node={node.key}
-        aria-label={`${node.label}（${node.meta}）`}
       >
         <span class="hover-glow hover-glow--inset hero-node__glow" data-glow aria-hidden="true"></span>
         <span class="hero-node__icon" aria-hidden="true"><Icon name={node.icon} size={17} /></span>
-        <span class="hero-node__text">
-          <strong>{node.label}</strong>
-          <small>{node.meta}</small>
-        </span>
+        <strong class="hero-node__text">{node.label}</strong>
         <span class="hero-node__arrow" aria-hidden="true"><Icon name="arrow-up-right" size={13} /></span>
       </a>
     ))}

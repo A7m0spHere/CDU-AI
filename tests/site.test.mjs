@@ -629,11 +629,12 @@ test('全站透明说明与内容边界存在', async () => {
   const about = await read('about/index.html');
   const current = [...about.matchAll(/<li[^>]*aria-current="step"[^>]*>([\s\S]*?)<\/li>/g)];
   assert.equal(current.length, 1, '路线图只能有一个当前阶段');
-  const stage = home.match(/\b(M\d+) · /)?.[1];
-  assert.ok(stage && current[0][1].includes(`>${stage}<`), '首页与项目路线的当前阶段应一致');
+  const stage = about.match(/\b(M\d+) · /)?.[1];
+  assert.ok(stage && current[0][1].includes(`>${stage}<`), '路线摘要与当前阶段应一致');
 
   assert.match(home, /收录不等于推荐/);
-  assert.match(home, /不虚构/);
+  assert.match(about, /不虚构/);
+  assert.ok(home.includes('href="/about/#transparency"'), '首页页脚应保留完整透明说明入口');
 });
 
 test('外链带新窗口与安全的 rel 属性，页面无占位废话', async () => {
@@ -743,9 +744,9 @@ test('页面文案中的数量来自数据，不写死', async () => {
   const featured = (collection.match(/<article id="making-/g) ?? []).length;
   assert.ok(featured > 0 && worksPage.includes(featured + ' 件作品'), '作品集应标注实际展示数量');
 
-  // 社区功能已关闭：首页与社区页只保留「暂不开放」提示，不再展示版块数量或参与指引。
+  // 未开放的社区保留原有链接目标，首页不主动引导进入。
   assert.ok(communityPage.includes('暂不开放'), '社区页应提示暂不开放');
-  assert.ok(home.includes('暂不开放'), '首页应说明社区暂不开放');
+  assert.ok(!home.includes('href="/community/"'), '首页不应链接尚未开放的社区');
   assert.ok(!home.includes('个版块'), '首页不应再展示社区版块数量');
 });
 
@@ -795,18 +796,13 @@ test('品牌图标与 PWA 资源完整，并由页面与 manifest 引用', async
   // 首页右侧看板娘学习引导图
   assert.ok(home.includes('/brand/mascot.webp'), '首页缺少看板娘图片引用');
   assert.ok(existsSync(path.join(dist, 'brand/mascot.webp')), '缺少构建资源：/brand/mascot.webp');
-  const networkLinks = [
-    ['学习指南/文章', '/guide/'],
-    ['AI 术语', '/glossary/'],
-    ['工具资源', '/tools/'],
-    ['作品广场', '/works/'],
-    ['活动信息', '/events/'],
-    ['参与共建', '/about/#contribute'],
-  ];
-  assert.ok(home.includes('data-hero-network'), '首页缺少看板娘学习引导图容器');
-  for (const [label, href] of networkLinks) {
-    assert.ok(home.includes('>' + label + '<') || home.includes(label), '引导图缺少节点：' + label);
-    assert.ok(home.includes('href="' + href + '"'), '引导图缺少跳转：' + href);
+  const network = home.match(/<nav class="hero-network__nodes"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(network, '首页缺少看板娘学习引导图');
+  for (const href of [
+    '/guide/articles/research-and-sources/', '/guide/articles/ai-math-study/', '/guide/first-agent/',
+    ...['做 PPT', '做设计', '读论文'].map(task => '/tools/?q=' + encodeURIComponent(task)),
+  ]) {
+    assert.ok(network.includes('href="' + href + '"'), '引导图缺少任务入口：' + href);
   }
 
   const manifest = JSON.parse(await read('site.webmanifest'));
@@ -1147,7 +1143,8 @@ test('工具页展示官方 Logo、能力筛选与建议收录入口', async () 
 
   // 建议收录入口指向现有的 GitHub Issue 模板
   assert.match(html, /issues\/new\?template=tool-suggestion\.yml/, '缺少工具建议 Issue 入口');
-  assert.match(html, /收录不等于推荐/, '缺少「收录不等于推荐」说明');
+  const header = html.match(/<header [^>]*data-page-header[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.match(header, /收录\s*≠\s*推荐/, '工具页头应标明收录不等于推荐');
 });
 
 test('Agent 与 Harness 展示个人助理及地区、开源分组，工具不重复渲染', async () => {

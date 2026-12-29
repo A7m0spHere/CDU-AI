@@ -26,26 +26,22 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
   <div class="wiki-shell guide-doc-shell">
     <div class="container articles-shell links-shell">
       <div class="guide-paper notion-page articles-page links-page">
-        <div class="wiki-main">
+        <div class="wiki-main" data-links-root>
           <GuideModeSwitch section="links" standalone isLinksHome />
 
           <header class="articles-head">
             <div class="articles-head__copy">
-              <p class="articles-head__eyebrow">精选中文学习资源 · 附作用说明与首页预览</p>
               <h1>{guideLinksHome.title}</h1>
+              <p class="articles-toolbar__count mono" data-links-count aria-live="polite">共 {learningLinks.length} 站</p>
             </div>
             <a class="articles-submit-btn" href={suggestUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="compass" size={14} />
-              <span>推荐学习站</span>
+              <span>推荐网站</span>
               <Icon name="arrow-up-right" size={13} />
             </a>
           </header>
 
-          <p class="links-intro">
-            读完入门主线与站内文章后，想继续往外看高质量的免费公开中文学习资料，可以直接从下面挑站进入。收录仅作学习索引，外部网站内容与访问情况以原站为准。
-          </p>
-
-          <section class="links-workspace" aria-label="精选学习网站列表" data-links-root>
+          <section class="links-workspace" aria-label="精选学习网站列表">
             <div class="links-bar">
               <div class="articles-filters links-filters" role="group" aria-label="按学习方向筛选（可多选）">
                 {groupFilters.map((group) => (
@@ -60,9 +56,6 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
                   </button>
                 ))}
               </div>
-              <p class="articles-toolbar__count mono" data-links-count aria-live="polite">
-                共 {learningLinks.length} 站
-              </p>
             </div>
 
             <ul class="learning-links-grid" role="list">
@@ -124,6 +117,7 @@ const suggestUrl = `${repository.url}/issues/new?${suggestParams}`;
                 );
               })}
             </ul>
+            <p class="links-note">网站内容与访问情况以原站为准。</p>
           </section>
         </div>
       </div>

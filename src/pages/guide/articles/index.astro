@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GuideModeSwitch from '../../../components/GuideModeSwitch.astro';
 import Icon from '../../../components/Icon.astro';
 import { guideArticlesHome } from '../../../data/guide-nav';
+import { scenarioQueries } from '../../../data/home-scenarios';
 import { repository } from '../../../data/site';
 import { ARTICLE_KINDS } from '../../../lib/content-rules.mjs';
 import '../../../styles/notion.css';
@@ -38,42 +39,23 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
   <div class="wiki-shell guide-doc-shell">
     <div class="container articles-shell">
       <div class="guide-paper notion-page articles-page">
-        <div class="wiki-main">
+        <div class="wiki-main" data-articles-root>
           <GuideModeSwitch section="articles" standalone isArticlesHome />
 
           <header class="articles-head">
             <div class="articles-head__copy">
-              <p class="articles-head__eyebrow">
-                {featuredArticles.length > 0 ? '随时更新 · 精选常读 · 按需筛选' : '随时更新 · 按形态与关键词筛选'}
-              </p>
               <h1>{guideArticlesHome.title}</h1>
+              <p class="articles-toolbar__count mono" data-articles-count aria-live="polite">共 {articles.length} 篇</p>
             </div>
             <a class="articles-submit-btn" href={submitUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="pen" size={14} />
-              <span>投稿文章</span>
+              <span>投稿</span>
               <Icon name="arrow-up-right" size={13} />
             </a>
           </header>
 
-          <details class="articles-submit-note" data-articles-submit-note>
-            <summary class="articles-submit-note__summary">
-              <Icon name="info" size={14} />
-              <span>投稿说明</span>
-              <Icon name="chevron-down" size={14} class="articles-submit-note__chevron" />
-            </summary>
-            <div class="articles-submit-note__body">
-              <p>
-                有好用的 AI 玩法、真实校园实践、踩坑复盘或想分享的干货？不需要会编程或 Git，点上方「投稿文章」在网页填表即可（也可先交提纲），维护者核对来源与署名后整理上线。
-              </p>
-              <a class="articles-submit-note__link" href="/about/#contribute">
-                <span>查看共建与署名说明</span>
-                <Icon name="arrow-right" size={13} />
-              </a>
-            </div>
-          </details>
-
           {articles.length > 0 ? (
-            <div class="articles-workspace" data-articles-root>
+            <div class="articles-workspace">
               {featuredArticles.length > 0 && (
                 <section class="articles-featured" aria-labelledby="articles-featured-heading" data-articles-featured>
                   <div class="articles-featured__head">
@@ -91,7 +73,7 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
                           <a class="article-featured-card" href={`/guide/articles/${slug}/`}>
                             <div class="article-featured-card__top">
                               <div class="article-featured-card__badges">
-                                {entry.data.interactive && <span class="article-badge">互动</span>}
+                                {entry.data.interactive && entry.data.kind !== '互动学习' && <span class="article-badge">互动</span>}
                                 {entry.data.kind && <span class="article-kind-pill">{entry.data.kind}</span>}
                               </div>
                               <span class="article-featured-card__arrow" aria-hidden="true">
@@ -109,33 +91,26 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
               )}
 
               <section class="articles-stream" aria-labelledby="articles-all-heading">
-                <div class="articles-stream__head">
-                  <h2 id="articles-all-heading" class="articles-stream__title">全部文章</h2>
-                  <p class="articles-toolbar__count mono" data-articles-count aria-live="polite">
-                    共 {articles.length} 篇
-                  </p>
-                </div>
-
-                <div class="articles-toolbar">
-                  <label class="articles-search" for="articles-search-input">
-                    <Icon name="search" size={15} />
-                    <input
-                      id="articles-search-input"
-                      type="search"
-                      placeholder="筛选标题、简介、工具或关键词…"
-                      autocomplete="off"
-                      data-articles-search
-                    />
-                    <button
-                      class="articles-search__clear"
-                      type="button"
-                      aria-label="清空筛选"
-                      data-articles-clear
-                      hidden
-                    >
-                      <Icon name="close" size={14} />
-                    </button>
-                  </label>
+                <h2 class="sr-only" id="articles-all-heading">全部文章</h2>
+                <div class="articles-search">
+                  <Icon name="search" size={15} />
+                  <input
+                    id="articles-search-input"
+                    type="search"
+                    aria-label="筛选文章"
+                    placeholder="搜文章、工具或关键词…"
+                    autocomplete="off"
+                    data-articles-search
+                  />
+                  <button
+                    class="articles-search__clear"
+                    type="button"
+                    aria-label="清空筛选"
+                    data-articles-clear
+                    hidden
+                  >
+                    <Icon name="close" size={14} />
+                  </button>
                 </div>
 
                 {(kindFilters.length > 0 || communityCount > 0) && (
@@ -168,7 +143,6 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
                 <ul class="articles-list" role="list" data-articles-list>
                   {articles.map((entry) => {
                     const slug = slugOf(entry.id);
-                    const previewTags = entry.data.tags.slice(0, 3);
                     const searchText = [
                       entry.data.title,
                       entry.data.summary,
@@ -177,6 +151,7 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
                       entry.data.featured ? '精选' : '',
                       entry.data.interactive ? '互动 互动学习' : '',
                       entry.data.community ? '投稿 同学投稿' : '',
+                      ...scenarioQueries('article', slug),
                       ...entry.data.tags,
                       ...entry.data.tools,
                     ]
@@ -197,7 +172,7 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
                             <div class="article-row__head">
                               <h3 class="article-row__title">{entry.data.title}</h3>
                               {entry.data.featured && <span class="article-badge article-badge--featured">精选</span>}
-                              {entry.data.interactive && <span class="article-badge">互动</span>}
+                              {entry.data.interactive && entry.data.kind !== '互动学习' && <span class="article-badge">互动</span>}
                               {entry.data.community && <span class="article-badge">投稿</span>}
                               {entry.data.kind && <span class="article-kind-pill">{entry.data.kind}</span>}
                             </div>
@@ -206,13 +181,6 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
                               {entry.data.author && <span>{entry.data.author}</span>}
                               {entry.data.author && <span aria-hidden="true">·</span>}
                               <time class="mono" datetime={entry.data.updated}>{entry.data.updated}</time>
-                              {previewTags.length > 0 && (
-                                <span class="article-row__tags" aria-label="文章关键词">
-                                  {previewTags.map((tag) => (
-                                    <span class="article-row__tag">#{tag}</span>
-                                  ))}
-                                </span>
-                              )}
                             </div>
                           </div>
                           <span class="article-row__arrow" aria-hidden="true">
@@ -232,9 +200,23 @@ const slugOf = (id: string) => id.replace(/\.md$/, '');
             </div>
           ) : (
             <div class="articles-empty">
-              <p>这里暂时还没有发布文章，欢迎点击上方「投稿文章」投出第一篇。</p>
+              <p>这里暂时还没有发布文章，欢迎点击上方「投稿」投出第一篇。</p>
             </div>
           )}
+
+          <details class="articles-submit-note" data-articles-submit-note>
+            <summary class="articles-submit-note__summary">
+              <Icon name="info" size={14} />
+              <span>投稿说明</span>
+              <Icon name="chevron-down" size={14} class="articles-submit-note__chevron" />
+            </summary>
+            <div class="articles-submit-note__body">
+              <p>点「投稿」用 GitHub 账号分享教程、工具心得或校园实践。可以先交提纲，维护者会与你核对来源和署名。</p>
+              <a class="articles-submit-note__link" href="/about/#contribute">
+                查看共建与署名说明 <Icon name="arrow-right" size={13} />
+              </a>
+            </div>
+          </details>
         </div>
       </div>
     </div>

@@ -56,7 +56,7 @@ export const homeScenarioStacks: ScenarioStack[] = [
   },
 ];
 
-// 同一组词用于首页下一步、工具筛选和全站搜索。只将完整的任务词作为匹配条件。
+// 首页入口、文章和工具筛选、全站搜索共用任务词。文章列表也允许部分匹配。
 interface ScenarioDestination {
   aliases: string[];
   tools: string[];

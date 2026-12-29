@@ -1,6 +1,6 @@
 /**
  * 首页：品牌引导、应用场景叠卡与轻量探索入口。
- * 只在 .home-v2 内生效，不影响指南 / 术语 / 工具 / 作品等页面。
+ * 仅由首页加载。
  */
 
 .home-v2 {
@@ -183,93 +183,19 @@
   font-size: .82rem;
   color: var(--ink-soft);
 }
-.home-hero__byline {
-  margin-top: 0.8rem;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-}
-
 .home-hero__actions {
   margin-top: 1.9rem;
-}
-
-.home-mobile-search {
-  display: none;
 }
 
 .home-library-hint {
   display: none;
 }
 
-.home-hero__text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--brand);
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-
-.home-hero__text-link:hover {
-  border-bottom-color: currentColor;
-}
-
-/* 内容重建状态条 */
-.home-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-top: clamp(1.6rem, 3vw, 2.4rem);
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--brand);
-  border-radius: var(--radius-sm);
-  background: var(--brand-tint);
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.home-status__text {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.home-status__dot {
-  flex: none;
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: var(--brand);
-}
-
-.home-status__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: var(--brand);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-
-.home-status__link:hover {
-  border-bottom-color: currentColor;
-}
-
 /* ---------------------------------------------------------
    应用场景展台：三组叠卡，保留内容之间的呼吸空间
    --------------------------------------------------------- */
 .home-scenarios {
-  padding-block: clamp(5rem, 8vw, 8rem) clamp(3.5rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 6rem);
   border-top: 1px solid var(--home-rule);
 }
 
@@ -282,9 +208,6 @@
   line-height: 1.25;
   letter-spacing: -.055em;
   font-weight: 650;
-}
-.home-scenarios__break {
-  display: none;
 }
 .home-scenarios__grid {
   display: grid;
@@ -412,7 +335,7 @@
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
-/* 少量入口与一条共建状态，接住展台后继续探索的意愿。 */
+/* 图书馆与探索菜单 */
 .home-explore {
   padding-block: clamp(2.6rem, 5vw, 4.6rem) 1rem;
   border-top: 1px solid var(--home-rule);
@@ -641,35 +564,6 @@
     display: none !important;
   }
 }
-.home-progress {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: clamp(3rem, 5vw, 5rem);
-  padding-block: 1.4rem;
-  border-top: 1px solid var(--line);
-  font-size: .7rem;
-  color: var(--muted);
-}
-.home-progress__label {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  white-space: nowrap;
-}
-.home-progress > a {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  margin-left: auto;
-  color: var(--brand);
-  white-space: nowrap;
-  text-decoration: none;
-}
-.home-progress > a:hover {
-  text-decoration: underline;
-}
-
 @media (min-width: 761px) and (max-width: 1220px) {
   .home-scenarios__grid {
     gap: 1.6rem;
@@ -700,13 +594,11 @@
 
 @media (max-width: 760px) {
   .home-scenarios {
-    padding-block: 2rem 1.8rem;
+    padding-block: 1.1rem 1.8rem;
   }
   .home-scenarios__heading h2 {
-    font-size: clamp(1.55rem, 6.4vw, 2rem);
-  }
-  .home-scenarios__break {
-    display: inline;
+    text-align: left;
+    font-size: 1.45rem;
   }
   .home-scenarios__grid {
     grid-template-columns: none;
@@ -717,7 +609,7 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
-    margin-top: 1.15rem;
+    margin-top: 0.7rem;
     margin-inline: calc(-1 * var(--gutter));
     padding: 0.85rem var(--gutter) 0.5rem;
   }
@@ -740,10 +632,10 @@
     line-height: 1.58;
   }
   .scenario-stack {
-    height: 350px;
+    height: 320px;
   }
   .scenario-group__controls {
-    margin: 0.9rem 0.25rem 0;
+    margin: 0.5rem 0.25rem 0;
   }
   .scenario-group__position {
     font-size: 0.76rem;
@@ -782,16 +674,6 @@
   .home-flow__copy small {
     font-size: 0.78rem;
     line-height: 1.52;
-  }
-  .home-progress {
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-    margin-top: 1.25rem;
-    padding-block: 0.9rem;
-    font-size: 0.78rem;
-  }
-  .home-progress > a {
-    margin-left: 0;
   }
 }
 
@@ -902,7 +784,7 @@
 @media (max-width: 760px) {
   .home-hero {
     padding-top: 0.75rem;
-    padding-bottom: 1.25rem;
+    padding-bottom: 1.1rem;
   }
 
   .home-hero__grid {
@@ -918,56 +800,25 @@
     font-size: clamp(2.85rem, 12.2vw, 4.1rem);
   }
 
+  .home-hero__promise {
+    margin-top: .875rem;
+  }
+
   .home-hero__actions {
     margin-top: 1.1rem;
     gap: 0.6rem;
   }
 
-  .home-mobile-search {
-    display: flex;
-    width: 100%;
-    min-height: 44px;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0 0.95rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.88rem;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: var(--shadow-xs);
-  }
-
-  .home-mobile-search:active {
-    background: var(--surface-muted);
-  }
-
-  .home-status {
+  /* 首页手机搜索由底部快捷栏提供。 */
+  body:has(.home-v2) .search-trigger {
     display: none;
   }
+}
 
-  .hero-network {
-    gap: 0.75rem;
-  }
-
-  .hero-network__nodes {
-    gap: 0.5rem;
-  }
-
-  .hero-node {
-    min-height: 50px;
-    padding: 0.48rem 0.62rem;
-  }
-
-  .hero-node__text strong {
-    font-size: 0.84rem;
-  }
-
-  .hero-node__text small {
-    font-size: 0.7rem;
+@media (max-width: 360px) {
+  /* 说明文字在小屏上会换行，留出一行避免碰到插画。 */
+  .scenario-stack {
+    height: 350px;
   }
 }
 
@@ -1124,36 +975,6 @@
     background-color var(--dur-fast) var(--ease-out);
 }
 
-.hero-node--guide {
-  left: 13.57%;
-  top: 10.56%;
-}
-
-.hero-node--terms {
-  left: 86.43%;
-  top: 9.26%;
-}
-
-.hero-node--join {
-  left: 13.21%;
-  top: 44.07%;
-}
-
-.hero-node--tools {
-  left: 87.86%;
-  top: 52.22%;
-}
-
-.hero-node--works {
-  left: 83.21%;
-  top: 80%;
-}
-
-.hero-node--events {
-  left: 13.57%;
-  top: 83.33%;
-}
-
 .hero-node:hover,
 .hero-node.is-active {
   border-color: var(--brand);
@@ -1211,25 +1032,11 @@
 }
 
 .hero-node__text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
   line-height: 1.2;
-}
-
-.hero-node__text strong {
   color: var(--ink);
   font-size: 0.8rem;
   font-weight: 650;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.hero-node__text small {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -1302,49 +1109,9 @@
 }
 
 @media (max-width: 760px) {
-  .hero-network {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2rem;
-    max-width: 100%;
-    aspect-ratio: auto;
-  }
-
-  .hero-network__links,
-  .hero-network__halo,
-  .hero-network__figure {
+  .home-hero .hero-network {
     display: none;
   }
-
-  .hero-network__nodes {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-    width: 100%;
-  }
-
-  .hero-node {
-    position: static;
-    width: 100%;
-    transform: none;
-  }
-
-  .hero-node:hover {
-    transform: translateY(-2px);
-  }
-
-  .hero-node__text small {
-    white-space: normal;
-  }
-}
-
-@media (max-width: 380px) {
-  .home-hero .hero-node { gap: .35rem; padding-inline: .45rem; }
-  .home-hero .hero-node__arrow { display: none; }
-  .home-hero .hero-node__text strong { font-size: .8rem; }
-  .home-hero .hero-node__text small { font-size: .64rem; }
 }
 
 /* ---------------------------------------------------------
@@ -1498,11 +1265,9 @@
 .scenario-card__links a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .home-hero .home-hero__actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .home-mobile-search { grid-column: 1 / -1; }
   .home-hero__actions .btn { padding-inline: .5rem; }
-  .home-hero__byline { font-size: .66rem; letter-spacing: normal; }
 }
 @media (min-width: 761px) and (max-width: 980px) {
-  .home-hero .hero-node__text small, .home-hero .hero-node__arrow { display: none; }
+  .home-hero .hero-node__arrow { display: none; }
   .home-hero .hero-node { min-height: 40px; font-size: .78rem; }
 }

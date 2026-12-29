@@ -80,6 +80,7 @@ const entries = competitions.map((event) => {
     const empty = root.querySelector<HTMLElement>('[data-event-empty]')!;
     const reset = empty.querySelector('button')!;
     const count = root.querySelector<HTMLElement>('[data-event-count]')!;
+    const canFilter = entries.length > 1;
     let selected = '全部';
     let timer: number | undefined;
 
@@ -123,7 +124,8 @@ const entries = competitions.map((event) => {
     }
 
     function restore() {
-      const filter = new URLSearchParams(location.search).get('status');
+      // 单场赛事不显示筛选，旧的状态链接也应始终能看到该场比赛。
+      const filter = canFilter ? new URLSearchParams(location.search).get('status') : null;
       selected = buttons.find((button) => button.dataset.filter === filter)?.value ?? '全部';
       render();
     }
@@ -137,7 +139,7 @@ const entries = competitions.map((event) => {
       }
     });
     restore();
-    filters.hidden = false;
+    filters.hidden = !canFilter;
     window.addEventListener('pageshow', restore);
   }
 </script>

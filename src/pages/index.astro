@@ -8,7 +8,6 @@ import HeroNetwork from '../components/HeroNetwork.astro';
 import HomeScenarios from '../components/HomeScenarios.astro';
 import HomeExploreMenu from '../components/HomeExploreMenu.astro';
 import CduLibraryLineArt from '../components/CduLibraryLineArt.astro';
-import { site } from '../data/site';
 import '../styles/home-v2.css';
 
 const chapters = getGuideChapters(await getCollection('guide'))
@@ -25,7 +24,7 @@ const chapters = getGuideChapters(await getCollection('guide'))
 
           <p class="home-hero__kicker" data-enter style="--enter-index: 0">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>成都大学 · AI 学习社区</span>
+            <span>成都大学计算机协会 · AI 学习站</span>
           </p>
 
           <h1 id="hero-title" class="home-hero__title" data-enter style="--enter-index: 1">
@@ -39,10 +38,6 @@ const chapters = getGuideChapters(await getCollection('guide'))
           <p class="home-hero__promise" data-enter style="--enter-index: 2">从第一次使用 AI，到做出自己的作品。</p>
 
           <div class="home-hero__actions btn-row" data-enter style="--enter-index: 3">
-            <button class="home-mobile-search" type="button" data-dock-search>
-              <Icon name="search" size={16} />
-              <span>搜 AI 工具、术语、指南或文章…</span>
-            </button>
             <a class="btn btn--primary hover-glow-host" href="/guide/" data-glow-host data-resume-guide={JSON.stringify(chapters)}>
               <span class="hover-glow hover-glow--inset" data-glow aria-hidden="true"></span>
               <span data-guide-action>开始学习</span>
@@ -51,21 +46,9 @@ const chapters = getGuideChapters(await getCollection('guide'))
             <a class="btn btn--soft" href="/tools/">探索工具</a>
           </div>
           <p class="home-hero__resume" data-last-chapter hidden></p>
-          <p class="home-hero__byline">成都大学计算机协会制作 · {site.stage}</p>
         </div>
 
         <HeroNetwork />
-      </div>
-
-      <div class="container home-status">
-        <p class="home-status__text">
-          <span class="home-status__dot" aria-hidden="true"></span>
-          指南、文章与术语已可阅读，工具目录持续更新，欢迎通过 GitHub 投稿与共建。
-        </p>
-        <a class="home-status__link" href="/about/#contribute">
-          了解共建方式
-          <Icon name="arrow-right" size={14} />
-        </a>
       </div>
     </section>
 
@@ -77,7 +60,7 @@ const chapters = getGuideChapters(await getCollection('guide'))
           <div class="home-explore__layout">
             <div class="home-explore__intro">
               <div class="home-explore__heading">
-                <h2 id="explore-title">开始探索AI</h2>
+                <h2 id="explore-title">继续探索</h2>
               </div>
               <div class="home-explore__visual">
                 <CduLibraryLineArt />
@@ -86,10 +69,6 @@ const chapters = getGuideChapters(await getCollection('guide'))
             </div>
             <HomeExploreMenu />
           </div>
-        </div>
-        <div class="home-progress">
-          <span class="home-progress__label"><span class="status-dot" aria-hidden="true" /> 正在共建</span>
-          <a href="/about/#contribute">一起完善这里 <Icon name="arrow-right" size={14} /></a>
         </div>
       </div>
     </section>
