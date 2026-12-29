@@ -1,4 +1,4 @@
-import { normalizeQuery } from '../lib/search';
+import { matchesAllTerms, normalizeQuery, parseSearchQuery } from '../lib/search';
 
 export interface FilterState {
   category: string;
@@ -67,6 +67,15 @@ export function initFilter(options: FilterOptions = {}): { refresh: () => void }
   const capChips = Array.from(root.querySelectorAll<HTMLButtonElement>(capSelector));
   const search = root.querySelector<HTMLInputElement>(searchSelector);
   const cards = Array.from(root.querySelectorAll<HTMLElement>(cardSelector));
+  const taskQueries = new Map<HTMLElement, string[]>();
+  const phrases = new Set<string>();
+  if (searchWithinCategory) {
+    for (const card of cards) {
+      const aliases = card.dataset.queries?.split('|').filter(Boolean).map(normalizeQuery) ?? [];
+      taskQueries.set(card, aliases);
+      for (const alias of aliases) phrases.add(alias);
+    }
+  }
   const count = root.querySelector<HTMLElement>(countSelector);
   const empty = root.querySelector<HTMLElement>(emptySelector);
   const clear = root.querySelector<HTMLButtonElement>(clearSelector);
@@ -124,15 +133,17 @@ export function initFilter(options: FilterOptions = {}): { refresh: () => void }
       if (search) search.placeholder = activeValue === 'all' ? '搜索全部工具…' : `在${label}中搜索…`;
       if (searchScope) searchScope.textContent = `搜索范围：${label}`;
     }
-    const term = searchWithinCategory ? normalizeQuery(query) : query;
+    const toolQuery = searchWithinCategory && searching ? parseSearchQuery(query, phrases) : null;
     const matches = cards.filter((card) => {
       const categoryMatch = customMatch?.(card, activeValue) ?? ((!searchWithinCategory && searching) || chipMatches(activeChip, card));
       if (!categoryMatch || !capsMatch(card)) return false;
       if (!searching) return true;
       const text = card.dataset.search ?? card.textContent ?? '';
-      if (!searchWithinCategory) return normalize(text).includes(term);
-      return normalizeQuery(text).includes(term) ||
-        !!card.dataset.queries?.split('|').some(alias => normalizeQuery(alias) === term);
+      if (!toolQuery) return normalize(text).includes(query);
+      const field = normalizeQuery(text);
+      if (field.includes(toolQuery.text)) return true;
+      const aliases = taskQueries.get(card) ?? [];
+      return aliases.includes(toolQuery.text) || matchesAllTerms(toolQuery.terms, [field], aliases);
     });
     // 总数始终来自完整匹配集，selectCards 可按需筛选本次展示的卡片。
     const selected = new Set(selectCards?.(matches, state) ?? matches);

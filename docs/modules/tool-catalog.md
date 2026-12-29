@@ -15,7 +15,7 @@
 | [`tool-sections.mjs`](../../src/data/tool-sections.mjs) | 分类内分区、展示顺序、折叠配置及旧分类别名 |
 | [`tool-catalog.mjs`](../../src/lib/tool-catalog.mjs) | `createCatalogView` 生成视图、`getToolSectionLabels` 提供分区关键词、`validateCatalogSections` 校验覆盖 |
 | [`tools/index.astro`](../../src/pages/tools/index.astro) | 构建全部视图，生成卡片、底部抽屉结构与 `data-catalog-config` JSON |
-| [`ToolCard.astro`](../../src/components/ToolCard.astro) | 链接、图标、分类/能力标记、`data-best-for`、`data-search` 文本及手机瓷贴触发器 |
+| [`ToolCard.astro`](../../src/components/ToolCard.astro) | 链接、图标、分类/能力标记、`data-summary`、`data-search` 文本及手机瓷贴触发器 |
 | [`filter.ts`](../../src/scripts/filter.ts) | 工具页与术语页共用的筛选、计数、空状态及 URL 恢复 |
 | [`tool-catalog.ts`](../../src/scripts/tool-catalog.ts) | 卡片重排、手机端 App 网格与底部抽屉、打印与结果定位 |
 | [`tool-library.ts`](../../src/scripts/tool-library.ts) | 收藏、最近使用的本机存储与个人视图 |
@@ -41,9 +41,11 @@
 2. `filter.ts`：用分类和关键词计算完整匹配集，更新卡片、分区、折叠计数及 `aria-pressed`。
 3. `afterApply`：同步单栏目状态标记，桌面端按变化原因决定是否定位结果区域。
 
-个人视图通过 `category=favorites` 和 `category=recent` 选择，独立于专业分类，仍在当前视图内搜索。收藏及最近打开官网或代码仓库的 20 个不同工具以 ID 保存在当前浏览器的 `cdu-ai:tool-library:v1` 中，存储不可写时仅当前页面有效。全站搜索使用 `q` 与 `tool` 参数定位具体工具，手动筛选后清除定位。首页场景关联词也可在工具页直接输入。
+个人视图通过 `category=favorites` 和 `category=recent` 选择，独立于专业分类，仍在当前视图内搜索。收藏及最近打开官网或代码仓库的 20 个不同工具以 ID 保存在当前浏览器的 `cdu-ai:tool-library:v1` 中，存储不可写时仅当前页面有效。全站搜索使用 `q` 与 `tool` 参数定位具体工具，手动筛选后清除定位。手机关闭直达详情时仅移除 `tool` 参数，刷新后保留搜索词、分类与锚点。工具页与全站搜索共享任务词和空格分词匹配，工具页保留栏目分组顺序。
 
-手机可展开全部分类、切换带简介的列表，向上滚动可找回筛选栏，长列表提供回顶部入口。两种视图复用卡片和详情抽屉。
+桌面卡片和手机列表用 `bestFor` 展示一个具体用途。详细介绍、技术类型、能力和核验信息按需展开，标签仍参与检索。图标来源保留在[图标清单](../TOOL-LOGOS.md)。
+
+手机可展开全部分类、切换带用途说明的列表，向上滚动可找回筛选栏，长列表提供回顶部入口。两种视图复用卡片和详情抽屉。
 
 `FilterState.reason` 区分 `init`、`filter`、`history` 和 `refresh`。工具页与术语页共享筛选器，但术语页输入关键词时可跨分类检索；不要通过修改默认选项把两页的搜索范围意外统一。
 
@@ -90,5 +92,5 @@
 | [`theme.browser.test.mjs`](../../tests/theme.browser.test.mjs) | 栏目搜索、能力交集、折叠、URL/历史、手机 App 网格与底部抽屉、主题、无 JS 和打印 |
 
 - 工具消失或重复：检查分类归属与 `validateCatalogSections`，再看客户端卡片是否进入正确目标分区。
-- 手机底部抽屉字段缺失：检查 `ToolCard.astro` 对应数据源（如 `data-best-for`、`.tool-card__verify`）与 `tool-catalog.ts` 中的填充逻辑。
+- 手机底部抽屉字段缺失：检查 `ToolCard.astro` 对应数据源（如 `data-summary`、`.tool-card__more`）与 `tool-catalog.ts` 中的填充逻辑。
 - 手机出现留白或横向溢出：检查显现动画 `opacity`、横向分类条 `min-width: 0` 约束及 `scrollWidth <= innerWidth`。

@@ -504,6 +504,13 @@ test('首页场景均可搜，产品全名优先并直达手机详情', async t 
   assert.equal(await page.locator('[data-tool-sheet][open] [data-sheet-title]').textContent(), 'DeepSeek');
   await page.locator('[data-sheet-save]').click();
   await page.keyboard.press('Escape');
+  const closed = new URL(page.url());
+  assert.equal(closed.searchParams.has('tool'), false, '关闭详情应移除自动打开参数');
+  assert.equal(closed.searchParams.get('q'), 'DeepSeek');
+  await page.reload();
+  await ready(page);
+  assert.equal(await page.locator('[data-tool-sheet]').isVisible(), false, '刷新不应再次弹出已关闭的工具');
+  assert.equal(await page.locator('#tool-search').inputValue(), 'DeepSeek');
   await page.locator('[data-clear-filters]').click();
   assert.equal(new URL(page.url()).search, '');
   await page.reload();
@@ -517,6 +524,48 @@ test('首页场景均可搜，产品全名优先并直达手机详情', async t 
   await page.locator('[data-sheet-save]').click();
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-empty-state]').isVisible(), true);
+});
+
+test('校园任务可换说法或组合搜索，工具筛选沿用任务词并保留当前栏目', async t => {
+  const page = await setup(t, { reducedMotion: 'reduce' });
+  await page.locator('[data-search-open]').click();
+  await page.locator('.search-result').first().waitFor();
+  const input = page.locator('[data-search-input]');
+  const results = page.locator('.search-result');
+  for (const [query, expected] of [
+    ['论文翻译', ['immersive-translate', 'pdfmathtranslate']],
+    ['翻译论文', ['immersive-translate', 'pdfmathtranslate']],
+    ['找文献', ['elicit', 'consensus']],
+    ['总结 ＰＤＦ', ['kimi', 'notebooklm']],
+  ]) {
+    await input.fill(query);
+    const ids = await results.evaluateAll(links => links.slice(0, 3).map(link => new URL(link.href).searchParams.get('tool')));
+    for (const id of expected) assert.ok(ids.includes(id), query + ' 缺少 ' + id);
+  }
+  for (const [query, href] of [
+    ['课程表', '/works/2026-ai-challenge/#making-schedule-calendar'],
+    ['纠错', '/about/#contribute'],
+    ['高数', '/guide/articles/ai-math-study/'],
+    ['Kimi 课件', '/tools/?q=Kimi&tool=kimi'],
+  ]) {
+    await input.fill(query);
+    assert.equal(await results.first().getAttribute('href'), href, query);
+  }
+  await input.fill('Kimi 不存在的条件xyz');
+  assert.equal(await results.count(), 0);
+  await input.fill('ChatGPT 订阅');
+  assert.match(await results.first().getAttribute('href'), /^\/guide\/articles\/(iphone|android)-subscribe-chatgpt\/$/);
+
+  await page.goto(origin + '/tools/?q=' + encodeURIComponent('论文 翻译'));
+  await ready(page);
+  const visible = page.locator('[data-tool-id]:visible');
+  assert.deepEqual(await visible.evaluateAll(cards => cards.map(card => card.dataset.toolId).sort()),
+    ['immersive-translate', 'pdfmathtranslate']);
+  await page.locator('[data-filter-value="llm-chat"]').click();
+  assert.equal(await visible.count(), 0);
+  await page.locator('#tool-search').fill('课件 Kimi');
+  await page.waitForFunction(() => document.querySelector('[data-filter-count]').textContent === '1');
+  assert.equal(await visible.getAttribute('data-tool-id'), 'kimi');
 });
 
 test('工具目录保留分类与任务搜索交集，最近使用去重并按打开顺序排列', async t => {

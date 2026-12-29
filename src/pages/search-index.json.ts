@@ -128,6 +128,7 @@ export const GET: APIRoute = async () => {
     ...makingNotes.map((note) => ({
       type: '页面' as const,
       title: `${note.title} · 制作手记`,
+      aliases: 'aliases' in note ? [...note.aliases] : undefined,
       description: note.question,
       href: `/works/2026-ai-challenge/#making-${note.id}`,
       keywords: `第八届 参赛作品 制作过程 ${note.group} ${note.summary}`,
@@ -226,6 +227,14 @@ export const GET: APIRoute = async () => {
       href: `/events/rules/#${section.id}`,
       keywords: [challengeConfig.title, section.title, section.lead ?? '', ...section.bullets].join(' '),
     })),
+    {
+      type: '页面',
+      title: '投稿与纠错',
+      description: '通过 GitHub 提交文章、纠正文档或推荐工具。',
+      href: '/about/#contribute',
+      aliases: ['纠错', '投稿', '文档纠错', '建议修改', '反馈问题', '文章投稿', '推荐工具'],
+      keywords: '纠正错误 更正 勘误 反馈 意见建议 工具建议 文档编辑 参与共建',
+    },
     {
       type: '页面',
       title: '关于与共建',

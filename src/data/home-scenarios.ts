@@ -70,9 +70,9 @@ const destinations: Record<ScenarioArt, ScenarioDestination> = {
     article: { slug: 'research-and-sources', label: '学资料检索' },
   },
   reading: { aliases: ['阅读论文', '论文阅读', '看论文'], tools: ['notebooklm', 'immersive-translate', 'zotero', 'mineru'] },
-  science: { aliases: ['查文献', '找论文', '论文检索'], tools: ['elicit', 'consensus', 'zotero'] },
+  science: { aliases: ['查文献', '找文献', '搜文献', '找论文', '查论文', '论文检索', '文献检索'], tools: ['elicit', 'consensus', 'zotero'] },
   learning: {
-    aliases: ['课程学习', '复习功课', '学高数', '高等数学'],
+    aliases: ['课程学习', '复习功课', '高数', '学高数', '高等数学'],
     tools: ['notebooklm', 'deeptutor', 'openmaic', 'doubao', 'kimi'],
     article: { slug: 'ai-math-study', label: '用 AI 学高数（互动）' },
   },
@@ -99,8 +99,20 @@ const scenarios = homeScenarioStacks.flatMap(stack => stack.cards.map(card => ({
   ...card, ...destinations[card.art],
 })));
 
+// 比首页「读论文」更具体的任务，只关联适合这一步的工具。
+const toolTasks = [
+  {
+    aliases: ['翻译论文', '论文翻译', '文献翻译', '翻译文献', '翻译 PDF', 'PDF 翻译', '翻译英文论文'],
+    tools: ['immersive-translate', 'pdfmathtranslate'],
+  },
+  {
+    aliases: ['总结 PDF', 'PDF 总结', '概括 PDF', 'PDF 摘要', '总结课件', '课件总结', '总结论文', '论文总结'],
+    tools: ['kimi', 'notebooklm'],
+  },
+];
+
 export function scenarioQueries(kind: 'tool' | 'guide' | 'article', id: string) {
-  return scenarios
+  const queries = scenarios
     .filter(item =>
       kind === 'tool'
         ? item.tools.includes(id)
@@ -109,6 +121,12 @@ export function scenarioQueries(kind: 'tool' | 'guide' | 'article', id: string) 
           : item.guide?.slug === id,
     )
     .flatMap(item => [item.title, ...item.aliases]);
+  if (kind === 'tool') {
+    for (const task of toolTasks) {
+      if (task.tools.includes(id)) queries.push(...task.aliases);
+    }
+  }
+  return queries;
 }
 
 export function scenarioLinks(card: Scenario) {

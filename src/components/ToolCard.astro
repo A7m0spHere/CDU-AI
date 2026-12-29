@@ -65,8 +65,8 @@ const githubUrl = tool.githubUrl;
   data-category={[tool.category, ...(tool.alsoIn ?? [])].join(' ')}
   data-capabilities={tool.capabilities.join(' ')}
   data-search={searchText}
-  data-queries={scenarioQueries('tool', tool.id).join('|')}
-  data-best-for={tool.bestFor}
+  data-queries={[tool.name, ...(tool.aliases ?? []), ...scenarioQueries('tool', tool.id)].join('|')}
+  data-summary={tool.summary}
   data-collapsed={collapsed ? 'true' : undefined}
 >
   <div class="tool-card__top">
@@ -93,54 +93,47 @@ const githubUrl = tool.githubUrl;
       <Heading>
         <a href={tool.url} target="_blank" rel="noopener noreferrer">
           {tool.name}
-          <Icon name="external-link" size={15} />
         </a>
       </Heading>
-      <p>{tool.kind} · {tool.tech}</p>
     </div>
     <button class="tool-save" type="button" data-save aria-label={'收藏 ' + tool.name} aria-pressed="false" hidden>
       <Icon name="heart" size={17} />
     </button>
   </div>
 
-  <p class="tool-card__summary">{tool.summary}</p>
+  <p class="tool-card__summary">{tool.bestFor}</p>
 
-  <div class="tool-card__meta">
-    <span class="tool-card__category" data-tool-category-label>{categoryLabel}</span>
-  </div>
+  <div class="tool-card__actions">
+    <details class="tool-card__details">
+      <summary>详情 <Icon name="chevron-down" size={14} /></summary>
+      <div class="tool-card__more">
+        <p class="tool-card__description">{tool.description}</p>
+        <p class="tool-card__meta">
+          <span data-tool-category-label>{categoryLabel}</span> · {tool.kind} · {tool.tech}
+        </p>
+        {capabilityLabels.length > 0 && <p class="tool-card__meta">{capabilityLabels.join(' · ')}</p>}
+        <p class="tool-card__verify">核验 {tool.verifiedOn} · {basisLabel}</p>
+      </div>
+      {tool.caution && (
+        <p class="tool-card__caution">
+          <Icon name="alert-triangle" size={14} />
+          {tool.caution}
+        </p>
+      )}
+    </details>
 
-  <details class="tool-card__details">
-    <summary>展开细节</summary>
-    <p class="tool-card__description">{tool.description}</p>
-    <ul class="tag-list" aria-label="标签">
-      {capabilityLabels.map((label) => <li class="tag tag--cap">{label}</li>)}
-      {tool.tags.map((tag) => <li class="tag">{tag}</li>)}
-    </ul>
-    {tool.caution && (
-      <p class="tool-card__caution">
-        <Icon name="alert-triangle" size={14} />
-        {tool.caution}
-      </p>
-    )}
-    <p class="tool-card__verify">
-      核验 {tool.verifiedOn} · {basisLabel}
-      {tool.logo && <span class="tool-card__logo-src">图标：{tool.logo.source}</span>}
-    </p>
-  </details>
-
-  <div class="tool-card__foot">
-    {!isRepositoryUrl && (
-      <a class="link-arrow" href={tool.url} target="_blank" rel="noopener noreferrer">
-        打开官网
-        <Icon name="arrow-up-right" size={15} />
-      </a>
-    )}
-    {githubUrl && (
-      <a class="tool-card__repo" href={githubUrl} target="_blank" rel="noopener noreferrer">
-        <Icon name="github" size={15} />
-        代码仓库
-      </a>
-    )}
+    <div class="tool-card__foot">
+      {!isRepositoryUrl && (
+        <a class="link-arrow" href={tool.url} target="_blank" rel="noopener noreferrer">
+          打开官网 <Icon name="arrow-up-right" size={15} />
+        </a>
+      )}
+      {githubUrl && (
+        <a class="tool-card__repo" href={githubUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={15} />代码仓库
+        </a>
+      )}
+    </div>
   </div>
   <button
     type="button"

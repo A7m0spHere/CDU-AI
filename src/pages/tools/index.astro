@@ -209,7 +209,6 @@ const catalogConfig = JSON.stringify({
               <span class="tool-mark" data-sheet-mark></span>
               <div class="tool-sheet__identity">
                 <h2 id="tool-sheet-title" data-sheet-title></h2>
-                <p data-sheet-sub></p>
               </div>
               <button type="button" class="tool-save" aria-label="收藏工具" aria-pressed="false" data-sheet-save>
                 <Icon name="heart" size={18} />
@@ -219,21 +218,19 @@ const catalogConfig = JSON.stringify({
               </button>
             </div>
             <div class="tool-sheet__body" data-sheet-body>
-              <div class="tool-sheet__meta">
-                <span class="tool-card__category" data-sheet-category></span>
-              </div>
               <p class="tool-sheet__summary" data-sheet-summary></p>
-              <p class="tool-sheet__description" data-sheet-description></p>
               <div class="tool-sheet__best" data-sheet-best-wrap hidden>
                 <strong>最适合</strong>
                 <p data-sheet-best></p>
               </div>
-              <ul class="tag-list" data-sheet-tags aria-label="标签"></ul>
               <p class="tool-card__caution" data-sheet-caution-wrap hidden>
                 <Icon name="alert-triangle" size={14} />
                 <span data-sheet-caution></span>
               </p>
-              <p class="tool-card__verify" data-sheet-verify></p>
+              <details class="tool-card__details" data-sheet-details>
+                <summary>更多信息 <Icon name="chevron-down" size={14} /></summary>
+                <div class="tool-card__more" data-sheet-more></div>
+              </details>
             </div>
             <div class="tool-sheet__foot">
               <a class="btn btn--primary tool-sheet__primary" data-sheet-url target="_blank" rel="noopener noreferrer">

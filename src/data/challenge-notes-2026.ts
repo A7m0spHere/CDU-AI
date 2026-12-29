@@ -27,6 +27,7 @@ export const makingNotes = [
   {
     id: 'schedule-calendar',
     title: '成都大学课表转换 ICS 日历',
+    aliases: ['课程表', '课程表导入', '导入课表', '课表转日历', '课程表转日历'],
     group: '新手组',
     question: '一门隔周上的课，怎样放进手机日历？',
     summary: '把教务系统导出的 Excel 课表变成手机日历。先按周核对课程，再导出 ICS 文件。',

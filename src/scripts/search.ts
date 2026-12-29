@@ -2,7 +2,7 @@
    站内搜索
    静态索引由 /search-index.json 在构建时生成，前端按需加载。
    --------------------------------------------------------- */
-import { normalizeQuery, searchScore, type SearchEntry } from '../lib/search';
+import { normalizeQuery, parseSearchQuery, searchScore, type SearchEntry } from '../lib/search';
 
 const searchDialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
 
@@ -11,6 +11,7 @@ if (searchDialog) {
   const resultsHost = searchDialog.querySelector<HTMLElement>('[data-search-results]');
   const searchStatus = searchDialog.querySelector<HTMLElement>('[data-search-status]');
   let searchEntries: SearchEntry[] | null = null;
+  const phrases = new Set<string>();
   let searchLoadFailed = false;
   let searchRequest: Promise<void> | null = null;
   let composing = false;
@@ -56,12 +57,12 @@ if (searchDialog) {
       return;
     }
 
-    const query = normalizeQuery(searchInput?.value ?? '');
+    const { text: query, terms } = parseSearchQuery(searchInput?.value ?? '', phrases);
     let results = searchEntries;
     let total = 0;
     if (query) {
       results = searchEntries
-        .map(entry => ({ entry, score: searchScore(entry, query) }))
+        .map(entry => ({ entry, score: searchScore(entry, query, terms) }))
         .filter(match => match.score > 0)
         .sort((a, b) => b.score - a.score)
         .map(match => match.entry);
@@ -82,7 +83,7 @@ if (searchDialog) {
     if (results.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'search-empty';
-      empty.textContent = '试试更短的关键词，例如「工具」「入门」「海报」或「社区」。';
+      empty.textContent = '试试更短的关键词，或用空格分开不同条件，如「PDF 翻译」。';
       resultsHost.append(empty);
       return;
     }
@@ -119,6 +120,10 @@ if (searchDialog) {
       })
       .then((data) => {
         searchEntries = Array.isArray(data) ? data : [];
+        for (const entry of searchEntries) {
+          phrases.add(normalizeQuery(entry.title));
+          for (const alias of entry.aliases ?? []) phrases.add(normalizeQuery(alias));
+        }
         if (searchDialog.open) renderSearch();
       })
       .catch(() => {

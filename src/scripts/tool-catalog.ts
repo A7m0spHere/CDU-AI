@@ -11,7 +11,7 @@ interface CatalogView {
   categories: { id: string; groups: CatalogGroupView[] }[];
 }
 
-const CARD_INERT_SELECTORS = '.tool-card__identity, .tool-card__details, .tool-card__foot';
+const CARD_INERT_SELECTORS = '.tool-card__identity, .tool-card__actions';
 
 function syncSheetMark(card: HTMLElement, sheetMark: HTMLElement): void {
   const cardMark = card.querySelector<HTMLElement>('.tool-mark');
@@ -52,16 +52,13 @@ export function initToolCatalog(): void {
   const sheet = root.querySelector<HTMLDialogElement>('[data-tool-sheet]');
   const sheetMark = sheet?.querySelector<HTMLElement>('[data-sheet-mark]') ?? null;
   const sheetTitle = sheet?.querySelector<HTMLElement>('[data-sheet-title]') ?? null;
-  const sheetSub = sheet?.querySelector<HTMLElement>('[data-sheet-sub]') ?? null;
-  const sheetCategory = sheet?.querySelector<HTMLElement>('[data-sheet-category]') ?? null;
   const sheetSummary = sheet?.querySelector<HTMLElement>('[data-sheet-summary]') ?? null;
-  const sheetDescription = sheet?.querySelector<HTMLElement>('[data-sheet-description]') ?? null;
+  const sheetDetails = sheet?.querySelector<HTMLDetailsElement>('[data-sheet-details]') ?? null;
+  const sheetMore = sheet?.querySelector<HTMLElement>('[data-sheet-more]') ?? null;
   const sheetBestWrap = sheet?.querySelector<HTMLElement>('[data-sheet-best-wrap]') ?? null;
   const sheetBest = sheet?.querySelector<HTMLElement>('[data-sheet-best]') ?? null;
-  const sheetTags = sheet?.querySelector<HTMLElement>('[data-sheet-tags]') ?? null;
   const sheetCautionWrap = sheet?.querySelector<HTMLElement>('[data-sheet-caution-wrap]') ?? null;
   const sheetCaution = sheet?.querySelector<HTMLElement>('[data-sheet-caution]') ?? null;
-  const sheetVerify = sheet?.querySelector<HTMLElement>('[data-sheet-verify]') ?? null;
   const sheetUrl = sheet?.querySelector<HTMLAnchorElement>('[data-sheet-url]') ?? null;
   const sheetRepo = sheet?.querySelector<HTMLAnchorElement>('[data-sheet-repo]') ?? null;
   const sheetClose = sheet?.querySelector<HTMLButtonElement>('[data-sheet-close]') ?? null;
@@ -89,6 +86,13 @@ export function initToolCatalog(): void {
 
   const closeSheet = (immediate = false) => {
     if (!sheet?.open) return;
+    // 用户收起从搜索直达的详情后，刷新应回到原筛选列表。
+    const url = new URL(location.href);
+    if (url.searchParams.get('tool') === sheet.dataset.currentTool) {
+      url.searchParams.delete('tool');
+      history.replaceState(history.state, '', url);
+      root.querySelector('[data-located]')?.removeAttribute('data-located');
+    }
     window.clearTimeout(closeTimer);
     resetSheetMotion();
     if (immediate || reducedMotion.matches) {
@@ -139,43 +143,25 @@ export function initToolCatalog(): void {
     if (sheetMark) syncSheetMark(card, sheetMark);
 
     const name = card.querySelector<HTMLElement>('.tool-card__identity h3 a, .tool-card__identity h4 a')?.textContent?.trim() ?? '';
-    const sub = card.querySelector<HTMLElement>('.tool-card__identity p')?.textContent?.trim() ?? '';
-    const category = card.querySelector<HTMLElement>('[data-tool-category-label]')?.textContent?.trim() ?? '';
-    const summary = card.querySelector<HTMLElement>('.tool-card__summary')?.textContent?.trim() ?? '';
-    const description = card.querySelector<HTMLElement>('.tool-card__description')?.textContent?.trim() ?? '';
-    const bestFor = card.dataset.bestFor?.trim() ?? '';
+    const bestFor = card.querySelector<HTMLElement>('.tool-card__summary')?.textContent?.trim() ?? '';
+    const more = card.querySelector<HTMLElement>('.tool-card__more');
     const caution = card.querySelector<HTMLElement>('.tool-card__caution')?.textContent?.trim() ?? '';
-    const verify = card.querySelector<HTMLElement>('.tool-card__verify');
     const primaryLink = card.querySelector<HTMLAnchorElement>('.tool-card__foot .link-arrow');
     const repoLink = card.querySelector<HTMLAnchorElement>('.tool-card__foot .tool-card__repo');
 
     sheetTitle.textContent = name;
-    if (sheetSub) sheetSub.textContent = sub;
-    if (sheetCategory) sheetCategory.textContent = category;
-    if (sheetSummary) sheetSummary.textContent = summary;
-    if (sheetDescription) sheetDescription.textContent = description;
+    if (sheetSummary) sheetSummary.textContent = card.dataset.summary ?? '';
+    if (sheetDetails) sheetDetails.open = false;
+    if (sheetMore && more) sheetMore.replaceChildren(...Array.from(more.children, el => el.cloneNode(true)));
 
     if (sheetBestWrap && sheetBest) {
       sheetBestWrap.hidden = !bestFor;
       sheetBest.textContent = bestFor;
     }
 
-    if (sheetTags) {
-      const tagNodes = Array.from(card.querySelectorAll<HTMLElement>('.tool-card__details .tag-list .tag')).map((tag) =>
-        tag.cloneNode(true),
-      );
-      sheetTags.replaceChildren(...tagNodes);
-      sheetTags.hidden = tagNodes.length === 0;
-    }
-
     if (sheetCautionWrap && sheetCaution) {
       sheetCautionWrap.hidden = !caution;
       sheetCaution.textContent = caution;
-    }
-
-    if (sheetVerify) {
-      if (verify) sheetVerify.replaceChildren(...Array.from(verify.childNodes).map((node) => node.cloneNode(true)));
-      else sheetVerify.replaceChildren();
     }
 
     if (sheetUrl) {

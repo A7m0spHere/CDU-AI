@@ -6,8 +6,13 @@
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.85rem;
   align-items: stretch;
+}
+
+/* 展开一张卡片时，相邻卡片的操作仍紧跟用途说明。 */
+.tool-grid:has(.tool-card__details[open]) {
+  align-items: start;
 }
 
 .tool-group {
@@ -121,7 +126,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.25rem;
+  padding: 1rem 1rem 0.65rem;
+  border-radius: var(--radius-lg);
   transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease, transform var(--dur-base) var(--ease-out);
 }
 
@@ -133,24 +139,24 @@
 
 .tool-card__top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.7rem;
 }
 
 .tool-mark {
   position: relative;
   display: inline-grid;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   flex: none;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 9px;
   background: var(--surface-muted);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
@@ -220,138 +226,116 @@
 }
 
 .tool-card__identity :is(h3, h4) {
-  font-size: 1.01rem;
+  font-size: 1rem;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
 
-.tool-card__identity :is(h3, h4) a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
+.tool-card__identity a {
   color: var(--ink);
-  transition: color var(--dur-fast) ease;
+  overflow-wrap: anywhere;
 }
 
-.tool-card__identity :is(h3, h4) a:hover {
+.tool-card__identity a:hover,
+.tool-card__repo:hover,
+.tool-card__details summary:hover {
   color: var(--brand);
 }
 
-.tool-card__identity :is(h3, h4) svg {
-  color: var(--faint);
-  opacity: 0.8;
-}
-
-.tool-card__identity p {
-  margin-top: 0.15rem;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  line-height: 1.4;
-}
-
-.tool-card__top .badge {
-  margin-left: auto;
-  flex: none;
-}
-
 .tool-card__summary {
-  margin-top: 1.05rem;
-  color: var(--ink);
-  font-size: 0.92rem;
-  font-weight: 630;
-  line-height: 1.55;
+  margin: 0.7rem 0 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.tool-card__actions,
+.tool-card__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.tool-card__actions {
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--line);
+}
+
+.tool-card__foot {
+  margin-left: auto;
+}
+
+.tool-card__foot a,
+.tool-card__details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 0.22rem;
+  font-size: 0.8rem;
+}
+
+.tool-card__repo,
+.tool-card__details summary {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tool-card__details {
+  min-width: 0;
+}
+
+.tool-card__details[open] {
+  flex-basis: 100%;
+}
+
+.tool-card__details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.tool-card__details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-card__details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.tool-card__more {
+  display: grid;
+  gap: 0.45rem;
+  overflow-wrap: anywhere;
 }
 
 .tool-card__description {
-  margin-top: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.tool-card__meta,
+.tool-card__verify,
+.tool-card__caution {
   color: var(--muted);
-  font-size: 0.79rem;
-  line-height: 1.72;
-}
-
-.tool-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.9rem;
-}
-
-.tool-card__meta .tag-list {
-  gap: 0.28rem;
+  font-size: 0.76rem;
+  line-height: 1.65;
 }
 
 .tool-card__caution {
   display: flex;
   align-items: flex-start;
   gap: 0.38rem;
-  margin-top: 0.8rem;
-  color: var(--faint);
-  font-size: 0.68rem;
-  line-height: 1.6;
+  margin-top: 0.55rem;
 }
 
 .tool-card__caution svg {
   margin-top: 0.14rem;
   flex: none;
   color: var(--accent);
-}
-
-.tool-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  margin-top: auto;
-  padding-top: 0.9rem;
-  border-top: 1px dashed var(--line);
-}
-
-.tool-card__foot .link-arrow {
-  font-size: 0.76rem;
-}
-
-.tool-card__foot > .mono {
-  color: var(--faint);
-  font-size: 0.62rem;
-}
-
-/* 卡片补充信息：分类名、核验行、仓库链接、能力标签 */
-.tool-card__category {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.02em;
-}
-
-.tool-card__verify {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.6rem;
-  margin-top: 0.7rem;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  line-height: 1.6;
-}
-
-.tool-card__logo-src {
-  opacity: 0.8;
-  word-break: break-all;
-}
-
-.tool-card__repo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: var(--muted);
-  font-size: 0.74rem;
-  transition: color var(--dur-fast) ease;
-}
-
-.tool-card__repo:hover {
-  color: var(--brand);
 }
 
 .tool-link-list {
@@ -446,117 +430,14 @@
     grid-template-columns: 1fr;
   }
 
-  .tool-card {
-    padding: 1.1rem;
+  .tool-card__foot a,
+  .tool-card__details summary {
+    min-height: 44px;
   }
-
-  .tool-card__top .badge {
-    display: none;
-  }
-
-  .tool-card__summary {
-    font-size: 0.88rem;
-  }
-
-  .tool-card__description {
-    font-size: 0.77rem;
-  }
-}
-/* 来自 vibe.css，保留声明顺序。 */
-
-/* Tool cards ---------------------------------------------- */
-.tool-grid {
-  gap: 0.85rem;
-}
-
-.tool-card {
-  padding: 1.05rem;
-  border-radius: var(--radius-lg);
-}
-
-.tool-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  font-size: 0.88rem;
-}
-
-.tool-card__identity :is(h3, h4) {
-  font-size: 0.95rem;
-}
-
-.tool-card__summary {
-  margin-top: 0.85rem;
-  font-size: 0.88rem;
-}
-
-.tool-card__description {
-  font-size: 0.76rem;
-}
-
-.tool-card__caution {
-  font-size: 0.66rem;
 }
 
 .tool-guide h2 {
   font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-}
-
-.tool-card__description {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-/* 来自 pages-v2.css，保留声明顺序。 */
-
-/* 渐进披露：工具卡片（术语卡沿用 PR #1 的整卡链接，不折叠） */
-.tool-card__details {
-  margin-top: 0.55rem;
-  border-top: 1px solid var(--line);
-  padding-top: 0.55rem;
-}
-
-.tool-card__details summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  color: var(--brand);
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-
-.tool-card__details summary::-webkit-details-marker {
-  display: none;
-}
-
-.tool-card__details summary::after {
-  content: '＋';
-  color: var(--faint);
-  font-weight: 400;
-}
-
-.tool-card__details[open] summary::after {
-  content: '－';
-}
-
-.tool-card__details .tool-card__description {
-  display: block;
-  overflow: visible;
-  margin-top: 0.55rem;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: initial;
-}
-
-.tool-card__details .tag-list {
-  margin-top: 0.55rem;
-}
-
-.tool-card__details .tool-card__caution {
-  margin-top: 0.55rem;
 }
 
 /* 手机端筛选条、App 网格与底部详情抽屉 */
@@ -754,12 +635,8 @@
     word-break: break-word;
   }
 
-  [data-mobile-app-grid='true'] .tool-card__identity :is(h3, h4) svg,
-  [data-mobile-app-grid='true'] .tool-card__identity p,
   [data-mobile-app-grid='true'] .tool-card__summary,
-  [data-mobile-app-grid='true'] .tool-card__meta,
-  [data-mobile-app-grid='true'] .tool-card__details,
-  [data-mobile-app-grid='true'] .tool-card__foot {
+  [data-mobile-app-grid='true'] .tool-card__actions {
     display: none;
   }
 
@@ -915,14 +792,6 @@ html:has(.tool-sheet[open]) {
   word-break: break-word;
 }
 
-.tool-sheet__identity p {
-  margin: 0.15rem 0 0;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.4;
-}
-
 .tool-sheet__close {
   display: inline-flex;
   align-items: center;
@@ -953,26 +822,12 @@ html:has(.tool-sheet[open]) {
   padding: 0.9rem 1rem;
 }
 
-.tool-sheet__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
 .tool-sheet__summary {
   margin: 0;
   color: var(--ink);
   font-size: 0.92rem;
   font-weight: 620;
   line-height: 1.55;
-}
-
-.tool-sheet__description {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.7;
 }
 
 .tool-sheet__best {
@@ -1000,7 +855,6 @@ html:has(.tool-sheet[open]) {
   line-height: 1.6;
 }
 
-.tool-sheet__body .tag-list[hidden],
 .tool-sheet__body .tool-card__caution[hidden] {
   display: none;
 }
@@ -1015,8 +869,8 @@ html:has(.tool-sheet[open]) {
   font-size: 0.74rem;
 }
 
-.tool-sheet__body .tool-card__verify {
-  margin-top: 0.1rem;
+.tool-sheet__body .tool-card__details {
+  flex: none;
 }
 
 .tool-sheet__foot {
@@ -1084,8 +938,6 @@ html:has(.tool-sheet[open]) {
   cursor: pointer;
 }
 .tool-library button { flex: 1; }
-[data-tool-catalog] .tool-card__identity a { overflow-wrap: anywhere; }
-[data-tool-catalog] .tool-card__identity svg { flex: none; }
 .tool-library button span { font: .7rem var(--font-mono); }
 .tool-save { flex: none; width: 36px; margin-left: auto; border-color: transparent; color: var(--muted); }
 .tool-save[aria-pressed="true"] svg { fill: currentColor; }
