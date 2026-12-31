@@ -106,8 +106,16 @@ const toolTasks = [
     tools: ['immersive-translate', 'pdfmathtranslate'],
   },
   {
-    aliases: ['总结 PDF', 'PDF 总结', '概括 PDF', 'PDF 摘要', '总结课件', '课件总结', '总结论文', '论文总结'],
+    aliases: ['总结 PDF', 'PDF 总结', '概括 PDF', 'PDF 摘要', '整理课件', '课件整理', '总结课件', '课件总结', '总结论文', '论文总结'],
     tools: ['kimi', 'notebooklm'],
+  },
+  {
+    aliases: ['PDF 转 Markdown', 'PDF 转 MD', 'PDF 解析', '文档转 Markdown'],
+    tools: ['mineru', 'docling', 'simpletex'],
+  },
+  {
+    aliases: ['扫描件', '扫描件识别', '扫描件转文字', '扫描 PDF', '图片转文字'],
+    tools: ['umi-ocr', 'mineru', 'docling'],
   },
 ];
 

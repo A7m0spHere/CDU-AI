@@ -4,6 +4,7 @@ import { isSafeExternalUrl } from '../lib/url-guard.mjs';
 export interface StarterTemplate {
   slug: string;
   title: string;
+  aliases?: string[];
   summary: string;
   cover: string;
   coverAlt: string;
@@ -53,6 +54,7 @@ export const starterTemplates: StarterTemplate[] = [
   {
     slug: 'flashcards',
     title: '单词闪卡 · 听写',
+    aliases: ['背单词', '单词记忆', '听写单词'],
     summary: '多卡组、翻卡评分、错题本、进度统计、CSV 导入导出和浏览器语音朗读；数据只保存在本机浏览器。',
     cover: '/images/templates/flashcards.webp',
     coverAlt: '单词闪卡听写模板截图',

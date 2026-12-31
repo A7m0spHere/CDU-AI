@@ -136,6 +136,7 @@ export const GET: APIRoute = async () => {
     ...starterTemplates.map((template) => ({
       type: '页面' as const,
       title: `${template.title} · 本次活动模板`,
+      aliases: template.aliases ? [...template.aliases] : undefined,
       description: template.summary,
       href: `/works/template/${template.slug}/`,
       keywords: `本次活动模板 模板 ${template.title} ${template.tags.join(' ')} 在线体验`,

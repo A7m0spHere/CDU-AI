@@ -536,7 +536,11 @@ test('校园任务可换说法或组合搜索，工具筛选沿用任务词并�
     ['论文翻译', ['immersive-translate', 'pdfmathtranslate']],
     ['翻译论文', ['immersive-translate', 'pdfmathtranslate']],
     ['找文献', ['elicit', 'consensus']],
+    ['查文献', ['elicit', 'consensus', 'zotero']],
     ['总结 ＰＤＦ', ['kimi', 'notebooklm']],
+    ['整理课件', ['kimi', 'notebooklm']],
+    ['PDF 转 Markdown', ['mineru', 'docling', 'simpletex']],
+    ['扫描件', ['mineru', 'docling', 'umi-ocr']],
   ]) {
     await input.fill(query);
     const ids = await results.evaluateAll(links => links.slice(0, 3).map(link => new URL(link.href).searchParams.get('tool')));
@@ -544,6 +548,7 @@ test('校园任务可换说法或组合搜索，工具筛选沿用任务词并�
   }
   for (const [query, href] of [
     ['课程表', '/works/2026-ai-challenge/#making-schedule-calendar'],
+    ['背单词', '/works/template/flashcards/'],
     ['纠错', '/about/#contribute'],
     ['高数', '/guide/articles/ai-math-study/'],
     ['Kimi 课件', '/tools/?q=Kimi&tool=kimi'],
@@ -551,6 +556,8 @@ test('校园任务可换说法或组合搜索，工具筛选沿用任务词并�
     await input.fill(query);
     assert.equal(await results.first().getAttribute('href'), href, query);
   }
+  await input.fill('校园通知');
+  assert.equal(await results.count(), 0);
   await input.fill('Kimi 不存在的条件xyz');
   assert.equal(await results.count(), 0);
   await input.fill('ChatGPT 订阅');
